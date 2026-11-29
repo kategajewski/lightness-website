@@ -32,7 +32,7 @@ test("all release boundaries are exact and scheduled modules remain Sunday midni
     const date = new Date(module.releaseAt);
     const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(date);
     const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-    if (index !== 2 && index !== 4 && index !== 6) {
+    if (index !== 2 && index !== 4 && index !== 6 && index !== 9) {
       assert.equal(values.weekday, "Sunday");
       assert.equal(values.hour, "00");
       assert.equal(values.minute, "00");
@@ -45,10 +45,9 @@ test("all release boundaries are exact and scheduled modules remain Sunday midni
   }
 });
 
-test("the four Module 1 lessons stay ordered and future modules remain empty", () => {
+test("the four Module 1 lessons stay ordered", () => {
   assert.equal(modules[0].lessons.map(l => l.slug).join(","), "what-is-reiki,holy-fire-reiki,science-behind-reiki,history-of-reiki");
   assert.equal(new Set(modules[0].lessons.map(l => l.videoId)).size, 4);
-  assert.ok(modules.slice(9).every(m => m.lessons.length === 0));
   assert.equal(videos.findReikiLesson("__proto__"), null);
   assert.equal(videos.findReikiLesson("../../private"), null);
 });
@@ -65,10 +64,9 @@ test("Module 2 has eleven distinct lessons in teaching order with valid playback
   }
 });
 
-test("Module 3 teaches Grounding before Shielding and future modules remain empty", () => {
+test("Module 3 teaches Grounding before Shielding", () => {
   assert.equal(modules[2].lessons.map(l => l.slug).join(","), "grounding,shielding");
   assert.equal(modules[2].lessons.map(l => l.title).join(","), "Grounding,Shielding");
-  assert.ok(modules.slice(9).every(m => m.lessons.length === 0));
   for (const lesson of modules[2].lessons) {
     assert.match(lesson.videoId, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/);
     assert.match(lesson.duration, /^\d+:[0-5]\d$/);
@@ -248,6 +246,26 @@ test("Week 9 lessons unlock November 22 and remain protected for the Fall 2026 c
     const response = await endpoint({ slug: lesson.slug, now });
     assert.equal(response.status, 200);
     assert.equal(new URL((await response.json()).url).pathname, `/embed/762439/${lesson.videoId}`);
+    for (const [overrides, status] of [[{ email: "" }, 401], [{ cohort: "reiki-rising-spring-2026" }, 403], [{ status: "inactive" }, 403], [{ configured: false }, 503]]) {
+      const blocked = await endpoint({ slug: lesson.slug, now, ...overrides });
+      assert.equal(blocked.status, status);
+      assert.ok(!(await blocked.json()).url);
+    }
+  }
+});
+
+test("Week 10 aura bonus opens early November 28 and stays cohort protected", async () => {
+  const moduleTen = modules[9];
+  const before = "2026-11-28T04:59:59.999Z";
+  const now = "2026-11-28T05:00:00Z";
+  assert.equal(moduleTen.releaseAt, "2026-11-28T00:00:00-05:00");
+  assert.equal(moduleTen.lessons.map(lesson => lesson.slug).join(","), "bonus-aura-clearing-psychic-surgery");
+  const videoIds = ["e21da14d-1f27-4b57-a4ee-fa4725cba387"];
+  for (const [index, lesson] of moduleTen.lessons.entries()) {
+    assert.equal((await endpoint({ slug: lesson.slug, now: before })).status, 403);
+    const response = await endpoint({ slug: lesson.slug, now });
+    assert.equal(response.status, 200);
+    assert.equal(new URL((await response.json()).url).pathname, `/embed/762439/${videoIds[index]}`);
     for (const [overrides, status] of [[{ email: "" }, 401], [{ cohort: "reiki-rising-spring-2026" }, 403], [{ status: "inactive" }, 403], [{ configured: false }, 503]]) {
       const blocked = await endpoint({ slug: lesson.slug, now, ...overrides });
       assert.equal(blocked.status, status);

@@ -181,7 +181,15 @@ export const reikiRisingModules: CourseModule[] = [
       { slug: "reiki-client-intake-forms", title: "Reiki Client Intake Forms", videoId: "4e42f7bf-a4dd-4599-ab3b-be1cce037403", duration: "8:09" },
     ],
   },
-  { date: "November 29, 2026", releaseAt: "2026-11-29T00:00:00-05:00", title: "Bringing Reiki into the world, business foundations, and psychic surgery", lessons: [] },
+  {
+    date: "November 29, 2026",
+    // Opened early on November 28 at Kate's request.
+    releaseAt: "2026-11-28T00:00:00-05:00",
+    title: "Bringing Reiki into the world, business foundations and psychic surgery",
+    lessons: [
+      { slug: "bonus-aura-clearing-psychic-surgery", title: "Bonus: Aura Clearing (Psychic Surgery)", videoId: "e21da14d-1f27-4b57-a4ee-fa4725cba387", duration: "15:20" },
+    ],
+  },
 ];
 
 export function isModuleReleased(module: CourseModule, now = Date.now()) {

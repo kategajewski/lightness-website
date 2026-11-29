@@ -254,13 +254,13 @@ test("Week 9 lessons unlock November 22 and remain protected for the Fall 2026 c
   }
 });
 
-test("Week 10 aura bonus opens early November 28 and stays cohort protected", async () => {
+test("Week 10 bonus lessons open early November 28 in order and stay cohort protected", async () => {
   const moduleTen = modules[9];
   const before = "2026-11-28T04:59:59.999Z";
   const now = "2026-11-28T05:00:00Z";
   assert.equal(moduleTen.releaseAt, "2026-11-28T00:00:00-05:00");
-  assert.equal(moduleTen.lessons.map(lesson => lesson.slug).join(","), "bonus-aura-clearing-psychic-surgery");
-  const videoIds = ["e21da14d-1f27-4b57-a4ee-fa4725cba387"];
+  assert.equal(moduleTen.lessons.map(lesson => lesson.slug).join(","), "bonus-aura-clearing-psychic-surgery,bonus-after-training-and-business-questions");
+  const videoIds = ["e21da14d-1f27-4b57-a4ee-fa4725cba387", "b4ad15ef-e913-4c95-bc87-177e5c08e9c3"];
   for (const [index, lesson] of moduleTen.lessons.entries()) {
     assert.equal((await endpoint({ slug: lesson.slug, now: before })).status, 403);
     const response = await endpoint({ slug: lesson.slug, now });

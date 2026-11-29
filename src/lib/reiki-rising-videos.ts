@@ -188,6 +188,7 @@ export const reikiRisingModules: CourseModule[] = [
     title: "Bringing Reiki into the world, business foundations and psychic surgery",
     lessons: [
       { slug: "bonus-aura-clearing-psychic-surgery", title: "Bonus: Aura Clearing (Psychic Surgery)", videoId: "e21da14d-1f27-4b57-a4ee-fa4725cba387", duration: "15:20" },
+      { slug: "bonus-after-training-and-business-questions", title: "Bonus: After Training and Business Questions", videoId: "b4ad15ef-e913-4c95-bc87-177e5c08e9c3", duration: "38:53" },
     ],
   },
 ];

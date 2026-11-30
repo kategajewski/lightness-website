@@ -62,6 +62,17 @@ export const reikiRisingReplays: CourseModule[] = [
     }],
   },
   {
+    date: "November 4, 2026",
+    releaseAt: "2026-11-05T00:00:00-05:00",
+    title: "Week 6 Class Replay",
+    lessons: [{
+      slug: "live-call-2026-11-04",
+      title: "November 4: Week 6 Class Replay",
+      videoId: "4a3bd9aa-a6d7-4d28-b539-c342056b52b4",
+      duration: "1 hour 3 minutes 14 seconds",
+    }],
+  },
+  {
     date: "November 11, 2026",
     releaseAt: "2026-11-12T00:00:00-05:00",
     title: "Level 2 Placement Class Replay",
@@ -81,6 +92,17 @@ export const reikiRisingReplays: CourseModule[] = [
       title: "November 18: Week 8 Class Replay",
       videoId: "b5e8a4ea-bc44-4ad4-9ebc-a09cca8d25b3",
       duration: "49 minutes 3 seconds",
+    }],
+  },
+  {
+    date: "November 25, 2026",
+    releaseAt: "2026-11-26T00:00:00-05:00",
+    title: "Week 9 Class Replay",
+    lessons: [{
+      slug: "live-call-2026-11-25",
+      title: "November 25: Week 9 Class Replay",
+      videoId: "a9c0528e-9fd1-442c-91ba-e9e32de33909",
+      duration: "1 hour 5 minutes 37 seconds",
     }],
   },
 ];

@@ -233,6 +233,30 @@ test("November 18 replay unlocks on November 19 for active Fall 2026 students", 
   }
 });
 
+test("November 4 and November 25 class replays keep their exact playback metadata and cohort protection", async () => {
+  const recordings = [
+    ["live-call-2026-11-04", "2026-11-05T00:00:00-05:00", "4a3bd9aa-a6d7-4d28-b539-c342056b52b4"],
+    ["live-call-2026-11-25", "2026-11-26T00:00:00-05:00", "a9c0528e-9fd1-442c-91ba-e9e32de33909"],
+  ];
+  for (const [slug, releaseAt, videoId] of recordings) {
+    const match = videos.findReikiLesson(slug);
+    assert.ok(match);
+    assert.equal(match.module.releaseAt, releaseAt);
+    const now = new Date(releaseAt).toISOString();
+    const before = new Date(Date.parse(releaseAt) - 1).toISOString();
+    assert.equal((await endpoint({ slug, now: before })).status, 403);
+    const response = await endpoint({ slug, now });
+    assert.equal(response.status, 200);
+    assert.equal(new URL((await response.json()).url).pathname, `/embed/762439/${videoId}`);
+    assert.match(response.headers.get("cache-control"), /private, no-store/);
+    for (const [overrides, status] of [[{ email: "" }, 401], [{ cohort: "reiki-rising-spring-2026" }, 403], [{ status: "inactive" }, 403], [{ configured: false }, 503]]) {
+      const blocked = await endpoint({ slug, now, ...overrides });
+      assert.equal(blocked.status, status);
+      assert.ok(!(await blocked.json()).url);
+    }
+  }
+});
+
 test("Week 9 lessons unlock November 22 and remain protected for the Fall 2026 cohort", async () => {
   const moduleNine = modules[8];
   const before = "2026-11-22T04:59:59.999Z";
@@ -603,8 +627,8 @@ test("October 21 Week 4 replay unlocks at its exact boundary and remains cohort 
   const now = "2026-10-22T04:00:00Z";
   const match = videos.findReikiLesson(slug);
   assert.ok(match, "Week 4 replay must have verified playback metadata");
-  assert.equal(videos.reikiRisingReplays.length, 7);
-  assert.equal(videos.reikiRisingReplays.map(replay => replay.lessons.map(lesson => lesson.slug).join(",")).join(","), "live-call-2026-09-30,live-call-2026-10-07,live-call-2026-10-14,live-call-2026-10-21,live-call-2026-10-28,live-call-2026-11-11,live-call-2026-11-18");
+  assert.equal(videos.reikiRisingReplays.length, 9);
+  assert.equal(videos.reikiRisingReplays.map(replay => replay.lessons.map(lesson => lesson.slug).join(",")).join(","), "live-call-2026-09-30,live-call-2026-10-07,live-call-2026-10-14,live-call-2026-10-21,live-call-2026-10-28,live-call-2026-11-04,live-call-2026-11-11,live-call-2026-11-18,live-call-2026-11-25");
   assert.equal(videos.reikiRisingReplays[3], match.module);
   assert.equal(match.module.date, "October 21, 2026");
   assert.equal(match.module.releaseAt, "2026-10-22T00:00:00-04:00");

@@ -105,6 +105,17 @@ export const reikiRisingReplays: CourseModule[] = [
       duration: "1 hour 5 minutes 37 seconds",
     }],
   },
+  {
+    date: "December 2, 2026",
+    releaseAt: "2026-12-02T00:00:00-05:00",
+    title: "Final Class Replay",
+    lessons: [{
+      slug: "live-call-2026-12-02",
+      title: "December 2: Final Class Replay",
+      videoId: "eb5cf1d1-fdc9-49a1-978e-ca3954489b32",
+      duration: "47 minutes 51 seconds",
+    }],
+  },
 ];
 
 // New York midnight is still EDT on November 1; EST starts later that morning.

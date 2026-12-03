@@ -257,6 +257,22 @@ test("November 4 and November 25 class replays keep their exact playback metadat
   }
 });
 
+test("the final December 2 class replay opens immediately for the active Fall 2026 cohort", async () => {
+  const slug = "live-call-2026-12-02";
+  const before = "2026-12-02T04:59:59.999Z";
+  const now = "2026-12-02T05:00:00Z";
+  assert.equal((await endpoint({ slug, now: before })).status, 403);
+  const response = await endpoint({ slug, now });
+  assert.equal(response.status, 200);
+  assert.equal(new URL((await response.json()).url).pathname, "/embed/762439/eb5cf1d1-fdc9-49a1-978e-ca3954489b32");
+  assert.match(response.headers.get("cache-control"), /private, no-store/);
+  for (const [overrides, status] of [[{ email: "" }, 401], [{ cohort: "reiki-rising-spring-2026" }, 403], [{ status: "inactive" }, 403], [{ configured: false }, 503]]) {
+    const blocked = await endpoint({ slug, now, preview: true, ...overrides });
+    assert.equal(blocked.status, status);
+    assert.ok(!(await blocked.json()).url);
+  }
+});
+
 test("Week 9 lessons unlock November 22 and remain protected for the Fall 2026 cohort", async () => {
   const moduleNine = modules[8];
   const before = "2026-11-22T04:59:59.999Z";
@@ -627,8 +643,8 @@ test("October 21 Week 4 replay unlocks at its exact boundary and remains cohort 
   const now = "2026-10-22T04:00:00Z";
   const match = videos.findReikiLesson(slug);
   assert.ok(match, "Week 4 replay must have verified playback metadata");
-  assert.equal(videos.reikiRisingReplays.length, 9);
-  assert.equal(videos.reikiRisingReplays.map(replay => replay.lessons.map(lesson => lesson.slug).join(",")).join(","), "live-call-2026-09-30,live-call-2026-10-07,live-call-2026-10-14,live-call-2026-10-21,live-call-2026-10-28,live-call-2026-11-04,live-call-2026-11-11,live-call-2026-11-18,live-call-2026-11-25");
+  assert.equal(videos.reikiRisingReplays.length, 10);
+  assert.equal(videos.reikiRisingReplays.map(replay => replay.lessons.map(lesson => lesson.slug).join(",")).join(","), "live-call-2026-09-30,live-call-2026-10-07,live-call-2026-10-14,live-call-2026-10-21,live-call-2026-10-28,live-call-2026-11-04,live-call-2026-11-11,live-call-2026-11-18,live-call-2026-11-25,live-call-2026-12-02");
   assert.equal(videos.reikiRisingReplays[3], match.module);
   assert.equal(match.module.date, "October 21, 2026");
   assert.equal(match.module.releaseAt, "2026-10-22T00:00:00-04:00");

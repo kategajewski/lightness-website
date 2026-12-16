@@ -1,0 +1,511 @@
+.panel,
+.notice,
+.loginShell {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border-radius: 22px;
+  background: var(--color-cream);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.identity {
+  --color-text: var(--color-cream);
+  --color-muted: var(--color-cream);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 22px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.identity strong {
+  overflow-wrap: anywhere;
+}
+
+.identity :global(.button-pill),
+.loginForm :global(.button-pill),
+.libraryHero :global(.button-pill) {
+  color: var(--color-ink);
+}
+
+.identity > div,
+.identity form {
+  min-width: 0;
+}
+
+.eyebrow,
+.moduleDate,
+.replayDate {
+  display: inline-block;
+  font-family: var(--font-lightness-brand), Georgia, serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+}
+
+.spaceCard,
+.moduleCard,
+.resourceCard,
+.resourceWarm {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 20%, transparent);
+  border-top: 3px solid var(--color-gold);
+  border-radius: 16px;
+  background: var(--color-cream);
+  padding: 1.5rem;
+}
+
+.resourceWarm {
+  background: color-mix(in srgb, var(--color-blush) 50%, var(--color-cream));
+}
+
+.spaceTitle {
+  display: block;
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-forest);
+}
+
+.emptyState {
+  margin-top: 1.5rem;
+  border-left: 3px solid var(--color-clay);
+  background: var(--color-blush);
+  color: var(--color-ink);
+  padding: 1.25rem;
+}
+
+.loginShell {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+}
+
+.loginFeature {
+  min-width: 0;
+  border-top: 1px solid var(--color-gold);
+  padding: 1.25rem 0;
+}
+
+.loginForm {
+  --color-text: var(--color-cream);
+  --color-muted: var(--color-cream);
+  min-width: 0;
+  border: 1px solid var(--color-gold);
+  border-radius: 18px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.input {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-gold);
+  border-radius: 10px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.recoveryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-cream);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.error {
+  margin-top: 1rem;
+  border-left: 3px solid var(--color-clay);
+  border-radius: 8px;
+  background: var(--color-blush);
+  color: var(--color-ink);
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.error a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.library {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding-top: 2rem;
+}
+
+.libraryBackdrop {
+  display: none;
+}
+
+.libraryHero {
+  --color-text: var(--color-cream);
+  --color-muted: var(--color-cream);
+  display: grid;
+  width: calc(100% - 2rem);
+  max-width: 1180px;
+  min-width: 0;
+  gap: 2rem;
+  margin-inline: auto;
+  border: 1px solid var(--color-gold);
+  border-radius: 24px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.libraryHero h1 {
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.libraryHero > div {
+  min-width: 0;
+}
+
+.cohortDetails {
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-forest);
+  min-width: 0;
+  align-self: start;
+  border: 1px solid var(--color-gold);
+  border-radius: 16px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.cohortDetails p {
+  overflow-wrap: anywhere;
+}
+
+.cohortDetails p + p {
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent);
+  padding-top: 0.75rem;
+}
+
+.moduleNumber {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lesson {
+  min-width: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 65%, transparent);
+  padding-block: 1.25rem;
+}
+
+.lessonTitle {
+  color: var(--color-forest);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.lessonDuration {
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-gold);
+  border-radius: 12px;
+  background: var(--color-forest);
+}
+
+.closeVideo {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: var(--color-forest);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.archBackground,
+.archPhotoFrame,
+.publicArch,
+.checkoutPhoto {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  align-self: center;
+  overflow: hidden;
+  margin-inline: auto;
+  border: 2px solid var(--color-gold);
+  border-radius: 16rem 16rem 1rem 1rem;
+  background-color: var(--color-cream);
+}
+
+.archBackground {
+  min-height: 360px;
+  aspect-ratio: 4 / 5;
+  background-position: center;
+  background-size: cover;
+}
+
+.archPhotoFrame {
+  max-width: 24rem;
+  padding: 0.5rem;
+}
+
+.archPhotoInner {
+  width: 100%;
+}
+
+.archPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 15rem 15rem 0.5rem 0.5rem;
+  object-fit: cover;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border-radius: 20px;
+  background: var(--color-blush);
+  color: var(--color-ink);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.checkout,
+.publicPage {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.checkoutGrid {
+  display: grid;
+  width: 100%;
+  max-width: 1180px;
+  gap: 2.5rem;
+  margin-inline: auto;
+  padding: 3rem 1rem 4rem;
+}
+
+.checkoutGrid > div {
+  min-width: 0;
+}
+
+.checkoutGrid h1 {
+  color: var(--color-forest);
+}
+
+.checkoutPhoto {
+  min-height: 240px;
+  aspect-ratio: 5 / 4;
+  margin-top: 2rem;
+  background-position: center;
+  background-size: cover;
+}
+
+.checkoutPanel {
+  min-width: 0;
+  align-self: start;
+  border: 1px solid var(--color-gold);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.listDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-clay);
+}
+
+.checkoutNote {
+  margin-top: 2rem;
+  border-left: 3px solid var(--color-clay);
+  border-radius: 8px;
+  background: var(--color-blush);
+  color: var(--color-ink);
+  padding: 1.25rem;
+}
+
+.checkoutChoice {
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+  gap: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 35%, transparent);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.checkoutChoice:hover,
+.checkoutChoice:has(:checked) {
+  border-color: var(--color-forest);
+  background: var(--color-blush);
+}
+
+.agreementInput {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  border: 1px solid var(--color-forest);
+  border-radius: 8px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.publicHero {
+  --color-text: var(--color-cream);
+  --color-muted: var(--color-cream);
+  display: grid;
+  width: 100%;
+  gap: 3rem;
+  align-items: center;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: clamp(2rem, 5vw, 4.5rem) max(1rem, calc((100vw - 1116px) / 2));
+}
+
+.publicHero > div {
+  min-width: 0;
+}
+
+.publicHero :global(.button-pill) {
+  color: var(--color-ink);
+}
+
+.publicTagline {
+  margin-top: 1.5rem;
+  color: var(--color-cream);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+}
+
+.publicDescription {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  color: var(--color-cream);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.publicPortalLink {
+  margin-top: 1.25rem;
+  color: var(--color-cream);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.publicArch {
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+}
+
+.publicFeature {
+  margin-top: 3rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 20px;
+  background: var(--color-blush);
+  color: var(--color-ink);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.testimonial {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  border-block: 1px solid var(--color-gold);
+  padding-block: 3rem;
+}
+
+.testimonialQuote {
+  max-width: 52rem;
+  margin-inline: auto;
+  color: var(--color-ink);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .loginShell {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem;
+  }
+
+  .libraryHero {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  }
+
+  .checkoutGrid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem;
+    padding-inline: 1.5rem;
+  }
+
+  .publicHero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .checkoutPhoto {
+    min-height: 360px;
+    aspect-ratio: 4 / 5;
+  }
+}

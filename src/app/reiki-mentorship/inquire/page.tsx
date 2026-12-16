@@ -44,7 +44,7 @@ export default async function ReikiMentorshipInquiryPage({
       description="Share a little about where you are in your Reiki journey, what you are hoping to build and the support that would feel most meaningful right now."
     >
       <section className="grid min-w-0 gap-6 sm:gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <aside className="min-w-0 rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8 lg:sticky lg:top-28">
+        <aside className="min-w-0 rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8 lg:sticky lg:top-28">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Before You Begin
           </span>
@@ -68,7 +68,7 @@ export default async function ReikiMentorshipInquiryPage({
 
         <form
           action={submitHealersEmergenceInquiry}
-          className="min-w-0 rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+          className="min-w-0 rounded-[28px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
         >
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Mentorship Inquiry
@@ -94,7 +94,7 @@ export default async function ReikiMentorshipInquiryPage({
           {status === "error" ? (
             <p
               role="alert"
-              className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-5 py-4 text-[var(--color-text)]"
+              className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[var(--color-blush)] px-5 py-4 text-[var(--color-text)]"
             >
               {message ?? "There was a problem submitting your inquiry."}
             </p>
@@ -111,7 +111,7 @@ export default async function ReikiMentorshipInquiryPage({
                   name="name"
                   required
                   autoComplete="name"
-                  className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                  className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
                 />
               </label>
               <label className="grid gap-2">
@@ -123,7 +123,7 @@ export default async function ReikiMentorshipInquiryPage({
                   name="email"
                   required
                   autoComplete="email"
-                  className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                  className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
                 />
               </label>
             </div>
@@ -136,7 +136,7 @@ export default async function ReikiMentorshipInquiryPage({
                 type="tel"
                 name="phone"
                 autoComplete="tel"
-                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -148,7 +148,7 @@ export default async function ReikiMentorshipInquiryPage({
                 name="containerInterest"
                 required
                 defaultValue=""
-                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               >
                 <option value="" disabled>Select one</option>
                 <option value="12-week mentorship">The 12-week mentorship</option>
@@ -166,7 +166,7 @@ export default async function ReikiMentorshipInquiryPage({
                 required
                 rows={5}
                 placeholder="You might share your Reiki level, lineage, when you trained and how you currently practice."
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none placeholder:text-[rgba(93,81,72,0.65)] focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none placeholder:text-[var(--color-forest)] focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -178,13 +178,13 @@ export default async function ReikiMentorshipInquiryPage({
                 {supportAreas.map((area) => (
                   <label
                     key={area}
-                    className="flex cursor-pointer items-start gap-3 rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.66)] p-4 leading-[1.55] text-[var(--color-muted)]"
+                    className="flex cursor-pointer items-start gap-3 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 leading-[1.55] text-[var(--color-muted)]"
                   >
                     <input
                       type="checkbox"
                       name="supportAreas"
                       value={area}
-                      className="mt-1 h-4 w-4 shrink-0 accent-[#72594c]"
+                      className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-forest)]"
                     />
                     <span>{area}</span>
                   </label>
@@ -203,7 +203,7 @@ export default async function ReikiMentorshipInquiryPage({
                 name="supportDetails"
                 required
                 rows={5}
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -215,7 +215,7 @@ export default async function ReikiMentorshipInquiryPage({
                 name="businessStage"
                 required
                 defaultValue=""
-                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               >
                 <option value="" disabled>Select one</option>
                 <option value="exploring">I am exploring what professional practice could look like</option>
@@ -233,7 +233,7 @@ export default async function ReikiMentorshipInquiryPage({
               <textarea
                 name="currentChallenge"
                 rows={4}
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -245,7 +245,7 @@ export default async function ReikiMentorshipInquiryPage({
                 name="desiredFeeling"
                 required
                 rows={4}
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -256,7 +256,7 @@ export default async function ReikiMentorshipInquiryPage({
               <textarea
                 name="desiredOutcome"
                 rows={4}
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
 
@@ -268,7 +268,7 @@ export default async function ReikiMentorshipInquiryPage({
                 name="startTiming"
                 required
                 defaultValue=""
-                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="min-h-12 w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               >
                 <option value="" disabled>Select one</option>
                 <option value="as-soon-as-possible">As soon as possible</option>
@@ -285,7 +285,7 @@ export default async function ReikiMentorshipInquiryPage({
               <textarea
                 name="additionalNotes"
                 rows={4}
-                className="w-full min-w-0 rounded-[16px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
+                className="w-full min-w-0 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.16)]"
               />
             </label>
           </div>

@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
@@ -231,19 +232,19 @@ export default function EventsPage() {
       title="Join a community event or organize your own special experience."
       description="Explore upcoming gatherings, weekly yoga classes, seasonal rituals, sound journeys, readings, and private event options."
     >
-      <section className="surface-rose rounded-[34px] border border-[rgba(76,58,48,0.08)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.feature}>
+        <span className={styles.label}>
           Start Here
         </span>
         <h2 className="display-section-title">
           How would you like to connect?
         </h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-3">
+        <div className={styles.pathGrid}>
           {connectionPaths.map((item) => (
             <Link
               key={item.title}
               href={item.href}
-              className="rounded-[20px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.7)] p-5 shadow-[0_14px_44px_rgba(59,41,31,0.06)] transition hover:-translate-y-0.5 hover:bg-[rgba(255,252,248,0.9)]"
+              className={styles.pathCard}
             >
               <strong className="block text-[1.02rem] text-[var(--color-text)]">
                 {item.title}
@@ -258,9 +259,9 @@ export default function EventsPage() {
 
       <div
         id="community-events"
-        className="scroll-mt-28 rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+        className={`scroll-mt-28 ${styles.readingSection}`}
       >
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.label}>
             Community Offerings
           </span>
           <h2 className="display-section-title">
@@ -271,7 +272,7 @@ export default function EventsPage() {
             For a one-on-one session, explore{" "}
             <Link
               href={site.links.soundHealingLongIsland}
-              className="font-bold text-[#5d5148] underline decoration-2 underline-offset-4"
+              className="font-semibold text-[var(--color-forest)] underline decoration-[var(--color-gold)] underline-offset-4"
             >
               private sound baths in Patchogue
             </Link>
@@ -282,7 +283,7 @@ export default function EventsPage() {
             non-refundable. Events hosted and ticketed by another venue follow
             that venue&apos;s ticket policies.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className={styles.actions}>
             <Link
               href="/contact?inquiryType=events&subject=Upcoming%20Event%20Inquiry&draft=Hi%20Kate%2C%20I%27m%20interested%20in%20one%20of%20your%20upcoming%20events.%20I%27d%20love%20more%20details%20about%3A"
               className="button-pill"
@@ -296,9 +297,9 @@ export default function EventsPage() {
         {visibleUpcomingEvents.map((item) => (
           <article
             key={item.href}
-            className={`rounded-[26px] border p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] ${item.cardClass}`}
+            className={`${styles.eventCard} ${item.cardClass}`}
           >
-            <span className="mb-3 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+            <span className={styles.label}>
               {item.eyebrow}
             </span>
             <h3 className="display-card-title">
@@ -310,7 +311,7 @@ export default function EventsPage() {
             <p className="mb-4 mt-4 text-[0.95rem] text-[var(--color-text)]">
               {item.details}
             </p>
-            <Link href={item.href} className="font-bold text-[#5d5148]">
+            <Link href={item.href} className="button-pill">
               {item.cta}
             </Link>
           </article>
@@ -319,11 +320,11 @@ export default function EventsPage() {
 
       <section
         id="weekly-classes"
-        className="surface-beige scroll-mt-28 rounded-[30px] border border-[rgba(76,58,48,0.08)] p-6 shadow-[0_18px_56px_rgba(59,41,31,0.06)] sm:p-8"
+        className={`scroll-mt-28 ${styles.blushPanel}`}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="mb-3 inline-block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+            <span className={styles.label}>
               Weekly Classes
             </span>
             <h2 className="display-section-title">
@@ -340,9 +341,9 @@ export default function EventsPage() {
           {yogaSchedule.map((item) => (
             <article
               key={item.day}
-              className="rounded-[20px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.68)] p-5"
+              className={styles.scheduleCard}
             >
-              <h3 className="text-[0.82rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+              <h3 className={styles.scheduleDay}>
                 {item.day}
               </h3>
               <ul className="mt-4 grid gap-2 text-[0.95rem] text-[var(--color-muted)]">
@@ -360,9 +361,9 @@ export default function EventsPage() {
 
       <section
         id="private-events"
-        className="scroll-mt-28 rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+        className={`scroll-mt-28 ${styles.readingSection}`}
       >
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <span className={styles.label}>
           Private Events & Ceremonies
         </span>
         <h2 className="display-section-title">
@@ -379,7 +380,7 @@ export default function EventsPage() {
         {privateEventPaths.map((item) => (
           <article
             key={item.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className={styles.detailCard}
           >
             <h3 className="display-card-title">
               {item.title}
@@ -387,34 +388,34 @@ export default function EventsPage() {
             <p className="mb-4 mt-3 text-[var(--color-muted)]">
               {item.description}
             </p>
-            <Link href={item.href} className="font-bold text-[#5d5148]">
+            <Link href={item.href} className="button-pill">
               {item.cta}
             </Link>
           </article>
         ))}
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
+      <section className={styles.photoGallery}>
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="flex items-center justify-center overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,255,255,0.45)] p-4 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <div className={styles.galleryPhoto}>
             <img
               src="/homepage-images/events-island-kava-sound.jpeg"
               alt="Island Kava sound bath event setup"
-              className="block h-[18rem] w-full object-contain object-center"
+              className="block h-[22rem] w-full object-cover object-center"
             />
           </div>
-          <div className="flex items-center justify-center overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,255,255,0.45)] p-4 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <div className={styles.galleryPhoto}>
             <img
               src="/homepage-images/events-floating-flower.jpeg"
               alt="Floating sound bath event"
-              className="block h-[18rem] w-full object-contain object-center"
+              className="block h-[22rem] w-full object-cover object-center"
             />
           </div>
-          <div className="flex items-center justify-center overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,255,255,0.45)] p-4 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <div className={styles.galleryPhoto}>
             <img
               src="/homepage-images/events-inhouse-prep.jpeg"
               alt="In-house event setup"
-              className="block h-[18rem] w-full object-contain object-center"
+              className="block h-[22rem] w-full object-cover object-center"
             />
           </div>
         </div>

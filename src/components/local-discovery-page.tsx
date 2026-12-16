@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { site } from "@/lib/site";
@@ -65,9 +66,9 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
         }}
       />
 
-      <section className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.featureGrid}>
+        <div className={styles.featureCopy}>
+          <span className={styles.label}>
             Serving Patchogue & Long Island
           </span>
           <h2 className="display-section-title">{props.introductionTitle}</h2>
@@ -79,7 +80,7 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
               {paragraph}
             </p>
           ))}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className={styles.actions}>
             <Link href={props.primaryCta.href} className="button-pill">
               {props.primaryCta.label}
             </Link>
@@ -89,7 +90,7 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.72)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className={styles.photoFrame}>
           <img
             src={props.image}
             alt={props.imageAlt}
@@ -102,7 +103,7 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
         {props.details.map((detail) => (
           <article
             key={detail.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className={styles.detailCard}
           >
             <h2 className="display-card-title">{detail.title}</h2>
             <p className="mt-4 text-[var(--color-muted)]">{detail.description}</p>
@@ -110,9 +111,9 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
         ))}
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr] sm:p-10">
+      <section className={`grid gap-8 lg:grid-cols-[0.9fr_1.1fr] ${styles.blushPanel}`}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.label}>
             A Grounded, Personal Approach
           </span>
           <h2 className="display-section-title">What to know before you begin.</h2>
@@ -120,15 +121,15 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
         <ul className="grid gap-3 text-[var(--color-muted)]">
           {props.goodToKnow.map((item) => (
             <li key={item} className="flex gap-3">
-              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[rgba(93,81,72,0.8)]" />
+              <span className={styles.bullet} />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.readingSection}>
+        <span className={styles.label}>
           Frequently Asked Questions
         </span>
         <h2 className="display-section-title">A little more clarity.</h2>
@@ -136,9 +137,9 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
           {props.faqs.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-[20px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.7)] p-5 open:bg-[rgba(255,248,242,0.9)]"
+              className={styles.faq}
             >
-              <summary className="cursor-pointer list-none pr-6 font-bold text-[var(--color-text)] marker:content-none">
+              <summary className={styles.faqSummary}>
                 {faq.question}
               </summary>
               <p className="mt-3 max-w-[52rem] text-[var(--color-muted)]">{faq.answer}</p>
@@ -147,12 +148,12 @@ export function LocalDiscoveryPage(props: LocalDiscoveryPageProps) {
         </div>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(246,229,214,0.9),rgba(238,226,218,0.78))] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className={`${styles.blushPanel} ${styles.centeredPanel}`}>
         <h2 className="display-section-title">Ready to explore what feels right for you?</h2>
         <p className="mx-auto mt-4 max-w-[40rem] text-[var(--color-muted)]">
           Connect with Kate to ask a question, choose the right offering, or take the next step.
         </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <div className={`${styles.actions} ${styles.centeredActions}`}>
           <Link href={props.primaryCta.href} className="button-pill">
             {props.primaryCta.label}
           </Link>

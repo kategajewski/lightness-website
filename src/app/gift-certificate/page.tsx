@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Image from "next/image";
 import { HolidayGiftDisclosures } from "@/components/holiday-gift-promotion";
 import { HolidayGiftOrderForm } from "@/components/holiday-gift-order-form";
@@ -44,8 +45,8 @@ const programPrices = [
   },
 ];
 
-const priceRowClass = "flex items-baseline justify-between gap-4 py-2.5";
-const priceClass = "shrink-0 text-right font-bold tabular-nums";
+const priceRowClass = styles.priceRow;
+const priceClass = styles.priceValue;
 
 export const dynamic = "force-dynamic";
 
@@ -62,10 +63,10 @@ export default function GiftCertificatePage() {
       title={holidayActive ? "A Little Light Goes a Long Way" : "Give the gift of healing."}
       description={holidayActive ? "Give a little. Get a little. Receive up to $100 in complimentary healing credit when you purchase a gift certificate through December 15." : "Give someone you love a session, cover the cost of the program they’ve been saving for or help them take the next step toward it."}
     >
-      <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className={styles.featureGrid}>
         <section
           id="gift-amounts"
-          className="rounded-[30px] border border-[var(--color-button-line)] bg-[var(--color-ivory)] p-6 sm:p-8"
+          className={styles.giftAmounts}
         >
           <h2 className="display-section-title">Choose a gift amount.</h2>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -95,7 +96,7 @@ export default function GiftCertificatePage() {
           width={1200}
           height={1500}
           sizes="(min-width: 1024px) 420px, 90vw"
-          className="mx-auto hidden h-auto max-h-[20rem] w-full max-w-[25rem] rounded-[30px] object-cover sm:block lg:max-h-[26rem]"
+          className={styles.photoArch}
         />
       </div>
 
@@ -104,7 +105,7 @@ export default function GiftCertificatePage() {
           What your gift can cover
         </h2>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[26px] border border-[var(--color-button-line)] bg-[var(--color-ivory)] p-6 sm:p-8">
+          <div className={styles.surface}>
             <h3 className="display-card-title">Private Sessions</h3>
             <dl className="mt-4 divide-y divide-[var(--color-button-line)] text-[var(--color-brown)]">
               {sessionPrices.map(({ name, price }) => (
@@ -118,7 +119,7 @@ export default function GiftCertificatePage() {
               Explore healing sessions
             </Link>
           </div>
-          <div className="rounded-[26px] border border-[var(--color-button-line)] bg-[var(--color-ivory)] p-6 sm:p-8">
+          <div className={styles.surface}>
             <h3 className="display-card-title">Training &amp; Mentorship</h3>
             <dl className="mt-4 divide-y divide-[var(--color-button-line)] text-[var(--color-brown)]">
               {programPrices.map(({ name, price, href }) => (

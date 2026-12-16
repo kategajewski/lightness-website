@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signInAction } from "@/app/login/actions";
 import { PageShell } from "@/components/page-shell";
+import styles from "@/components/portal-redesign.module.css";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type LoginPageProps = {
@@ -23,7 +24,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       title="Sign in to your private student and member portal."
       description="Use this space to access Reiki Rising materials, membership resources, replay links, downloads, and other protected content."
     >
-      <section className="grid gap-6 rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
+      <section className={styles.loginShell}>
         <div>
           <h2 className="display-section-title">
             A calm place to return to your learning and resources.
@@ -32,7 +33,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             This portal is a simple home for course materials, replay links, PDFs, and other protected resources, all gathered in one place.
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[22px] bg-[rgba(255,248,242,0.86)] p-5">
+            <div className={styles.loginFeature}>
               <strong className="block text-[1.02rem] text-[var(--color-text)]">
                 Reiki Rising students
               </strong>
@@ -40,7 +41,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 Access your class replays, course materials, and downloadable resources.
               </p>
             </div>
-            <div className="rounded-[22px] bg-[rgba(255,248,242,0.86)] p-5">
+            <div className={styles.loginFeature}>
               <strong className="block text-[1.02rem] text-[var(--color-text)]">
                 Members and future trainings
               </strong>
@@ -50,7 +51,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </div>
           </div>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className={styles.loginForm}>
           {userResult.user ? (
             <>
               <strong className="block text-[1.05rem] text-[var(--color-text)]">
@@ -74,7 +75,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 Use the same email connected to your enrollment, membership, or other active access.
               </p>
               {error ? (
-                <p className="mt-4 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+                <p className={styles.error}>
                   {error}
                 </p>
               ) : null}
@@ -87,7 +88,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                     type="email"
                     name="email"
                     required
-                    className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                    className={styles.input}
                   />
                 </label>
                 <label className="grid gap-2">
@@ -98,7 +99,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                     type="password"
                     name="password"
                     required
-                    className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                    className={styles.input}
                   />
                 </label>
                 <button
@@ -109,7 +110,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 </button>
               </form>
               <div className="mt-5">
-                <Link href="/forgot-password" className="font-bold text-[#5d5148]">
+                <Link href="/forgot-password" className={styles.recoveryLink}>
                   Forgot your password?
                 </Link>
               </div>

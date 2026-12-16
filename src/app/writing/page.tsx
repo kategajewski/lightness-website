@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
@@ -147,9 +148,9 @@ export default async function WritingPage() {
         }}
       />
 
-      <section className="grid gap-7 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center sm:p-10">
-        <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.featureGrid}>
+        <div className={styles.featureCopy}>
+          <span className={styles.label}>
             My Substack
           </span>
           <h2 className="display-section-title">The Lightness of Being</h2>
@@ -157,7 +158,7 @@ export default async function WritingPage() {
             Writing has not always come easily to me, but I wanted a place where I could share what this work really looks like. Some posts are teachings. Some are personal. Some are simply things I am learning as I go.
           </p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className={styles.writingSidebar}>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Want to read along?
           </strong>
@@ -174,18 +175,18 @@ export default async function WritingPage() {
         {articles.map((article) => (
           <article
             key={article.url}
-            className="flex h-full flex-col rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className={styles.articleCard}
           >
-            <div className="flex flex-1 flex-col p-7">
+            <div className={styles.articleBody}>
               <time
                 dateTime={article.publishedAt}
-                className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]"
+                className={styles.label}
               >
                 {formatDate(article.publishedAt)}
               </time>
               <h2 className="mt-3 display-card-title">{article.title}</h2>
               <p className="mt-4 flex-1 text-[var(--color-muted)]">{article.description}</p>
-              <Link href={article.url} className="mt-6 font-bold text-[#5d5148]">
+              <Link href={article.url} className="button-pill mt-6">
                 Read on Substack
               </Link>
             </div>
@@ -193,12 +194,12 @@ export default async function WritingPage() {
         ))}
       </section>
 
-      <section className="surface-rose rounded-[30px] border border-[rgba(76,58,48,0.08)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className={`${styles.blushPanel} ${styles.centeredPanel}`}>
         <h2 className="display-section-title">Read what speaks to you.</h2>
         <p className="mx-auto mt-4 max-w-[40rem] text-[var(--color-muted)]">
           Browse the latest articles, visit my full Substack or learn more about working with me.
         </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <div className={`${styles.actions} ${styles.centeredActions}`}>
           <Link href={publicationUrl} className="button-pill">Visit the Full Publication</Link>
           <Link href={site.links.services} className="button-pill">Explore Healing Sessions</Link>
         </div>

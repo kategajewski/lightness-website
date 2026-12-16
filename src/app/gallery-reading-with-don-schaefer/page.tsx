@@ -83,7 +83,7 @@ export default function GalleryReadingWithDonSchaeferPage() {
       />
 
       <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[34px] border border-[var(--color-line)] bg-[var(--color-cream)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <img
             src="/homepage-images/space-detail-2.jpeg"
             alt="A quiet, warmly lit detail inside The Lightness of Being."
@@ -91,7 +91,7 @@ export default function GalleryReadingWithDonSchaeferPage() {
           />
         </div>
 
-        <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(248,242,235,0.92),rgba(239,229,217,0.88))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(248,242,235,0.92),rgba(239,229,217,0.88))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             With Evidential Psychic Medium Don Schaefer
           </span>
@@ -108,7 +108,7 @@ export default function GalleryReadingWithDonSchaeferPage() {
             {eventDetails.map((detail) => (
               <div
                 key={detail.label}
-                className="rounded-[20px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.68)] p-5"
+                className="rounded-[20px] border border-[var(--color-line)] bg-[var(--color-cream)] p-5"
               >
                 <span className="mb-1 block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
                   {detail.label}
@@ -123,7 +123,7 @@ export default function GalleryReadingWithDonSchaeferPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-[20px] border border-[rgba(76,58,48,0.22)] bg-[rgba(255,251,246,0.92)] p-5">
+          <div className="mt-8 rounded-[20px] border border-[var(--color-line)] bg-[var(--color-cream)] p-5">
             <h3 className="text-[1.08rem] font-semibold">Please include 11/12 in your Venmo note</h3>
             <p className="mt-2 text-[var(--color-muted)]">
               Send $50 to Don at <strong>@donald-schaefer-12</strong> and add

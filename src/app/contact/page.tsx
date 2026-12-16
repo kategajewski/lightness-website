@@ -1,3 +1,4 @@
+import styles from "@/app/marketing-redesign.module.css";
 import Link from "next/link";
 import { submitContactInquiry } from "@/app/contact/actions";
 import { FormSecurityFields } from "@/components/form-security-fields";
@@ -90,10 +91,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             : "Whether you want to ask about sessions, training, events, or corporate wellness, this is the place to begin."
       }
     >
-      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div className="grid gap-6">
-          <div className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <div className="mx-auto w-full max-w-[20rem]">
+      <section className={styles.photoBand}>
               <img
                 src={
                   isSoundTrainingWaitlist
@@ -105,13 +103,15 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     ? "Kate facilitating a sound healing experience with crystal singing bowls"
                     : "Kate Gajewski waving hello at The Lightness of Being"
                 }
-                className="block h-auto w-full rounded-[34px] object-contain object-center"
+                className={styles.portraitImage}
               />
-            </div>
-          </div>
+      </section>
 
-          <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <div className={styles.contactLayout}>
+        <div className="grid gap-6">
+
+          <div className={styles.contactDetails}>
+            <span className={styles.eyebrow}>
               Contact Details
             </span>
             <h2 className="display-section-title">
@@ -128,7 +128,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <strong className="mb-1 block text-[var(--color-text)]">
                   Book a Session
                 </strong>
-                <Link href={site.links.calendly} className="font-bold text-[#5d5148]">
+                <Link href={site.links.calendly} className={styles.textLink}>
                   Open Calendly
                 </Link>
               </div>
@@ -136,7 +136,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <strong className="mb-1 block text-[var(--color-text)]">
                   General Contact
                 </strong>
-                <Link href="mailto:kate@bethelightness.com" className="font-bold text-[#5d5148]">
+                <Link href="mailto:kate@bethelightness.com" className={styles.textLink}>
                   kate@bethelightness.com
                 </Link>
               </div>
@@ -144,7 +144,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <strong className="mb-1 block text-[var(--color-text)]">
                   Instagram
                 </strong>
-                <Link href={site.social.instagram} className="font-bold text-[#5d5148]">
+                <Link href={site.social.instagram} className={styles.textLink}>
                   @thelightness0fbeing
                 </Link>
               </div>
@@ -154,28 +154,28 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
         <form
           action={submitContactInquiry}
-          className="surface-rose rounded-[34px] border border-[rgba(76,58,48,0.08)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+          className={styles.contactForm}
         >
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.eyebrow}>
             Contact Form
           </span>
 
           <FormSecurityFields />
 
           {status === "success" ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(124,163,130,0.22)] bg-[rgba(168,178,159,0.22)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.feedback}>
               Your message was sent successfully.
             </p>
           ) : null}
 
           {status === "error" ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.feedback}>
               {message ?? "There was a problem submitting the form."}
             </p>
           ) : null}
 
           {isTrainingWaitlist ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               {isSoundTrainingWaitlist
                 ? "This will add you to the Sound Practitioner Training waitlist. No payment is required."
                 : "This inquiry will be sent as a training request for the next Reiki Rising cohort."}
@@ -183,32 +183,32 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           ) : null}
 
           {isReikiMentorshipInquiry ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               This inquiry will be sent directly to Kate so you can begin a
               personal conversation about the six or twelve-week mentorship.
             </p>
           ) : null}
 
           {isPrivateEventInquiry ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               This inquiry will be sent as an events and ceremonies request so Kate can respond more personally.
             </p>
           ) : null}
 
           {isWeddingInquiry ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               This inquiry will be sent as a wedding officiation request so Kate can respond with the right next steps.
             </p>
           ) : null}
 
           {isUpcomingEventInquiry ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               This inquiry will be sent as an upcoming events request so Kate can reply with the right details.
             </p>
           ) : null}
 
           {isCorporateInquiry ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className={styles.notice}>
               This inquiry will be sent as a corporate wellness request so Kate can respond with a more tailored proposal.
             </p>
           ) : null}
@@ -222,7 +222,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 type="text"
                 name="name"
                 required
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className={styles.field}
               />
             </label>
 
@@ -235,7 +235,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   type="email"
                   name="email"
                   required
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className={styles.field}
                 />
               </label>
 
@@ -246,7 +246,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <input
                   type="tel"
                   name="phone"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className={styles.field}
                 />
               </label>
             </div>
@@ -258,7 +258,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <select
                 name="inquiryType"
                 defaultValue={inquiryType}
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className={styles.field}
               >
                 {inquiryOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -277,7 +277,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 required
                 defaultValue={initialMessage}
                 rows={6}
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className={styles.field}
               />
             </label>
           </div>
@@ -286,7 +286,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
           <button
             type="submit"
-            className="button-pill mt-6"
+            className={`button-pill mt-6 ${styles.compactButton}`}
           >
             {isReikiMentorshipInquiry
               ? "Send Mentorship Inquiry"
@@ -296,8 +296,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </button>
         </form>
 
-        <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10 lg:col-span-2">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <div className={styles.newsletter}>
+          <span className={styles.eyebrow}>
             Email Updates
           </span>
           <h2 className="display-section-title">
@@ -308,7 +308,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             healing, private ceremonies and membership updates. You can choose
             the topics that feel relevant to you.
           </p>
-          <Link href={site.links.emailUpdates} className="button-pill mt-6">
+          <Link href={site.links.emailUpdates} className={`button-pill mt-6 ${styles.compactButton}`}>
             Join Email Updates
           </Link>
         </div>

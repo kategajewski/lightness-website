@@ -113,9 +113,9 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
   }
 
   return (
-    <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+    <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
       {status === "loading" ? (
-        <p className="rounded-[18px] border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.86)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+        <p className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
           {text.waiting}
         </p>
       ) : null}
@@ -132,7 +132,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
       ) : null}
 
       {status === "error" ? (
-        <p className="rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+        <p className="rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[var(--color-blush)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
           {message}
         </p>
       ) : null}
@@ -148,7 +148,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
-              className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+              className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
             />
           </label>
 
@@ -161,7 +161,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
               required
-              className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+              className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
             />
           </label>
 

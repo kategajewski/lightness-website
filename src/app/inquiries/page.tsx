@@ -49,7 +49,7 @@ export default async function InquiriesPage() {
       title="Website inquiries in one calm place."
       description="This private page brings together contact forms, email signups and saved quiz results so you can see who is reaching out."
     >
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
         <div>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Signed in as {user.email}
@@ -66,7 +66,7 @@ export default async function InquiriesPage() {
         </Link>
       </section>
 
-      <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+      <section className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
@@ -86,7 +86,7 @@ export default async function InquiriesPage() {
             {inquiries.map((inquiry) => (
               <article
                 key={inquiry.id}
-                className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6"
+                className="rounded-[24px] bg-[var(--color-cream)] p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -121,7 +121,7 @@ export default async function InquiriesPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-8 rounded-[24px] bg-[rgba(255,248,242,0.86)] px-6 py-5 text-[var(--color-muted)]">
+          <p className="mt-8 rounded-[24px] bg-[var(--color-cream)] px-6 py-5 text-[var(--color-muted)]">
             No inquiries have come through yet.
           </p>
         )}

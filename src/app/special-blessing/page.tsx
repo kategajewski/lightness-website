@@ -66,7 +66,7 @@ export default function SpecialBlessingPage() {
       description="From mother blessingways and baby blessings to home clearings and custom rituals, these offerings are designed to honor life transitions in a way that feels personal, held, and deeply aligned."
     >
       <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Personalized Sacred Gatherings
           </span>
@@ -97,7 +97,7 @@ export default function SpecialBlessingPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--color-line)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <div className="mx-auto w-full max-w-[20rem]">
             <img
               src="/homepage-images/private-events-ceremony.jpeg"
@@ -112,14 +112,14 @@ export default function SpecialBlessingPage() {
         {offerings.map((item) => (
           <article
             key={item.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           >
             <h3 className="display-card-title">
               {item.title}
             </h3>
             <p className="mt-4 text-[var(--color-muted)]">{item.description}</p>
             {item.href ? (
-              <Link href={item.href} className="mt-5 inline-block font-bold text-[#5d5148]">
+              <Link href={item.href} className="mt-5 inline-block font-bold text-[var(--color-forest)]">
                 {item.cta}
               </Link>
             ) : null}
@@ -127,7 +127,7 @@ export default function SpecialBlessingPage() {
         ))}
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             What to Expect
@@ -141,7 +141,7 @@ export default function SpecialBlessingPage() {
             and helps shape a ceremony that feels grounded, personal, and intentional.
           </p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Good to know
           </strong>

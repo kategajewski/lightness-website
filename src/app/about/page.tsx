@@ -1,3 +1,4 @@
+import styles from "@/app/marketing-redesign.module.css";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -36,16 +37,16 @@ export default function AboutPage() {
       title="Meet the practitioner behind The Lightness of Being."
       description="Discover the path of Kate Gajewski, a holistic practitioner, teacher, and mentor whose work integrates energy medicine, sound healing, and hypnotherapy, offering deeply personalized support both in-person in Patchogue, New York, and remotely."
     >
-      <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-        <div className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(180deg,rgba(255,250,245,0.96),rgba(243,232,222,0.92))] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
+      <div className={styles.contents}>
+        <div className={styles.photoBand}>
           <img
             src="/homepage-images/katehero1.jpeg"
             alt="Kate Gajewski smiling in a blue chair at The Lightness of Being"
-            className="block h-auto max-h-[36rem] w-full rounded-[24px] object-contain object-center"
+            className={styles.portraitImage}
           />
         </div>
 
-        <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className={styles.readingPanel}>
           <h2 className="display-section-title">
             Healing that feels both spiritual and embodied.
           </h2>
@@ -67,10 +68,10 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="surface-rose rounded-[34px] border border-[rgba(76,58,48,0.08)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <div className={styles.contents}>
+        <div className={styles.contents}>
+          <div className={styles.readingPanel}>
+            <span className={styles.eyebrow}>
               Kate&apos;s Path
             </span>
             <h2 className="max-w-[22ch] display-section-title">
@@ -100,18 +101,18 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[19rem] overflow-hidden rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,248,242,0.8)] p-3">
+          <div className={styles.photoBand}>
             <img
               src="/homepage-images/katedoor.jpeg"
               alt="Kate Gajewski smiling in the doorway at The Lightness of Being"
-              className="block h-auto w-full rounded-[22px] object-contain object-center"
+              className={styles.portraitImage}
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86)),linear-gradient(0deg,rgba(248,242,235,0.52),rgba(248,242,235,0.52)),url('/homepage-images/ghl-healing-session.webp')] bg-cover bg-center p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <div className={styles.readingPanel}>
+        <span className={styles.eyebrow}>
           Why Work With Kate
         </span>
         <h2 className="max-w-[22ch] display-section-title">
@@ -131,8 +132,8 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <div className={styles.readingPanel}>
+        <span className={styles.eyebrow}>
           Training & Background
         </span>
         <h2 className="max-w-[22ch] display-section-title">
@@ -142,15 +143,15 @@ export default function AboutPage() {
           {credentials.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-3 border-b border-[rgba(76,58,48,0.08)] pb-3 text-[var(--color-text)]"
+              className={styles.credential}
             >
-              <span className="mt-[0.45rem] h-1.5 w-1.5 flex-none rounded-full bg-[rgba(93,81,72,0.8)]" />
+              <span className={styles.credentialDot} />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-8 rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,248,242,0.72)] p-6">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <div className={styles.recognition}>
+          <span className={styles.eyebrow}>
             Recognition
           </span>
           <ul className="grid gap-3 text-[var(--color-text)]">

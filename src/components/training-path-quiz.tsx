@@ -379,7 +379,7 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
       <section
         ref={quizRef}
         aria-labelledby="training-path-quiz-title"
-        className="relative scroll-mt-36 overflow-hidden rounded-[32px] border border-[rgba(115,82,67,0.18)] bg-[#ead8cc] px-6 py-10 shadow-[0_28px_85px_rgba(89,59,45,0.14)] sm:px-10 sm:py-12 lg:px-14"
+        className="relative scroll-mt-36 overflow-hidden rounded-[32px] border border-[rgba(115,82,67,0.18)] bg-[var(--color-blush)] px-6 py-10 shadow-[0_28px_85px_rgba(89,59,45,0.14)] sm:px-10 sm:py-12 lg:px-14"
       >
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[rgba(255,247,239,0.5)] blur-3xl" />
         <div className="relative mx-auto max-w-[50rem] text-center">
@@ -418,11 +418,11 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
     <section
       ref={quizRef}
       aria-labelledby="training-path-quiz-title"
-      className="scroll-mt-36 overflow-hidden rounded-[32px] border border-[rgba(115,82,67,0.18)] bg-[#ead8cc] shadow-[0_28px_85px_rgba(89,59,45,0.14)]"
+      className="scroll-mt-36 overflow-hidden rounded-[32px] border border-[rgba(115,82,67,0.18)] bg-[var(--color-blush)] shadow-[0_28px_85px_rgba(89,59,45,0.14)]"
     >
       <div className="h-1.5 bg-[rgba(76,58,48,0.08)]">
         <div
-          className="h-full bg-[#8b6f60] transition-[width] duration-500 ease-out motion-reduce:transition-none"
+          className="h-full bg-[var(--color-forest)] transition-[width] duration-500 ease-out motion-reduce:transition-none"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -464,14 +464,14 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
                 </div>
               </div>
 
-              <div className="rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,255,255,0.48)] p-6 sm:p-8">
+              <div className="rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 sm:p-8">
                 <h3 className="font-display text-[1.65rem] leading-tight">
                   Why this path may fit you
                 </h3>
                 <ul className="mt-5 grid gap-4 text-[var(--color-muted)]">
                   {result.reasons.map((reason) => (
                     <li key={reason} className="flex gap-3 leading-[1.65]">
-                      <span aria-hidden="true" className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#8b6f60]" />
+                      <span aria-hidden="true" className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-forest)]" />
                       <span>{reason}</span>
                     </li>
                   ))}
@@ -481,7 +481,7 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
                     {closingReflection}
                   </p>
                 ) : null}
-                <p className="mt-6 border-t border-[rgba(76,58,48,0.1)] pt-5 text-sm leading-[1.65] text-[var(--color-muted)]">
+                <p className="mt-6 border-t border-[var(--color-line)] pt-5 text-sm leading-[1.65] text-[var(--color-muted)]">
                   This recommendation is here to offer clarity and support. Take
                   time to explore the suggested path or paths and notice what
                   feels most aligned for you.
@@ -489,7 +489,7 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
               </div>
             </div>
 
-            <div className="mt-9 rounded-[26px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,250,245,0.7)] p-6 sm:p-8">
+            <div className="mt-9 rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 sm:p-8">
               {deliveryState.status === "success" ? (
                 <div role="status">
                   <span className="mb-3 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
@@ -547,7 +547,7 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
                           required
                           autoComplete="given-name"
                           maxLength={80}
-                          className="min-h-12 rounded-[16px] border border-[rgba(76,58,48,0.16)] bg-[rgba(255,255,255,0.72)] px-4 font-normal outline-none transition focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.18)]"
+                          className="min-h-12 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 font-normal outline-none transition focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.18)]"
                         />
                       </label>
                       <label className="grid gap-2 text-sm font-bold text-[var(--color-text)]">
@@ -558,17 +558,17 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
                           required
                           autoComplete="email"
                           maxLength={254}
-                          className="min-h-12 rounded-[16px] border border-[rgba(76,58,48,0.16)] bg-[rgba(255,255,255,0.72)] px-4 font-normal outline-none transition focus:border-[#8b6f60] focus:ring-2 focus:ring-[rgba(139,111,96,0.18)]"
+                          className="min-h-12 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 font-normal outline-none transition focus:border-[var(--color-forest)] focus:ring-2 focus:ring-[rgba(139,111,96,0.18)]"
                         />
                       </label>
                     </div>
 
-                    <label className="flex cursor-pointer items-start gap-3 rounded-[18px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,255,255,0.42)] p-4 text-sm leading-[1.6] text-[var(--color-muted)]">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 text-sm leading-[1.6] text-[var(--color-muted)]">
                       <input
                         type="checkbox"
                         name="reikiUpdates"
                         value="yes"
-                        className="mt-1 h-4 w-4 shrink-0 accent-[#72594c]"
+                        className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-forest)]"
                       />
                       <span>
                         Yes, I would also like occasional Reiki course and
@@ -585,7 +585,7 @@ export function TrainingPathQuiz({ turnstileSiteKey }: TrainingPathQuizProps) {
                           defer
                           strategy="afterInteractive"
                         />
-                        <div className="overflow-hidden rounded-[18px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.72)] p-3">
+                        <div className="overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] p-3">
                           <div
                             className="cf-turnstile"
                             data-sitekey={turnstileSiteKey}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "@/components/portal-redesign.module.css";
 import { redirect } from "next/navigation";
 import { getCurrentUserWithAccess, hasActiveAccess } from "@/lib/member-access";
 
@@ -37,12 +38,12 @@ export default async function SoundTrainingLibraryPage() {
   }
 
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top_left,_rgba(221,202,183,0.7),_transparent_36%),radial-gradient(circle_at_top_right,_rgba(168,178,159,0.35),_transparent_28%)]" />
+    <main className={styles.library}>
+      <div className={styles.libraryBackdrop} />
 
-      <section className="mx-auto grid w-full max-w-[1180px] gap-10 px-4 pb-8 pt-16 sm:px-6 lg:grid-cols-[0.92fr_1.08fr]">
+      <section className={styles.libraryHero}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.eyebrow}>
             Sound Training Attendee Resources
           </span>
           <h1 className="display-page-title">
@@ -70,7 +71,7 @@ export default async function SoundTrainingLibraryPage() {
         </div>
 
         <div
-          className="min-h-[460px] rounded-[32px] bg-cover bg-center shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+          className={styles.archBackground}
           style={{
             backgroundImage:
               "linear-gradient(180deg, rgba(76,58,48,0.08), rgba(76,58,48,0.22)), url('/homepage-images/ghl-sound-room.webp')",
@@ -79,17 +80,17 @@ export default async function SoundTrainingLibraryPage() {
       </section>
 
       <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-4 pb-16 sm:px-6">
-        <div className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <div className={styles.panel}>
+          <span className={styles.eyebrow}>
             Resource Roadmap
           </span>
           <div className="grid gap-5 lg:grid-cols-2">
             {modules.map((module, index) => (
               <article
                 key={module.title}
-                className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6"
+                className={styles.moduleCard}
               >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(168,178,159,0.25)] text-[0.95rem] font-bold text-[var(--color-text)]">
+                <div className={styles.moduleNumber}>
                   {index + 1}
                 </div>
                 <h2 className="display-card-title">
@@ -104,8 +105,8 @@ export default async function SoundTrainingLibraryPage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
-          <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <section className={styles.panel}>
+            <span className={styles.eyebrow}>
               What Comes Next
             </span>
             <h2 className="display-section-title">
@@ -119,8 +120,8 @@ export default async function SoundTrainingLibraryPage() {
             </ul>
           </section>
 
-          <aside className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <aside className={styles.panel}>
+            <span className={styles.eyebrow}>
               Access Check
             </span>
             <strong className="block text-[1.08rem]">

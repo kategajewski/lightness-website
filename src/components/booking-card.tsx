@@ -1,10 +1,11 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import { booking } from "@/lib/site";
 
 export function BookingCard() {
   return (
-    <div className="surface-rose rounded-[34px] border border-[var(--color-line)] p-8 shadow-[0_12px_36px_rgba(59,41,31,0.04)] sm:p-10">
-      <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+    <div className={styles.bookingFeature}>
+      <span className={styles.label}>
         Monthly Membership
       </span>
       <h2 className="display-section-title">
@@ -13,7 +14,7 @@ export function BookingCard() {
       <p className="mt-4 max-w-[42rem] text-[var(--color-muted)]">
         {booking.primaryDescription}
       </p>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className={styles.actions}>
         <Link href={booking.primaryHref} className="button-pill">
           {booking.primaryLabel}
         </Link>

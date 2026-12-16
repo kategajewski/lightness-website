@@ -9,7 +9,7 @@ export default function CreatePasswordPage() {
       title="Create your password for the student portal."
       description="Use the setup link from your welcome email to choose your password and enter your protected Reiki Rising course space."
     >
-      <section className="grid gap-6 rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="grid gap-6 rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Student Access
@@ -26,7 +26,7 @@ export default function CreatePasswordPage() {
             Forgot Password from the login page to send yourself a fresh link.
           </p>
           <div className="mt-6">
-            <Link href="/login" className="font-bold text-[#5d5148]">
+            <Link href="/login" className="font-bold text-[var(--color-forest)]">
               Back to login
             </Link>
           </div>

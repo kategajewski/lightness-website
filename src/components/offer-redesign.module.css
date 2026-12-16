@@ -1,0 +1,477 @@
+.feature,
+.featureGrid,
+.bookingFeature,
+.photoGallery {
+  position: relative;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  box-shadow: 0 0 0 100vmax var(--color-forest);
+  clip-path: inset(0 -100vmax);
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.featureCopy {
+  min-width: 0;
+}
+
+.featureCopy h2,
+.feature > h2,
+.bookingFeature > h2,
+.giftAmounts > h2 {
+  color: var(--color-cream);
+}
+
+.featureCopy > p,
+.featureCopy > ul,
+.bookingFeature > p,
+.bookingFeature > ul {
+  color: var(--color-cream);
+  line-height: 1.75;
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-family: var(--font-lightness-brand), Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.featureCopy > .label,
+.feature > .label,
+.bookingFeature > .label {
+  color: var(--color-cream);
+}
+
+.label::after {
+  display: block;
+  width: 3.2rem;
+  height: 1px;
+  margin-top: 0.9rem;
+  background: var(--color-gold);
+  content: "";
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.actions > a,
+.actions > form {
+  flex: 0 1 11rem;
+  min-width: 0;
+  max-width: 15rem;
+}
+
+.actions > form > button {
+  width: 100%;
+  height: 100%;
+}
+
+.centeredActions {
+  justify-content: center;
+}
+
+.feature :global(.button-pill),
+.featureGrid :global(.button-pill),
+.bookingFeature :global(.button-pill) {
+  border-color: var(--color-rose);
+  background: var(--color-rose);
+  color: var(--color-ink);
+}
+
+.feature :global(.button-pill):hover,
+.featureGrid :global(.button-pill):hover,
+.bookingFeature :global(.button-pill):hover {
+  background: var(--color-blush);
+}
+
+.feature :is(a, button, input, select, textarea):focus-visible,
+.featureGrid :is(a, button, input, select, textarea):focus-visible,
+.bookingFeature :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--color-cream);
+}
+
+.photoArch,
+.photoFrame {
+  overflow: hidden;
+  border: 2px solid var(--color-gold);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  background: var(--color-forest);
+}
+
+.photoArch {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+  max-height: 36rem;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.photoFrame {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+}
+
+.photoFrame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+.surface,
+.readingSection,
+.articleCard {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 50%, transparent);
+  border-radius: 0.75rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.surface {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.readingSection {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.readingSection p,
+.surface p,
+.articleCard p {
+  line-height: 1.75;
+}
+
+.blushPanel {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 50%, transparent);
+  border-radius: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-blush);
+  color: var(--color-ink);
+}
+
+.centeredPanel {
+  text-align: center;
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pathCard {
+  border-top: 1px solid var(--color-gold);
+  padding: 1.5rem 1rem 0;
+  color: var(--color-cream);
+}
+
+.pathCard strong {
+  color: var(--color-cream);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pathCard span {
+  color: var(--color-cream);
+}
+
+.pathCard:hover {
+  background: color-mix(in srgb, var(--color-cream) 5%, transparent);
+}
+
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--color-gold);
+  border-radius: 0.75rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: var(--color-cream) !important;
+  box-shadow: none;
+}
+
+.eventCard > p {
+  line-height: 1.7;
+}
+
+.eventCard > a {
+  margin-top: auto;
+}
+
+.scheduleCard {
+  border-top: 1px solid var(--color-gold);
+  padding: 1.5rem 0 0;
+}
+
+.scheduleDay {
+  font-family: var(--font-lightness-brand), Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-forest);
+}
+
+.detailCard {
+  border-top: 1px solid var(--color-gold);
+  padding: 1.75rem 0 0;
+  color: var(--color-ink);
+}
+
+.detailCard p {
+  line-height: 1.75;
+}
+
+.photoGallery {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.galleryPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--color-gold);
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+.galleryPhoto img {
+  display: block;
+  width: 100%;
+  height: 22rem;
+  object-fit: cover;
+  object-position: center;
+}
+
+.writingSidebar {
+  border: 1px solid var(--color-gold);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.articleCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.articleBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 0;
+}
+
+.giftAmounts {
+  min-width: 0;
+  scroll-margin-top: 7rem;
+}
+
+.giftAmounts > div > form > p {
+  color: var(--color-cream);
+}
+
+.giftAmounts :global(#holiday-gift-terms) {
+  border-radius: 0.75rem;
+  background: var(--color-cream);
+  padding: 1.25rem;
+  color: var(--color-ink);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.priceRow > dt {
+  min-width: 0;
+}
+
+.priceValue {
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.membershipPhoto {
+  min-height: 34rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.bullet {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.bookingFeature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.7fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.bookingFeature > * {
+  grid-column: 1;
+}
+
+.bookingFeature::after {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: stretch;
+  min-height: 24rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  background: url("/homepage-images/ghl-healing-session.webp") center / cover;
+  content: "";
+}
+
+.offerCard {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border-radius: 0.75rem;
+  background: var(--color-cream);
+  box-shadow: none;
+}
+
+.offerPhoto {
+  min-height: 19rem;
+  margin: 1rem 1rem 0;
+  border: 2px solid var(--color-gold);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  background-position: center;
+  background-size: cover;
+}
+
+.offerBody {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem;
+}
+
+.priceBadge {
+  border-radius: 0.25rem;
+  background: var(--color-blush);
+  padding: 0.35rem 0.65rem;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+}
+
+.audience {
+  border-left: 1px solid var(--color-gold);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--color-ink);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.faq {
+  border-top: 1px solid var(--color-gold);
+  padding-block: 1.25rem;
+}
+
+.faqSummary {
+  cursor: pointer;
+  padding: 0.5rem 1rem 0.5rem 0;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.faqSummary:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .featureGrid,
+  .bookingFeature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .pathGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pathCard {
+    padding-inline: 0;
+  }
+
+  .actions {
+    gap: 0.65rem;
+  }
+
+  .actions > a,
+  .actions > form {
+    flex: 1 1 8rem;
+    max-width: 15rem;
+  }
+
+  .photoArch,
+  .photoFrame {
+    max-width: 22rem;
+  }
+
+  .membershipPhoto {
+    min-height: 28rem;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+
+  .bookingFeature::after {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 24rem;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+
+  .galleryPhoto {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .offerBody {
+    padding: 1.5rem;
+  }
+}

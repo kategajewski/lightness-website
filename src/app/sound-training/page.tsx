@@ -20,7 +20,7 @@ export default function SoundTrainingPage() {
   return (
     <PageShell eyebrow="Enrollment Is Open" title="Sound Practitioner Training" description="January 29–31, 2027 • Free Spirits Yoga, Rocky Point, NY • With Kate Gajewski & Raquel Vamos">
       <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <h2 className="display-section-title">Some of us don’t just hear sound. We feel it in our bones.</h2>
           <div className="mt-5 space-y-5 text-[1.03rem] leading-[1.8] text-[var(--color-muted)]">
             <p>The note that lingers long after the bowl goes quiet. The breath that finally softens. That feeling of coming back to yourself without needing to find the words.</p>
@@ -41,11 +41,11 @@ export default function SoundTrainingPage() {
           <h2 className="display-section-title mt-4">Deepen your listening. Develop your practice.</h2>
         </div>
         <div className="grid gap-5 lg:grid-cols-3">
-          {explorations.map((item) => <article key={item.title} className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7"><h3 className="display-card-title">{item.title}</h3><p className="mt-4 leading-[1.8] text-[var(--color-muted)]">{item.description}</p></article>)}
+          {explorations.map((item) => <article key={item.title} className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7"><h3 className="display-card-title">{item.title}</h3><p className="mt-4 leading-[1.8] text-[var(--color-muted)]">{item.description}</p></article>)}
         </div>
       </section>
 
-      <section className="grid gap-8 rounded-[30px] bg-[rgba(255,251,246,0.78)] p-8 sm:p-10 lg:grid-cols-2">
+      <section className="grid gap-8 rounded-[30px] bg-[var(--color-cream)] p-8 sm:p-10 lg:grid-cols-2">
         <div>
           <h2 className="display-section-title">No gatekeeping. We share what we know.</h2>
           <p className="mt-5 leading-[1.8] text-[var(--color-muted)]">You’ll receive a training manual, foundational teaching, hands-on guidance and space to experiment. Bring your curiosity, your questions and the part of you that knows there is something here worth exploring.</p>
@@ -66,19 +66,19 @@ export default function SoundTrainingPage() {
         </div>
       </section>
 
-      <section id="enroll" className="scroll-mt-28 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 sm:p-10">
+      <section id="enroll" className="scroll-mt-28 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 sm:p-10">
         <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Reserve Your Place</span>
         <h2 className="display-section-title mt-4">If you’ve been feeling the call, this is your invitation.</h2>
         <p className="mt-4 max-w-[42rem] leading-[1.8] text-[var(--color-muted)]">Three days to listen more deeply, explore freely and begin bringing your sound practice to life. Both tuition options include the full training, your manual and hands-on guidance.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          <article className="rounded-[24px] border border-[rgba(76,58,48,0.12)] p-6 sm:p-8">
+          <article className="rounded-[24px] border border-[var(--color-line)] p-6 sm:p-8">
             <h3 className="display-card-title">Pay in full</h3>
             <p className="mt-4 text-3xl font-semibold">$1,344</p>
             <p className="mt-3 text-[var(--color-muted)]">One payment. Your place is reserved.</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">Save $100.10 compared with the payment plan.</p>
             <Link href="/checkout/sound-training" className="button-pill mt-6">Reserve My Place</Link>
           </article>
-          <article className="rounded-[24px] border border-[rgba(76,58,48,0.12)] p-6 sm:p-8">
+          <article className="rounded-[24px] border border-[var(--color-line)] p-6 sm:p-8">
             <h3 className="display-card-title">Six-payment plan</h3>
             <p className="mt-4 text-3xl font-semibold">$333 today</p>
             <p className="mt-3 text-[var(--color-muted)]">Then $222.22 monthly for five months, starting one month after registration.</p>

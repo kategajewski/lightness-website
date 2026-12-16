@@ -134,7 +134,7 @@ export default async function EventAttendancePage() {
       title="A clear list of who bought tickets."
       description="This private page collects completed Stripe event purchases so each upcoming gathering has a clean attendance list."
     >
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
         <div>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Signed in as {user.email}
@@ -154,7 +154,7 @@ export default async function EventAttendancePage() {
       </section>
 
       {error ? (
-        <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <section className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <h2 className="display-section-title">Attendance table is not ready yet.</h2>
           <p className="mt-4 text-[var(--color-muted)]">
             The page is built, but Supabase still needs the{" "}
@@ -164,7 +164,7 @@ export default async function EventAttendancePage() {
       ) : null}
 
       {!error && upcomingEventGroups.length === 0 ? (
-        <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <section className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <h2 className="display-section-title">No upcoming event purchases yet.</h2>
           <p className="mt-4 text-[var(--color-muted)]">
             Once someone completes an event checkout through Stripe, their name and email will appear here.
@@ -176,7 +176,7 @@ export default async function EventAttendancePage() {
         ? upcomingEventGroups.map(([eventSlug, rows]) => (
             <section
               key={eventSlug}
-              className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+              className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
             >
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -193,7 +193,7 @@ export default async function EventAttendancePage() {
                 {rows.map((attendee) => (
                   <article
                     key={attendee.id}
-                    className="rounded-[22px] bg-[rgba(255,248,242,0.86)] p-5"
+                    className="rounded-[22px] bg-[var(--color-cream)] p-5"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>

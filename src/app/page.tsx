@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FlowerOfLife, BrandIcon } from "@/components/brand-motif";
 import { HolidayGiftBanner } from "@/components/holiday-gift-promotion";
 import { isHolidayCampaignOpenForPurchase } from "@/lib/holiday-gift-campaign";
 import Link from "next/link";
@@ -40,24 +41,24 @@ export default function Home() {
   const featuredTestimonial = testimonials.find((item) => item.featured);
 
   return (
-    <main className="flex min-h-[calc(100vh-82px)] flex-col bg-[var(--color-ivory)] text-[var(--color-text)]">
+    <main className="home-page">
       {isHolidayCampaignOpenForPurchase() ? <HolidayGiftBanner /> : null}
-      <section className="bg-[var(--color-rose-soft)]">
-        <div className="mx-auto grid w-full max-w-[1180px] items-center gap-8 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-[1.16fr_1fr] lg:gap-8 lg:px-9 lg:pb-8 xl:gap-10 xl:px-6">
-          <div>
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
             <span className="home-eyebrow mb-5">
               Energy Healing with Kate Gajewski
             </span>
             <h1 className="display-page-title home-hero-title">
-              Come home<br /> to yourself.
+              Come home<br /> to <em>yourself.</em>
             </h1>
-            <p className="mt-6 max-w-[36rem] text-[0.94rem] leading-[1.55] text-[var(--color-brown)]">
+            <p className="home-hero-text">
               Step into a sacred space where intuition leads and healing
               unfolds. Through Reiki, hypnotherapy, sound therapy and holistic
               practices, Kate gently guides you back to your essence: light,
               whole and aligned.
             </p>
-            <p className="mt-4 max-w-[36rem] text-[0.94rem] leading-[1.55] text-[var(--color-brown)]">
+            <p className="home-hero-text">
               In Patchogue, New York, Kate offers{" "}
               <Link href={site.links.reikiHealingLongIsland} className="font-semibold underline underline-offset-4">
                 Reiki and energy healing
@@ -68,7 +69,7 @@ export default function Home() {
               </Link>
               . Remote sessions are also available.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
+            <div className="home-actions">
               <Link href={site.links.services} className="button-pill">
                 Book a Session
               </Link>
@@ -80,20 +81,23 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto h-[360px] w-full max-w-[32rem] overflow-hidden rounded-[28px] sm:h-[460px] lg:h-[460px] lg:max-w-none">
+          <div className="home-portrait-stage">
+            <FlowerOfLife className="home-hero-motif" />
+            <div className="home-portrait">
             <Image
               src="/homepage-images/kategoddessroom.jpeg"
               alt="Kate Gajewski smiling with a singing bowl in her healing room at The Lightness of Being"
               fill
               priority
-              sizes="(min-width: 1180px) 480px, (min-width: 1024px) 42vw, 90vw"
+              sizes="(min-width: 1360px) 600px, (min-width: 768px) 45vw, 90vw"
               className="object-cover object-[42%_center]"
             />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--color-beige)] px-5 py-9 text-center sm:px-8 sm:py-10">
+      <section className="home-introduction">
         <div className="mx-auto max-w-[1180px]">
           <span className="home-eyebrow mb-4">A Place To Begin</span>
           <h2 className="display-section-title home-intro-title">
@@ -102,10 +106,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="Ways to work with Kate" className="px-5 pt-7 sm:px-6 sm:pt-8">
-        <div className="mx-auto grid w-full max-w-[1180px] gap-5 md:grid-cols-3">
+      <section aria-label="Ways to work with Kate" className="home-pathways">
+        <div className="home-pathway-grid">
           <Link href={site.links.services} className="home-pathway">
-            <div className="relative h-[260px] md:h-[230px] xl:h-[270px]">
+            <div className="pathway-image">
               <Image
                 src="/homepage-images/healing-session.jpeg"
                 alt="A softly lit healing space at The Lightness of Being"
@@ -114,17 +118,18 @@ export default function Home() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="p-5">
-              <span className="mb-2 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-brown)]">
+            <div className="pathway-body">
+              <BrandIcon kind="sun" className="brand-icon" />
+              <span className="pathway-label">
                 Private Sessions
               </span>
-              <p className="text-[0.9rem] leading-[1.55] text-[var(--color-muted)]">
+              <p className="pathway-description">
                 Explore 1:1 healing sessions designed to help you soften, release and come back into alignment.
               </p>
             </div>
           </Link>
           <Link href={site.links.events} className="home-pathway">
-            <div className="relative h-[260px] md:h-[230px] xl:h-[270px]">
+            <div className="pathway-image">
               <Image
                 src="/homepage-images/moodysound.jpeg"
                 alt="Crystal singing bowls prepared for a sound healing gathering"
@@ -133,17 +138,18 @@ export default function Home() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="p-5">
-              <span className="mb-2 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-brown)]">
+            <div className="pathway-body">
+              <BrandIcon kind="moon" className="brand-icon" />
+              <span className="pathway-label">
                 Sound Baths & Events
               </span>
-              <p className="text-[0.9rem] leading-[1.55] text-[var(--color-muted)]">
+              <p className="pathway-description">
                 Join gatherings and sound experiences that bring restoration, ritual and community into the work.
               </p>
             </div>
           </Link>
           <Link href={site.links.courses} className="home-pathway">
-            <div className="relative h-[260px] md:h-[230px] xl:h-[270px]">
+            <div className="pathway-image">
               <Image
                 src="/homepage-images/space-detail-2.jpeg"
                 alt="Kate offering a healing session in her practice space"
@@ -152,11 +158,12 @@ export default function Home() {
                 className="object-cover object-center"
               />
             </div>
-            <div className="p-5">
-              <span className="mb-2 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-brown)]">
+            <div className="pathway-body">
+              <BrandIcon kind="flower" className="brand-icon" />
+              <span className="pathway-label">
                 Training, Coaching & Mentorship
               </span>
-              <p className="text-[0.9rem] leading-[1.55] text-[var(--color-muted)]">
+              <p className="pathway-description">
                 The Embodied Healer and private Reiki coaching are available now. Find personal guidance for your healing journey or practitioner growth.
               </p>
             </div>
@@ -164,7 +171,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 pt-7 sm:px-6 sm:pt-8">
+      <section className="home-testimonial">
         <div className="mx-auto w-full max-w-[1180px]">
           {featuredTestimonial ? (
             <figure className="rounded-[22px] bg-[var(--color-rose-hero)] px-7 py-10 sm:px-8 sm:py-12">

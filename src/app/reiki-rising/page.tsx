@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import styles from "@/components/portal-redesign.module.css";
 import { createPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -14,33 +15,33 @@ const interestHref = "/contact?inquiryType=training&subject=Reiki%20Rising%20Fal
 
 export default function ReikiRisingPage() {
   return (
-    <main className="overflow-hidden bg-[#f6f0e8] text-[#2f2520]">
-      <section className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-20">
+    <main className={styles.publicPage}>
+      <section className={styles.publicHero}>
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#695a51]">Returning Fall 2027 · Live Online</p>
+          <p className={styles.eyebrow}>Returning Fall 2027 · Live Online</p>
           <h1 className="mt-6 font-display text-[clamp(4rem,10vw,8rem)] font-light leading-[0.9]">Reiki Rising</h1>
-          <p className="mt-6 font-display text-3xl text-[#66725d]">Learn. Practice. Integrate.</p>
-          <p className="mt-5 max-w-[32rem] leading-7 text-[#5b4c44]">A guided Reiki One and Reiki Two journey with Kate Gajewski, with space for personal healing, supported practice and integration.</p>
-          <p className="mt-5 max-w-[32rem] leading-7 text-[#5b4c44]">Enrollment for the current cohort is closed. Reiki Rising returns Fall 2027. Join the interest list to hear when the next dates and enrollment details are ready.</p>
+          <p className={styles.publicTagline}>Learn. Practice. Integrate.</p>
+          <p className={styles.publicDescription}>A guided Reiki One and Reiki Two journey with Kate Gajewski, with space for personal healing, supported practice and integration.</p>
+          <p className={styles.publicDescription}>Enrollment for the current cohort is closed. Reiki Rising returns Fall 2027. Join the interest list to hear when the next dates and enrollment details are ready.</p>
           <Link href={interestHref} className="mt-7 inline-flex button-pill">Join the Fall 2027 Interest List</Link>
-          <p className="mt-5 text-sm text-[#5b4c44]">Already enrolled? <Link href="/library/reiki-rising-fall-2026" className="underline underline-offset-4">Visit your student portal</Link>.</p>
+          <p className={styles.publicPortalLink}>Already enrolled? <Link href="/library/reiki-rising-fall-2026" className="underline underline-offset-4">Visit your student portal</Link>.</p>
         </div>
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[36px] bg-[#d9c3be]">
+        <div className={styles.publicArch}>
           <Image src="/homepage-images/reiki-rising-kate-hands-raised-soft.png" alt="Kate Gajewski offering Reiki with both hands raised" fill priority sizes="(max-width: 1024px) 90vw, 460px" className="object-cover" />
         </div>
       </section>
       <div className="mx-auto grid w-full max-w-[1180px] gap-12 px-5 pb-16 sm:px-8">
-        <section className="rounded-[32px] bg-[#a8b29f] p-8 sm:p-12">
+        <section className={styles.publicFeature}>
           <h2 className="display-section-title">A grounded path into Reiki.</h2>
           <p className="mt-5 max-w-[48rem] leading-7">Reiki Rising brings together Reiki foundations, self-practice, energy awareness and sharing Reiki with others. The group experience offers teaching, guided practice and live support as you develop confidence in your own relationship with Reiki.</p>
           <p className="mt-4 max-w-[48rem] leading-7">The next cohort&apos;s schedule and full program details will be shared when enrollment opens.</p>
         </section>
-      <section className="mx-auto w-full max-w-[62rem] border-y border-[rgba(76,58,48,0.13)] py-12 sm:py-16">
+      <section className={styles.testimonial}>
         <div className="text-center">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+            <span className={styles.eyebrow}>
               From a Reiki Rising Student
             </span>
-            <blockquote className="mx-auto max-w-[52rem] font-display text-[clamp(2rem,3.8vw,3.2rem)] font-light leading-[1.1] text-[#4c3a30]">
+            <blockquote className={styles.testimonialQuote}>
               &ldquo;My Reiki experience has been life changing. I look at life
               differently, appreciate Mother Nature more, listen to my
               intuition and take more time for myself. Reiki Rising meant
@@ -63,7 +64,7 @@ export default function ReikiRisingPage() {
               { title: "Reiki Coaching", description: "Six-week and twelve-week private support for trained practitioners through The Healer's Emergence.", href: site.links.reikiMentorship, cta: "Explore Reiki Coaching" },
               { title: "Individual Sessions", description: "Receive personal healing support with sessions in Patchogue or remotely.", href: site.links.services, cta: "Explore Sessions" },
             ].map((path) => (
-              <article key={path.title} className="rounded-[28px] bg-[#fffaf5] p-7">
+              <article key={path.title} className={styles.resourceCard}>
                 <h3 className="display-card-title">{path.title}</h3>
                 <p className="mt-4 text-[var(--color-muted)]">{path.description}</p>
                 <Link href={path.href} className="mt-6 inline-flex button-pill">{path.cta}</Link>

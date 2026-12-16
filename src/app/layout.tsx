@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Belleza, Cormorant_Garamond, Lato } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Karla } from "next/font/google";
 import { Suspense } from "react";
 import { GoogleAdsSync } from "@/components/google-ads-sync";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const belleza = Belleza({
+const cinzel = Cinzel({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-lightness-brand",
@@ -20,9 +20,9 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-lightness-display",
 });
 
-const lato = Lato({
+const karla = Karla({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-lightness-sans",
 });
 
@@ -153,7 +153,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${belleza.variable} ${cormorant.variable} ${lato.variable}`}
+      className={`h-full antialiased ${cinzel.variable} ${cormorant.variable} ${karla.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <script

@@ -85,7 +85,7 @@ export default async function ReikiSharePage({
       />
 
       <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-        <div className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,250,244,0.95),rgba(241,231,220,0.92))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,250,244,0.95),rgba(241,231,220,0.92))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Practitioners Only
           </span>
@@ -126,7 +126,7 @@ export default async function ReikiSharePage({
           )}
         </div>
 
-        <div className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[34px] border border-[var(--color-line)] bg-[var(--color-cream)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <img
             src="/homepage-images/services-gasho.jpeg"
             alt="Hands in prayer at the start of a Reiki practice."
@@ -135,7 +135,7 @@ export default async function ReikiSharePage({
         </div>
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             What We Will Share
@@ -158,7 +158,7 @@ export default async function ReikiSharePage({
           </ul>
         </div>
 
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Good To Know
           </strong>

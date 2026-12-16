@@ -66,7 +66,7 @@ export default async function EmailUpdatesPage({
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
         <form
           action={submitEmailSignup}
-          className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+          className="rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
         >
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Join The List
@@ -81,7 +81,7 @@ export default async function EmailUpdatesPage({
           ) : null}
 
           {status === "error" ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[var(--color-blush)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
               {message ?? "There was a problem joining the email list."}
             </p>
           ) : null}
@@ -95,7 +95,7 @@ export default async function EmailUpdatesPage({
                 type="text"
                 name="name"
                 required
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
 
@@ -107,7 +107,7 @@ export default async function EmailUpdatesPage({
                 type="email"
                 name="email"
                 required
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
           </div>
@@ -121,13 +121,13 @@ export default async function EmailUpdatesPage({
               {updateOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex gap-3 rounded-[20px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.72)] p-4 text-[var(--color-muted)]"
+                  className="flex gap-3 rounded-[20px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 text-[var(--color-muted)]"
                 >
                   <input
                     type="checkbox"
                     name="preferences"
                     value={option.value}
-                    className="mt-1 h-4 w-4 accent-[#5d5148]"
+                    className="mt-1 h-4 w-4 accent-[var(--color-forest)]"
                   />
                   <span>
                     <strong className="block text-[var(--color-text)]">
@@ -142,13 +142,13 @@ export default async function EmailUpdatesPage({
             </div>
           </fieldset>
 
-          <label className="mt-5 flex gap-3 rounded-[20px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.72)] p-4 text-[0.92rem] leading-relaxed text-[var(--color-muted)]">
+          <label className="mt-5 flex gap-3 rounded-[20px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 text-[0.92rem] leading-relaxed text-[var(--color-muted)]">
             <input
               type="checkbox"
               name="consent"
               value="yes"
               required
-              className="mt-1 h-4 w-4 accent-[#5d5148]"
+              className="mt-1 h-4 w-4 accent-[var(--color-forest)]"
             />
             <span>
               Yes, I would like to receive email updates from The Lightness of
@@ -163,7 +163,7 @@ export default async function EmailUpdatesPage({
           </button>
         </form>
 
-        <aside className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <aside className="rounded-[34px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Gentle Inbox Energy
           </span>

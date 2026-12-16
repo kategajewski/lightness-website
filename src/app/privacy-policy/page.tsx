@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
       title="How we collect, use, and protect information."
       description="Effective date: August 16, 2026. This is a practical website privacy policy draft for The Lightness of Being and should be reviewed by legal counsel if you want formal legal advice for your business."
     >
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <div className="grid gap-8">
           {policySections.map((section) => (
             <article key={section.title} className="grid gap-4">

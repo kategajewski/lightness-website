@@ -4,6 +4,7 @@ import { isAdminEmail } from "@/lib/site";
 import { reikiRisingModules, reikiRisingReplays, isModuleReleased } from "@/lib/reiki-rising-videos";
 import { ReikiLessonPlayer } from "@/components/reiki-lesson-player";
 import { CourseReleaseRefresh } from "@/components/course-release-refresh";
+import styles from "@/components/portal-redesign.module.css";
 import {
   canAccessReikiRisingFall2026,
   getCurrentUserWithAccess,
@@ -63,13 +64,13 @@ export default async function ReikiRisingFall2026LibraryPage() {
   const nextModule = reikiRisingModules.find((module) => !isModuleReleased(module, now));
 
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
+    <main className={styles.library}>
       <CourseReleaseRefresh serverNow={now} nextReleaseAt={nextModule ? Date.parse(nextModule.releaseAt) : null} />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_18%_18%,rgba(231,198,170,0.6),transparent_30%),radial-gradient(circle_at_82%_16%,rgba(196,205,188,0.38),transparent_24%),radial-gradient(circle_at_56%_8%,rgba(223,154,150,0.28),transparent_18%)]" />
+      <div className={styles.libraryBackdrop} />
 
-      <section className="mx-auto grid w-full max-w-[1180px] gap-10 px-4 pb-8 pt-16 sm:px-6 lg:grid-cols-[0.96fr_1.04fr]">
+      <section className={styles.libraryHero}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.eyebrow}>
             Reiki Rising Fall 2026
           </span>
           <h1 className="display-page-title">
@@ -111,8 +112,8 @@ export default async function ReikiRisingFall2026LibraryPage() {
           </div>
         </div>
 
-        <aside className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <aside className={styles.cohortDetails}>
+          <span className={styles.eyebrow}>
             Cohort Details
           </span>
           <div className="grid gap-3 text-[var(--color-muted)]">
@@ -145,8 +146,8 @@ export default async function ReikiRisingFall2026LibraryPage() {
       </section>
 
       <section className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-4 pb-16 sm:px-6">
-        <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <section className={styles.panel}>
+          <span className={styles.eyebrow}>
             Course Materials
           </span>
           <h2 className="display-section-title">
@@ -169,7 +170,7 @@ export default async function ReikiRisingFall2026LibraryPage() {
             </Link>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <article className="rounded-[22px] bg-[rgba(168,178,159,0.18)] p-6">
+            <article className={styles.resourceCard}>
               <h3 className="display-card-title">Reiki Level 1 Training Outline</h3>
               <p className="mt-3 text-[var(--color-muted)]">
                 Your companion for Level 1, with teachings, practice guidance and further reading.
@@ -183,7 +184,7 @@ export default async function ReikiRisingFall2026LibraryPage() {
                 </a>
               </div>
             </article>
-            <article className="rounded-[22px] bg-[rgba(230,194,162,0.24)] p-6">
+            <article className={styles.resourceWarm}>
               <h3 className="display-card-title">Reiki Level 2 Training Outline</h3>
               <p className="mt-3 text-[var(--color-muted)]">
                 Your companion for Level 2, with the Reiki symbols, practice guidance and a full session framework.
@@ -197,7 +198,7 @@ export default async function ReikiRisingFall2026LibraryPage() {
                 </a>
               </div>
             </article>
-            <article className="rounded-[22px] bg-[rgba(168,178,159,0.18)] p-6">
+            <article className={styles.resourceCard}>
               <h3 className="display-card-title">Welcome &amp; What to Expect</h3>
               <p className="mt-3 text-[var(--color-muted)]">
                 Your Start Here guide includes a welcome from Kate, the weekly
@@ -212,7 +213,7 @@ export default async function ReikiRisingFall2026LibraryPage() {
                 </a>
               </div>
             </article>
-            <article className="rounded-[22px] bg-[rgba(230,194,162,0.24)] p-6">
+            <article className={styles.resourceWarm}>
               <h3 className="display-card-title">Certification &amp; Practice Log</h3>
               <p className="mt-3 text-[var(--color-muted)]">
                 A fillable or printable place to track your placements,
@@ -227,7 +228,7 @@ export default async function ReikiRisingFall2026LibraryPage() {
                 </a>
               </div>
             </article>
-            <article className="rounded-[22px] bg-[rgba(168,178,159,0.18)] p-6">
+            <article className={styles.resourceCard}>
               <h3 className="display-card-title">Reiki Client Intake Form</h3>
               <p className="mt-3 text-[var(--color-muted)]">
                 A blank form you can use with clients before a Reiki session.
@@ -244,8 +245,8 @@ export default async function ReikiRisingFall2026LibraryPage() {
           </div>
         </section>
 
-        <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <section className={styles.panel}>
+          <span className={styles.eyebrow}>
             Weekly Modules
           </span>
           <h2 className="display-section-title">
@@ -255,12 +256,12 @@ export default async function ReikiRisingFall2026LibraryPage() {
             {reikiRisingModules.map((module, index) => (
               <article
                 key={module.date}
-                className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6"
+                className={styles.moduleCard}
               >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(168,178,159,0.25)] text-[0.95rem] font-bold text-[var(--color-text)]">
+                <div className={styles.moduleNumber}>
                   {index + 1}
                 </div>
-                <span className="inline-block text-[0.78rem] font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                <span className={styles.moduleDate}>
                   {module.date}
                 </span>
                 <h2 className="mt-3 display-card-title">{module.title}</h2>
@@ -282,14 +283,14 @@ export default async function ReikiRisingFall2026LibraryPage() {
         </section>
 
         {reikiRisingReplays.some((replay) => isModuleReleased(replay, now)) && (
-          <section id="live-call-replays" className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <section id="live-call-replays" className={styles.panel}>
+            <span className={styles.eyebrow}>
               Live Call Replays
             </span>
             <h2 className="display-section-title">Return to our time together.</h2>
             {reikiRisingReplays.filter((replay) => isModuleReleased(replay, now)).map((replay) => (
               <div key={replay.date} className="mt-6">
-                <p className="text-sm font-bold text-[var(--color-muted)]">{replay.date}</p>
+                <p className={styles.replayDate}>{replay.date}</p>
                 <ol className="mt-3">
                   {replay.lessons.map((lesson) => (
                     <ReikiLessonPlayer key={lesson.slug} slug={lesson.slug} title={lesson.title} duration={lesson.duration} replay />
@@ -301,8 +302,8 @@ export default async function ReikiRisingFall2026LibraryPage() {
         )}
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <section className={styles.panel}>
+            <span className={styles.eyebrow}>
               Live Support
             </span>
             <h2 className="display-section-title">
@@ -315,8 +316,8 @@ export default async function ReikiRisingFall2026LibraryPage() {
             </ol>
           </section>
 
-          <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <section className={styles.panel}>
+            <span className={styles.eyebrow}>
               Certification
             </span>
             <h2 className="display-section-title">

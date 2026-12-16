@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
@@ -33,9 +34,9 @@ export default function MembershipPage() {
       title="A monthly Rest & Reset membership for ongoing support."
       description="A simple recurring membership for clients who want steady care, monthly healing, and a more supported path back to themselves."
     >
-      <section className="grid gap-8 lg:grid-cols-[1fr_0.95fr]">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.featureGrid}>
+        <div className={styles.featureCopy}>
+          <span className={styles.label}>
             Monthly Rest & Reset
           </span>
           <h2 className="display-section-title">
@@ -50,12 +51,12 @@ export default function MembershipPage() {
           <ul className="mt-8 grid gap-3 text-[var(--color-muted)]">
             {membershipFeatures.map((feature) => (
               <li key={feature} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 rounded-full bg-[rgba(93,81,72,0.8)]" />
+                <span className={styles.bullet} />
                 <span>{feature}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className={styles.actions}>
             <form action="/api/checkout" method="post">
               <input type="hidden" name="slug" value="monthly-membership" />
               <button type="submit" className="button-pill">
@@ -72,7 +73,7 @@ export default function MembershipPage() {
         </div>
 
         <div
-          className="min-h-[560px] rounded-[32px] bg-cover bg-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] max-md:min-h-[420px]"
+          className={styles.membershipPhoto}
           style={{
             backgroundImage:
               "linear-gradient(180deg, rgba(76,58,48,0.08), rgba(76,58,48,0.22)), url('/homepage-images/ghl-healing-session.webp')",
@@ -80,9 +81,9 @@ export default function MembershipPage() {
         />
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
+      <section className={`grid gap-8 lg:grid-cols-[1fr_0.95fr] ${styles.readingSection}`}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.label}>
             Membership Details
           </span>
           <h2 className="display-section-title">
@@ -94,7 +95,7 @@ export default function MembershipPage() {
             a clear path for staying connected to the work over time.
           </p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className={styles.blushPanel}>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Membership Terms
           </strong>

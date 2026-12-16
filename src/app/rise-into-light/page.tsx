@@ -85,21 +85,21 @@ export default function RiseIntoLightPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
       />
 
-      <section className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,250,239,0.96),rgba(242,228,205,0.9)_48%,rgba(217,226,198,0.58))] shadow-[0_28px_90px_rgba(59,41,31,0.12)]">
+      <section className="overflow-hidden rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,250,239,0.96),rgba(242,228,205,0.9)_48%,rgba(217,226,198,0.58))] shadow-[0_28px_90px_rgba(59,41,31,0.12)]">
         <div className="grid gap-0 lg:grid-cols-[0.98fr_1.02fr] lg:items-stretch">
           <div className="flex flex-col gap-6 p-7 sm:p-8 lg:p-10">
             <div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+                <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                   Sunday, June 21
                 </span>
-                <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+                <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                   8:00 AM
                 </span>
-                <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+                <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                   75 Minutes
                 </span>
-                <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+                <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                   Bayport, NY
                 </span>
               </div>
@@ -133,13 +133,13 @@ export default function RiseIntoLightPage() {
             </div>
           </div>
 
-          <div className="relative min-h-[24rem] overflow-hidden bg-[#e7dccd] sm:min-h-[30rem] lg:h-[34rem] lg:min-h-0">
+          <div className="relative min-h-[24rem] overflow-hidden bg-[var(--color-cream)] sm:min-h-[30rem] lg:h-[34rem] lg:min-h-0">
             <img
               src="/homepage-images/rise-into-light-sound-bowl-cropped.jpeg"
               alt="Kate holding a crystal singing bowl in the woods"
               className="h-full min-h-[24rem] w-full object-cover object-center sm:min-h-[30rem] lg:min-h-0"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(47,37,32,0.58),transparent)] p-6 text-[#fffaf5] sm:p-8">
+            <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(47,37,32,0.58),transparent)] p-6 text-[var(--color-cream)] sm:p-8">
               <p className="max-w-[30rem] text-[1.05rem] font-semibold leading-7">
                 Summer solstice yoga and sound journey at The Lightness
                 Grounds.
@@ -153,7 +153,7 @@ export default function RiseIntoLightPage() {
         {details.map((item) => (
           <article
             key={item.label}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.86)] p-6 shadow-[0_18px_60px_rgba(59,41,31,0.08)]"
+            className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_18px_60px_rgba(59,41,31,0.08)]"
           >
             <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
               {item.label}
@@ -169,7 +169,7 @@ export default function RiseIntoLightPage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="overflow-hidden rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <img
             src="/homepage-images/rise-into-light-yoga-group.jpeg"
             alt="Outdoor yoga gathering on the grass under a clear blue sky"
@@ -177,7 +177,7 @@ export default function RiseIntoLightPage() {
           />
         </div>
 
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             What To Bring
           </span>
@@ -188,7 +188,7 @@ export default function RiseIntoLightPage() {
             {bringItems.map((item) => (
               <div
                 key={item}
-                className="rounded-[18px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.7)] p-4 font-semibold text-[var(--color-text)]"
+                className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 font-semibold text-[var(--color-text)]"
               >
                 {item}
               </div>
@@ -197,7 +197,7 @@ export default function RiseIntoLightPage() {
         </div>
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9 lg:grid-cols-[1fr_0.95fr]">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9 lg:grid-cols-[1fr_0.95fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Weather & Refunds
@@ -210,7 +210,7 @@ export default function RiseIntoLightPage() {
             non-refundable.
           </p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Good To Know
           </strong>

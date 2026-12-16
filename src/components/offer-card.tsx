@@ -1,3 +1,4 @@
+import styles from "@/components/offer-redesign.module.css";
 import Link from "next/link";
 import type { Offer } from "@/lib/offers";
 
@@ -9,19 +10,19 @@ export function OfferCard({ offer }: OfferCardProps) {
   const isMembership = offer.slug === "monthly-membership";
 
   return (
-    <article className="overflow-hidden rounded-[24px] border border-[var(--color-rose)] bg-[var(--color-ivory)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+    <article className={styles.offerCard}>
       <div
-        className="min-h-[260px] bg-cover bg-center"
+        className={styles.offerPhoto}
         style={{
           backgroundImage: `linear-gradient(180deg, rgba(76,58,48,0.04), rgba(76,58,48,0.18)), url('${offer.image}')`,
         }}
       />
-      <div className="grid gap-4 p-7">
+      <div className={styles.offerBody}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.label}>
             {offer.category}
           </span>
-          <span className="rounded-full bg-[var(--color-rose-soft)] px-3 py-1 text-[0.82rem] text-[var(--color-muted)]">
+          <span className={styles.priceBadge}>
             {offer.priceLabel}
           </span>
         </div>
@@ -31,13 +32,13 @@ export function OfferCard({ offer }: OfferCardProps) {
           </h2>
           <p className="mt-3 text-[var(--color-muted)]">{offer.description}</p>
         </div>
-        <p className="rounded-[18px] bg-[rgba(255,248,242,0.86)] px-4 py-4 text-[0.96rem] text-[var(--color-muted)]">
+        <p className={styles.audience}>
           {offer.audience}
         </p>
         <ul className="grid gap-2 text-[0.96rem] text-[var(--color-muted)]">
           {offer.features.map((feature) => (
             <li key={feature} className="flex gap-3">
-              <span className="mt-2 h-2 w-2 rounded-full bg-[rgba(93,81,72,0.8)]" />
+              <span className={styles.bullet} />
               <span>{feature}</span>
             </li>
           ))}

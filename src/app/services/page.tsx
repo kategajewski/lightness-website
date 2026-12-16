@@ -1,3 +1,4 @@
+import styles from "@/app/marketing-redesign.module.css";
 import Link from "next/link";
 import { BookingCard } from "@/components/booking-card";
 import { PageShell } from "@/components/page-shell";
@@ -131,7 +132,7 @@ export default function ServicesPage() {
     >
       <section
         aria-labelledby="gift-a-session-title"
-        className="surface-ivory flex flex-col gap-5 rounded-[30px] border border-[var(--color-button-line)] p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8"
+        className={styles.giftCallout}
       >
         <div>
           <h2 id="gift-a-session-title" className="display-card-title">
@@ -144,7 +145,7 @@ export default function ServicesPage() {
         </div>
         <Link
           href={site.links.giftCertificate}
-          className="button-pill w-full shrink-0 text-center sm:w-auto"
+          className={`button-pill ${styles.compactButton}`}
         >
           Give a Gift Certificate
         </Link>
@@ -155,9 +156,9 @@ export default function ServicesPage() {
           <section
             key={section.id}
             id={section.id}
-            className={`scroll-mt-28 rounded-[30px] border border-[var(--color-line)] p-8 shadow-[0_12px_36px_rgba(59,41,31,0.04)] sm:p-10 ${section.id === "reiki-energy-healing" || section.id === "sound-healing" ? "surface-rose" : "surface-ivory"}`}
+            className={styles.offeringGroup}
           >
-            <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+            <span className={styles.eyebrow}>
               {section.eyebrow}
             </span>
             <h2 className="display-section-title">
@@ -174,40 +175,40 @@ export default function ServicesPage() {
               </p>
             ) : null}
 
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className={styles.serviceGrid}>
               {section.services.map((service) => (
                 <article
                   key={service.title}
-                  className="surface-ivory rounded-[22px] border border-[var(--color-line)] p-7 shadow-[0_8px_24px_rgba(59,41,31,0.04)]"
+                  className={styles.serviceCard}
                 >
-                  <div className="mb-5 h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,var(--color-ivory),transparent_75%),linear-gradient(135deg,var(--color-rose-soft),var(--color-rose))]" />
+                  <div className={styles.serviceMark} />
                   <h3 className="display-card-title">
                     {service.title}
                   </h3>
                   <p className="mb-5 mt-3 text-[var(--color-muted)]">
                     {service.description}
                   </p>
-                  <p className="surface-beige mb-5 rounded-[18px] border border-[var(--color-line)] p-4 text-sm font-semibold leading-6 text-[var(--color-text)]">
+                  <p className={styles.pricePanel}>
                     {service.pricing}
                     {"membershipHref" in service ? (
                       <>
                         {" "}
                         <Link
                           href={service.membershipHref}
-                          className="font-bold text-[#5d5148] underline decoration-2 underline-offset-4"
+                          className={styles.textLink}
                         >
                           View membership details
                         </Link>
                       </>
                     ) : null}
                   </p>
-                  <Link href={service.href} className="font-bold text-[#5d5148]">
+                  <Link href={service.href} className={`button-pill ${styles.compactButton}`}>
                     {service.cta}
                   </Link>
                   {"guideHref" in service ? (
                     <Link
                       href={service.guideHref}
-                      className="mt-2 block w-fit py-1 font-bold text-[#5d5148] underline decoration-2 underline-offset-4"
+                      className={`button-pill button-pill-secondary mt-3 ${styles.compactButton}`}
                     >
                       Explore Private Sound Baths
                     </Link>
@@ -219,34 +220,34 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+      <section className={styles.galleryBand}>
+        <div className={styles.galleryGrid}>
+          <div className="min-w-0">
             <img
               src="/homepage-images/services-reikikid.jpeg"
               alt="Gentle Reiki support for a child"
-              className="block h-[16rem] w-full object-cover object-center"
+              className={styles.galleryImage}
             />
           </div>
-          <div className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <div className="min-w-0">
             <img
               src="/homepage-images/services-thevibe.jpeg"
               alt="Calm healing atmosphere"
-              className="block h-[16rem] w-full object-cover object-center"
+              className={styles.galleryImage}
             />
           </div>
-          <div className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <div className="min-w-0">
             <img
               src="/homepage-images/services-gasho.jpeg"
               alt="Hands in prayer at the start of a healing session"
-              className="block h-[16rem] w-full object-cover object-center"
+              className={styles.galleryImage}
             />
           </div>
         </div>
       </section>
 
-      <section className="surface-beige rounded-[30px] border border-[var(--color-line)] p-8 shadow-[0_12px_36px_rgba(59,41,31,0.04)] sm:p-10">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.linkDirectory}>
+        <span className={styles.eyebrow}>
           Explore by Offering
         </span>
         <h2 className="display-section-title">Learn more about local healing and training.</h2>

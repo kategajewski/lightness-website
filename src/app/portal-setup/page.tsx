@@ -30,7 +30,7 @@ export default async function PortalSetupPage({
           : "Portal links are protected and can only be used once. Request a fresh link below."
       }
     >
-      <section className="mx-auto max-w-[46rem] rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="mx-auto max-w-[46rem] rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         {isReady ? (
           <>
             <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">

@@ -98,7 +98,7 @@ export default function TermsPage() {
       title="The terms that govern use of this website and its services."
       description="Effective date: August 16, 2026. These terms govern use of The Lightness of Being website, services and protected content."
     >
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <div className="grid gap-8">
           {termsSections.map((section) => (
             <article key={section.title} className="grid gap-4">

@@ -70,14 +70,14 @@ export default function SoundJourneysAtSanctuaryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
       />
 
-      <section className="overflow-hidden rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(145deg,rgba(255,249,242,0.96),rgba(223,194,166,0.45)_46%,rgba(137,100,79,0.18))] shadow-[0_28px_90px_rgba(59,41,31,0.12)]">
+      <section className="overflow-hidden rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(145deg,rgba(255,249,242,0.96),rgba(223,194,166,0.45)_46%,rgba(137,100,79,0.18))] shadow-[0_28px_90px_rgba(59,41,31,0.12)]">
         <div className="grid lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
           <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-12">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+              <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                 Tuesday, December 22, 2026
               </span>
-              <span className="rounded-full border border-[rgba(76,58,48,0.12)] bg-[rgba(255,252,248,0.72)] px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
+              <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text)]">
                 8:00-9:30 PM
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function SoundJourneysAtSanctuaryPage() {
         id="what-to-expect"
         className="scroll-mt-28 grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch"
       >
-        <div className="overflow-hidden rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[#2f2520] shadow-[0_24px_80px_rgba(59,41,31,0.1)]">
+        <div className="overflow-hidden rounded-[30px] border border-[var(--color-line)] bg-[var(--color-ink)] shadow-[0_24px_80px_rgba(59,41,31,0.1)]">
           <img
             src="/homepage-images/sanctuary-room-wide.jpeg"
             alt="The Sanctuary+Health room prepared with mats, blankets, bolsters and sound instruments"
@@ -143,7 +143,7 @@ export default function SoundJourneysAtSanctuaryPage() {
           />
         </div>
 
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             What to Expect
           </span>
@@ -167,7 +167,7 @@ export default function SoundJourneysAtSanctuaryPage() {
             Kate also offers{" "}
             <Link
               href={site.links.soundHealingLongIsland}
-              className="font-bold text-[#5d5148] underline decoration-2 underline-offset-4"
+              className="font-bold text-[var(--color-forest)] underline decoration-2 underline-offset-4"
             >
               private sound baths in Patchogue
             </Link>{" "}
@@ -176,7 +176,7 @@ export default function SoundJourneysAtSanctuaryPage() {
         </div>
       </section>
 
-      <section className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9">
+      <section className="rounded-[34px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-9">
         <div className="max-w-[43rem]">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Inside Sanctuary
@@ -191,21 +191,21 @@ export default function SoundJourneysAtSanctuaryPage() {
         </div>
 
         <div className="mt-7 grid gap-4 md:grid-cols-2">
-          <figure className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[#e6ddd2]">
+          <figure className="overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)]">
             <img
               src="/homepage-images/sanctuary-sound-altar-detail.jpeg"
               alt="Singing bowls, flowers, candles and sound instruments arranged at Sanctuary+Health"
               className="h-[29rem] w-full object-cover object-center"
             />
           </figure>
-          <figure className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[#ded2c5]">
+          <figure className="overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[#ded2c5]">
             <img
               src="/homepage-images/sanctuary-floral-sound-bowls.jpeg"
               alt="Crystal singing bowls framed by fresh flowers at Sanctuary+Health"
               className="h-[29rem] w-full object-cover object-center"
             />
           </figure>
-          <figure className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[#e6ddd2] md:col-span-2">
+          <figure className="overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] md:col-span-2">
             <img
               src="/homepage-images/sanctuary-full-instrument-setup.jpeg"
               alt="The complete sound instrument arrangement at Sanctuary+Health with gongs, bowls, flowers and candles"
@@ -215,7 +215,7 @@ export default function SoundJourneysAtSanctuaryPage() {
         </div>
       </section>
 
-      <section className="rounded-[34px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.92),rgba(230,194,162,0.23),rgba(168,178,159,0.2))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[34px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.92),rgba(230,194,162,0.23),rgba(168,178,159,0.2))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
           <div>
             <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
@@ -244,7 +244,7 @@ export default function SoundJourneysAtSanctuaryPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.62)] p-4 shadow-[0_22px_70px_rgba(59,41,31,0.08)]">
+          <div className="overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-4 shadow-[0_22px_70px_rgba(59,41,31,0.08)]">
             <img
               src="/homepage-images/moodysound.jpeg"
               alt="Crystal singing bowls, bell, flowers and candles arranged for an intimate sound experience"
@@ -254,7 +254,7 @@ export default function SoundJourneysAtSanctuaryPage() {
         </div>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
           Hosted in Patchogue
         </span>

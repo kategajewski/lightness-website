@@ -85,7 +85,7 @@ export default function ReikiMentorshipPage() {
       description="From trained in Reiki to a confident, visible practitioner. Deepen your Reiki knowledge, strengthen your confidence and receive practical support building a business around the work you feel called to share."
     >
       <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             For Trained Reiki Practitioners
           </span>
@@ -115,7 +115,7 @@ export default function ReikiMentorshipPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--color-line)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <img
             src="/homepage-images/healers-emergence-mentorship.jpeg"
             alt="Kate offering personal guidance during a Reiki mentorship session"
@@ -137,7 +137,7 @@ export default function ReikiMentorshipPage() {
           {focusAreas.map((area) => (
             <article
               key={area.title}
-              className="rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+              className="rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
             >
               <h3 className="display-card-title">{area.title}</h3>
               <p className="mt-4 leading-[1.7] text-[var(--color-muted)]">
@@ -176,7 +176,7 @@ export default function ReikiMentorshipPage() {
           {mentorshipOptions.map((option) => (
             <article
               key={option.title}
-              className="flex h-full flex-col rounded-[30px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,251,246,0.86)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+              className="flex h-full flex-col rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
             >
               <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
                 {option.eyebrow}
@@ -193,13 +193,13 @@ export default function ReikiMentorshipPage() {
                   <li key={feature} className="flex gap-3 leading-[1.65]">
                     <span
                       aria-hidden="true"
-                      className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#8b6f60]"
+                      className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-forest)]"
                     />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 border-t border-[rgba(76,58,48,0.1)] pt-6">
+              <div className="mt-8 border-t border-[var(--color-line)] pt-6">
                 <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
                   Founding Investment
                 </span>
@@ -220,7 +220,7 @@ export default function ReikiMentorshipPage() {
         </div>
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(234,216,204,0.62)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[rgba(234,216,204,0.62)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Not Ready for a Container?

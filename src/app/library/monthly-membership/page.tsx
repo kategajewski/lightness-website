@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "@/components/portal-redesign.module.css";
 import { redirect } from "next/navigation";
 import { getCurrentUserWithAccess, hasActiveAccess } from "@/lib/member-access";
 
@@ -32,12 +33,12 @@ export default async function MonthlyMembershipLibraryPage() {
   }
 
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top_left,_rgba(221,202,183,0.7),_transparent_36%),radial-gradient(circle_at_top_right,_rgba(168,178,159,0.35),_transparent_28%)]" />
+    <main className={styles.library}>
+      <div className={styles.libraryBackdrop} />
 
-      <section className="mx-auto grid w-full max-w-[1180px] gap-10 px-4 pb-8 pt-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr]">
+      <section className={styles.libraryHero}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.eyebrow}>
             Monthly Membership Library
           </span>
           <h1 className="display-page-title">
@@ -64,7 +65,7 @@ export default async function MonthlyMembershipLibraryPage() {
         </div>
 
         <div
-          className="min-h-[460px] rounded-[32px] bg-cover bg-center shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+          className={styles.archBackground}
           style={{
             backgroundImage:
               "linear-gradient(180deg, rgba(76,58,48,0.08), rgba(76,58,48,0.22)), url('/homepage-images/ghl-sound-room.webp')",
@@ -77,7 +78,7 @@ export default async function MonthlyMembershipLibraryPage() {
           {memberSections.map((section) => (
             <article
               key={section.title}
-              className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+              className={styles.resourceCard}
             >
               <h2 className="display-card-title">
                 {section.title}
@@ -87,8 +88,8 @@ export default async function MonthlyMembershipLibraryPage() {
           ))}
         </div>
 
-        <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <section className={styles.panel}>
+          <span className={styles.eyebrow}>
             Access Check
           </span>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">

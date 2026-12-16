@@ -1,0 +1,331 @@
+.contents {
+  display: contents;
+}
+
+.photoBand,
+.galleryBand {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(2.5rem, 6vw, 5rem) max(1.25rem, calc((100vw - 1120px) / 2));
+  overflow: hidden;
+  background: var(--color-forest, #23403a);
+}
+
+.photoBand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portraitImage,
+.landscapeImage,
+.galleryImage {
+  position: relative;
+  display: block;
+  border: 2px solid var(--color-gold, #c9a24a);
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+}
+
+.portraitImage {
+  width: min(100%, 24rem);
+  height: auto;
+  object-fit: contain;
+}
+
+.landscapeImage {
+  width: min(100%, 46rem);
+  height: clamp(17rem, 43vw, 28rem);
+  object-fit: cover;
+  object-position: center;
+}
+
+.readingPanel,
+.centerReading,
+.credentials,
+.linkDirectory {
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+  color: var(--color-ink, #1f1c19);
+}
+
+.readingPanel {
+  width: 100%;
+  max-width: 53rem;
+  margin-inline: auto;
+}
+
+.readingPanel p,
+.centerReading p,
+.offeringGroup > p,
+.pathCard p,
+.contactDetails,
+.newsletter p {
+  line-height: 1.85;
+}
+
+.readingPanel h2,
+.centerReading h2 {
+  max-width: 30ch;
+}
+
+.centerReading {
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.centerReading h2 {
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-gold, #c9a24a);
+  color: var(--color-forest, #23403a);
+  font-family: var(--font-lightness-label, var(--font-lightness-brand)), serif;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.credentials {
+  border-top: 1px solid var(--color-gold, #c9a24a);
+}
+
+.credential {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gold, #c9a24a) 45%, transparent);
+  color: var(--color-ink, #1f1c19);
+}
+
+.credentialDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.65rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-gold, #c9a24a);
+}
+
+.recognition {
+  margin-top: 3rem;
+  padding: 1.75rem;
+  border: 1px solid var(--color-gold, #c9a24a);
+  background: var(--color-blush, #f2ddd3);
+  color: var(--color-ink, #1f1c19);
+}
+
+.giftCallout,
+.guidance {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--color-gold, #c9a24a);
+  border-radius: 0.5rem;
+  color: var(--color-ink, #1f1c19);
+}
+
+.giftCallout {
+  background: var(--color-blush, #f2ddd3);
+}
+
+.giftCallout > div,
+.guidance > div {
+  flex: 1 1 27rem;
+  min-width: 0;
+}
+
+.compactButton {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 0.75rem 1.15rem;
+  text-align: center;
+  white-space: normal;
+}
+
+.offeringGroup {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-gold, #c9a24a);
+  scroll-margin-top: 8rem;
+  color: var(--color-ink, #1f1c19);
+}
+
+.serviceGrid,
+.pathGrid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.serviceCard,
+.pathCard {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid color-mix(in srgb, var(--color-gold, #c9a24a) 70%, transparent);
+  border-radius: 0.4rem;
+  background: var(--color-cream, #f5eee3);
+  color: var(--color-ink, #1f1c19);
+}
+
+.serviceMark {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-gold, #c9a24a);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.4rem var(--color-cream, #f5eee3), inset 0 0 0 calc(0.4rem + 1px) var(--color-gold, #c9a24a);
+}
+
+.pricePanel,
+.trainingDetails {
+  margin-block: 1.25rem;
+  padding: 1.2rem;
+  border-left: 2px solid var(--color-gold, #c9a24a);
+  background: var(--color-blush, #f2ddd3);
+  color: var(--color-ink, #1f1c19);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.textLink {
+  color: var(--color-forest, #23403a);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(0.65rem, 3vw, 2.5rem);
+}
+
+.galleryImage {
+  width: 100%;
+  height: clamp(12rem, 30vw, 22rem);
+  object-fit: cover;
+  object-position: center;
+}
+
+.linkDirectory {
+  border-top: 1px solid var(--color-gold, #c9a24a);
+}
+
+.interestPanel {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-block: 1px solid var(--color-gold, #c9a24a);
+  color: var(--color-ink, #1f1c19);
+}
+
+.trainingDetails {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.contactLayout {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 1rem;
+}
+
+.contactDetails {
+  padding: 1rem 0 2rem;
+  color: var(--color-ink, #1f1c19);
+}
+
+.contactDetails a {
+  display: inline-block;
+  min-height: 36px;
+  padding-block: 0.25rem;
+}
+
+.contactForm {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border: 1px solid var(--color-gold, #c9a24a);
+  border-radius: 0.5rem;
+  background: var(--color-cream, #f5eee3);
+  color: var(--color-ink, #1f1c19);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-forest, #23403a);
+  border-radius: 0.35rem;
+  background: var(--color-cream, #f5eee3);
+  color: var(--color-ink, #1f1c19);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.field:focus-visible,
+.textLink:focus-visible {
+  outline: 2px solid var(--color-forest, #23403a);
+  outline-offset: 3px;
+}
+
+.feedback,
+.notice {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--color-clay, #b8714f);
+  background: var(--color-blush, #f2ddd3);
+  color: var(--color-ink, #1f1c19);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.notice {
+  border-left-color: var(--color-gold, #c9a24a);
+}
+
+.newsletter {
+  grid-column: 1 / -1;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-gold, #c9a24a);
+  color: var(--color-ink, #1f1c19);
+}
+
+@media (min-width: 760px) {
+  .serviceGrid,
+  .pathGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contactLayout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .galleryBand {
+    padding-inline: 1rem;
+  }
+
+  .galleryGrid {
+    gap: 0.5rem;
+  }
+
+  .galleryImage {
+    height: 11rem;
+  }
+}

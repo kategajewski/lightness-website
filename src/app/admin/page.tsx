@@ -42,7 +42,7 @@ export default async function AdminPage() {
       title="Website admin tools."
       description="A private starting place for the website lists and messages you need to check most often."
     >
-      <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+      <section className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
         <strong className="block text-[1.05rem] text-[var(--color-text)]">
           Signed in as {user.email}
         </strong>
@@ -50,7 +50,7 @@ export default async function AdminPage() {
           {adminTools.map((tool) => (
             <article
               key={tool.href}
-              className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6"
+              className="rounded-[24px] bg-[var(--color-cream)] p-6"
             >
               <h2 className="text-[1.2rem] font-semibold text-[var(--color-text)]">
                 {tool.title}

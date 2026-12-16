@@ -9,7 +9,7 @@ export default function ResetPasswordPage() {
       title="Choose a new password for your member account."
       description="Open this page from your password reset email. Once you arrive here, you can set a fresh password and return to the member login."
     >
-      <section className="grid gap-6 rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="grid gap-6 rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Reset Access
@@ -26,7 +26,7 @@ export default function ResetPasswordPage() {
             open the newest email.
           </p>
           <div className="mt-6">
-            <Link href="/login" className="font-bold text-[#5d5148]">
+            <Link href="/login" className="font-bold text-[var(--color-forest)]">
               Back to login
             </Link>
           </div>

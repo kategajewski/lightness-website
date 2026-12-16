@@ -61,14 +61,14 @@ export default function WeddingOfficiationPage() {
       description="Kate creates personal, heart-led wedding ceremonies that make space for your story, your people and the promises you are making together."
     >
       <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.7)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--color-line)] bg-[var(--color-cream)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <img
             src="/homepage-images/events-ceremony-outdoor.jpeg"
             alt="Kate leading an outdoor ceremony"
             className="h-full min-h-[25rem] w-full object-cover object-center"
           />
         </div>
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Your Ceremony, Your Way
           </span>
@@ -90,12 +90,12 @@ export default function WeddingOfficiationPage() {
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {packages.map((pkg) => (
-            <article key={pkg.title} className="flex flex-col rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+            <article key={pkg.title} className="flex flex-col rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
               <h3 className="display-card-title">{pkg.title}</h3>
               <p className="mt-3 text-[1.35rem] font-semibold text-[var(--color-text)]">{pkg.price}</p>
               <p className="mt-3 text-[var(--color-muted)]">{pkg.description}</p>
               <ul className="mt-6 grid gap-3 text-[0.94rem] text-[var(--color-muted)]">
-                {pkg.includes.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b3887e]" /><span>{item}</span></li>)}
+                {pkg.includes.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-rose)]" /><span>{item}</span></li>)}
               </ul>
             </article>
           ))}
@@ -103,7 +103,7 @@ export default function WeddingOfficiationPage() {
         <p className="mx-auto mt-6 max-w-[42rem] text-center text-[0.92rem] text-[var(--color-muted)]">Personal vow-writing support is available as a $125 add-on. Travel outside the local area, additional planning and unique ceremony requests can be discussed during your inquiry.</p>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <h2 className="mx-auto max-w-[26ch] display-section-title">Let&apos;s make room for the moment you will remember forever.</h2>
         <p className="mx-auto mt-4 max-w-[38rem] text-[var(--color-muted)]">Tell Kate a little about your celebration to begin the conversation.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">

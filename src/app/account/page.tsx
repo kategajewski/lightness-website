@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOutAction } from "@/app/login/actions";
 import { PageShell } from "@/components/page-shell";
+import styles from "@/components/portal-redesign.module.css";
 import {
   canAccessReikiRisingFall2026,
   getCurrentUserWithAccess,
@@ -61,7 +62,7 @@ export default async function AccountPage() {
       description="This is a quiet space to return to your Reiki Rising materials, recordings, downloads, and other protected resources."
     >
       {user ? (
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <section className={styles.identity}>
           <div>
             <strong className="block text-[1.05rem] text-[var(--color-text)]">
               Signed in as {user.email}
@@ -85,7 +86,7 @@ export default async function AccountPage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <section className={styles.notice}>
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Sign in to open your portal
           </strong>
@@ -104,8 +105,8 @@ export default async function AccountPage() {
       )}
 
       {isAdmin ? (
-        <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+        <section className={styles.panel}>
+          <span className={styles.eyebrow}>
             Admin Tools
           </span>
           <h2 className="display-section-title">
@@ -126,8 +127,8 @@ export default async function AccountPage() {
         </section>
       ) : null}
 
-      <section className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
-        <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+      <section className={styles.panel}>
+        <span className={styles.eyebrow}>
           Your Spaces
         </span>
         <h2 className="display-section-title">
@@ -143,9 +144,9 @@ export default async function AccountPage() {
               {availableSpaces.map((space) => (
                 <article
                   key={space.slug}
-                  className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6"
+                  className={styles.spaceCard}
                 >
-                  <strong className="block text-[1.08rem] text-[var(--color-text)]">
+                  <strong className={styles.spaceTitle}>
                     {space.title}
                   </strong>
                   <p className="mt-3 text-[var(--color-muted)]">
@@ -160,7 +161,7 @@ export default async function AccountPage() {
               ))}
             </div>
           ) : (
-            <p className="mt-6 rounded-[22px] bg-[rgba(255,248,242,0.86)] px-5 py-4 text-[var(--color-muted)]">
+            <p className={styles.emptyState}>
               There are no active spaces connected to this account just yet.
             </p>
           )

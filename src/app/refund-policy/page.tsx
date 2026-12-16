@@ -87,7 +87,7 @@ export default function RefundPolicyPage() {
       title="How refunds, cancellations and credits are handled."
       description="Effective date: August 24, 2026. These terms explain how refund, cancellation and credit requests are handled by The Lightness of Being."
     >
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <div className="grid gap-8">
           {refundSections.map((section) => (
             <article key={section.title} className="grid gap-4">

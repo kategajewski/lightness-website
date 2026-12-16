@@ -44,10 +44,10 @@ export default function AnimalPetReikiPage() {
           <img
             src="/homepage-images/equine-reiki-kate-white-horse.jpeg"
             alt="Kate connecting with a white horse outdoors"
-            className="max-h-[22rem] max-w-full rounded-[32px] border border-[rgba(76,58,48,0.08)] object-contain shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className="max-h-[22rem] max-w-full rounded-[32px] border border-[var(--color-line)] object-contain shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           />
         </div>
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Equine Reiki
           </span>
@@ -64,7 +64,7 @@ export default function AnimalPetReikiPage() {
         </div>
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.2),rgba(168,178,159,0.14))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.8fr_1.2fr] sm:p-10">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.2),rgba(168,178,159,0.14))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.8fr_1.2fr] sm:p-10">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Rooted in Experience</span>
           <h2 className="display-section-title">A lifelong relationship with horses.</h2>
@@ -91,7 +91,7 @@ export default function AnimalPetReikiPage() {
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {offerings.map((offering) => (
-            <article key={offering.title} className="rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+            <article key={offering.title} className="rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
               <h3 className="display-card-title">{offering.title}</h3>
               <p className="mt-4 text-[var(--color-muted)]">{offering.description}</p>
             </article>
@@ -106,7 +106,7 @@ export default function AnimalPetReikiPage() {
           <p className="mx-auto mt-4 text-[var(--color-muted)]">Remote sessions are available for all animals. In-person equine sessions include time for Kate to bond with your horse before Reiki begins.</p>
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          <article className="rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <article className="rounded-[26px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
             <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Remote Support</span>
             <h3 className="mt-3 display-card-title">Animal & Equine Reiki</h3>
             <div className="mt-6 grid gap-4 text-[var(--color-muted)]">
@@ -115,7 +115,7 @@ export default function AnimalPetReikiPage() {
               <div className="flex items-baseline justify-between gap-4"><span>Equine Reiki, 60 minutes</span><strong className="shrink-0 text-[var(--color-text)]">$140</strong></div>
             </div>
           </article>
-          <article className="rounded-[26px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.92),rgba(230,194,162,0.22),rgba(168,178,159,0.13))] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+          <article className="rounded-[26px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.92),rgba(230,194,162,0.22),rgba(168,178,159,0.13))] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
             <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Travel for Horses</span>
             <h3 className="mt-3 display-card-title">Equine Reiki & Connection</h3>
             <div className="mt-6 grid gap-4 text-[var(--color-muted)]">
@@ -125,22 +125,22 @@ export default function AnimalPetReikiPage() {
             </div>
           </article>
         </div>
-        <div className="mt-5 rounded-[22px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.72)] p-6 text-[var(--color-muted)] shadow-[0_12px_36px_rgba(59,41,31,0.05)]">
+        <div className="mt-5 rounded-[22px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 text-[var(--color-muted)] shadow-[0_12px_36px_rgba(59,41,31,0.05)]">
           <h3 className="display-card-title">More than one horse at the same barn</h3>
           <p className="mt-3">Each additional horse receives a reduced rate: <strong className="text-[var(--color-text)]">$100 for 30 minutes, $115 for 45 minutes or $125 for 60 minutes.</strong> Travel beyond 20 miles from Patchogue is quoted based on location.</p>
         </div>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.72)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)]">
+          <div className="overflow-hidden rounded-[24px] border border-[var(--color-line)]">
             <img
               src="/homepage-images/equine-reiki-kate-black-horse.jpeg"
               alt="Kate sharing a quiet moment with a black horse"
               className="block h-[26rem] w-full object-cover object-[center_35%]"
             />
           </div>
-          <div className="overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)]">
+          <div className="overflow-hidden rounded-[24px] border border-[var(--color-line)]">
             <img
               src="/homepage-images/equine-reiki-sound-bowls.jpeg"
               alt="Kate offering a sound and Reiki experience beside a horse"
@@ -150,7 +150,7 @@ export default function AnimalPetReikiPage() {
         </div>
       </section>
 
-      <section className="grid gap-8 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.85fr_1.15fr] sm:p-10">
+      <section className="grid gap-8 rounded-[30px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.85fr_1.15fr] sm:p-10">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">What to Expect</span>
           <h2 className="display-section-title">A session shaped around your animal.</h2>
@@ -162,7 +162,7 @@ export default function AnimalPetReikiPage() {
         </ol>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <h2 className="mx-auto max-w-[30ch] display-section-title">Let&apos;s create a gentle moment of care for your animal.</h2>
         <p className="mx-auto mt-4 max-w-[40rem] text-[var(--color-muted)]">Tell Kate about your animal and your location to begin the conversation.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">

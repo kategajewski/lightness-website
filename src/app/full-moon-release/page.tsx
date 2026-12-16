@@ -34,7 +34,7 @@ export default function FullMoonReleasePage() {
       description="This seasonal gathering has passed. You can return to the Events page to see current community experiences and upcoming offerings."
     >
       <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Past Seasonal Gathering
           </span>
@@ -66,7 +66,7 @@ export default function FullMoonReleasePage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--color-line)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <div className="mx-auto w-full max-w-[20rem]">
             <img
               src="/homepage-images/full-moon-sound-bath.jpeg"
@@ -81,7 +81,7 @@ export default function FullMoonReleasePage() {
         {details.map((item) => (
           <article
             key={item.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           >
             <h3 className="display-card-title">
               {item.title}

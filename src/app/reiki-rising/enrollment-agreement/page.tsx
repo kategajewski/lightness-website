@@ -160,7 +160,7 @@ export default function ReikiRisingEnrollmentAgreementPage() {
       title="Reiki Rising Fall 2026"
       description={`Agreement version ${REIKI_RISING_AGREEMENT_VERSION}. Please read these enrollment, payment and participation terms before completing checkout.`}
     >
-      <section className="mx-auto w-full max-w-[56rem] rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="mx-auto w-full max-w-[56rem] rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <p className="text-[1.02rem] leading-relaxed text-[var(--color-muted)]">
           This Enrollment Agreement is between the individual enrolling in
           Reiki Rising Fall 2026 and The Lightness of Being, which is operated
@@ -197,7 +197,7 @@ export default function ReikiRisingEnrollmentAgreementPage() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-[22px] bg-[rgba(255,248,242,0.9)] p-6">
+        <div className="mt-10 rounded-[22px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Ready to enroll?
           </strong>

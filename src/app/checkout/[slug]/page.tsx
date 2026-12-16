@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "@/components/portal-redesign.module.css";
 import { HolidayGiftDisclosures } from "@/components/holiday-gift-promotion";
 import { HolidayGiftOrderForm } from "@/components/holiday-gift-order-form";
 import { APPROVED_HOLIDAY_RULES, formatHolidayMoney, holidayBonusForOption, isHolidayCampaignOpenForPurchase } from "@/lib/holiday-gift-campaign";
@@ -45,11 +46,11 @@ export default async function CheckoutPage({
     : offer.priceLabel;
 
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-[radial-gradient(circle_at_top_center,_rgba(230,194,162,0.42),_rgba(230,194,162,0.16)_32%,_rgba(230,194,162,0.06)_48%,_transparent_72%)] blur-[6px]" />
-      <section className="mx-auto grid w-full max-w-[1180px] gap-10 px-4 pb-16 pt-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <main className={styles.checkout}>
+      <div className={styles.libraryBackdrop} />
+      <section className={styles.checkoutGrid}>
         <div>
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+          <span className={styles.eyebrow}>
             Checkout
           </span>
           <h1 className="display-page-title">
@@ -59,19 +60,19 @@ export default async function CheckoutPage({
             {offer.description}
           </p>
           <div
-            className="mt-8 min-h-[420px] rounded-[30px] bg-cover bg-center shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className={styles.checkoutPhoto}
             style={{
               backgroundImage: `linear-gradient(180deg, rgba(76,58,48,0.08), rgba(76,58,48,0.22)), url('${offer.image}')`,
             }}
           />
         </div>
 
-        <div className="self-start rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className={styles.checkoutPanel}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <strong className="text-[1.05rem]">
               {currentPriceLabel || offer.priceLabel}
             </strong>
-            <span className="rounded-full bg-[rgba(168,178,159,0.18)] px-3 py-1 text-[0.82rem] uppercase tracking-[0.12em] text-[var(--color-muted)]">
+            <span className={styles.statusBadge}>
               {isReikiRising || isSoundTraining
                 ? "Enrollment"
                 : offer.format === "subscription"
@@ -87,13 +88,13 @@ export default async function CheckoutPage({
           <ul className="mt-6 grid gap-3 text-[var(--color-muted)]">
             {checkoutFeatures.map((feature) => (
               <li key={feature} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 rounded-full bg-[rgba(93,81,72,0.8)]" />
+                <span className={styles.listDot} />
                 <span>{feature}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 rounded-[22px] bg-[rgba(255,248,242,0.86)] p-5">
+          <div className={styles.checkoutNote}>
             <strong className="block text-[1.02rem]">
               {readiness.checkoutReady
                 ? isMembership
@@ -145,7 +146,7 @@ export default async function CheckoutPage({
                     {availableOptions.map((option) => (
                       <label
                         key={option.key}
-                        className="flex cursor-pointer gap-4 rounded-[22px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,248,242,0.86)] p-5 transition hover:border-[rgba(76,58,48,0.28)] has-[:checked]:border-[rgba(111,91,76,0.55)] has-[:checked]:shadow-[0_14px_35px_rgba(59,41,31,0.08)]"
+                        className={styles.checkoutChoice}
                       >
                         <input
                           type="radio"
@@ -159,7 +160,7 @@ export default async function CheckoutPage({
                             <strong className="text-[1.02rem]">
                               {option.label}
                             </strong>
-                            <span className="rounded-full bg-[rgba(168,178,159,0.18)] px-3 py-1 text-[0.78rem] font-medium uppercase tracking-[0.08em] text-[var(--color-muted)]">
+                            <span className={styles.statusBadge}>
                               {option.priceLabel}
                             </span>
                           </span>
@@ -171,7 +172,7 @@ export default async function CheckoutPage({
                     ))}
                   </fieldset>
 
-                  <div className="rounded-[22px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,251,246,0.92)] p-5">
+                  <div className={styles.resourceCard}>
                     <strong className="block text-[1.02rem]">
                       Enrollment agreement
                     </strong>
@@ -189,7 +190,7 @@ export default async function CheckoutPage({
                         minLength={2}
                         maxLength={160}
                         required
-                        className="mt-2 w-full rounded-[14px] border border-[rgba(76,58,48,0.16)] bg-white px-4 py-3 text-[1rem] font-normal outline-none transition focus:border-[rgba(76,58,48,0.48)] focus:ring-2 focus:ring-[rgba(168,178,159,0.24)]"
+                        className={styles.agreementInput}
                       />
                     </label>
 
@@ -255,7 +256,7 @@ export default async function CheckoutPage({
                     {query.agreement === "required" ? (
                       <p
                         role="alert"
-                        className="mt-4 rounded-[14px] bg-[rgba(167,85,70,0.1)] px-4 py-3 text-[0.9rem] font-medium text-[rgb(126,61,51)]"
+                        className={styles.error}
                       >
                         Please choose a tuition option, enter your full name and
                         accept the enrollment terms before continuing.
@@ -280,11 +281,11 @@ export default async function CheckoutPage({
                 availableOptions.map((option) => (
                   <div
                     key={option.key}
-                    className="rounded-[22px] bg-[rgba(255,248,242,0.86)] p-5"
+                    className={styles.resourceCard}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <strong className="text-[1.02rem]">{option.label}</strong>
-                      <span className="rounded-full bg-[rgba(168,178,159,0.18)] px-3 py-1 text-[0.82rem] uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                      <span className={styles.statusBadge}>
                         {option.priceLabel}
                       </span>
                     </div>

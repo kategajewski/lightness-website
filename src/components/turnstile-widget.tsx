@@ -18,7 +18,7 @@ export function TurnstileWidget({ action }: TurnstileWidgetProps) {
         defer
         strategy="afterInteractive"
       />
-      <div className="mt-5 overflow-hidden rounded-[18px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.72)] p-3">
+      <div className="mt-5 overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] p-3">
         <div
           className="cf-turnstile"
           data-sitekey={env.turnstileSiteKey}

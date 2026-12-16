@@ -115,12 +115,12 @@ type OfferingCardProps = {
 
 function OfferingCard({ eyebrow, title, subtitle, description, pricing, includes, addOn }: OfferingCardProps) {
   return (
-    <article className="flex h-full flex-col rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.84)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+    <article className="flex h-full flex-col rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
       <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">{eyebrow}</span>
       <h3 className="mt-3 display-card-title">{title}</h3>
       <p className="mt-1 font-semibold text-[#766156]">{subtitle}</p>
       <p className="mt-5 text-[0.95rem] leading-7 text-[var(--color-muted)]">{description}</p>
-      <dl className="mt-6 grid gap-2 rounded-[18px] bg-[rgba(255,248,242,0.86)] p-4 text-[0.9rem]">
+      <dl className="mt-6 grid gap-2 rounded-[18px] bg-[var(--color-cream)] p-4 text-[0.9rem]">
         {pricing.map(([group, price]) => (
           <div key={group} className="flex items-baseline justify-between gap-3">
             <dt className="text-[var(--color-muted)]">{group}</dt>
@@ -133,7 +133,7 @@ function OfferingCard({ eyebrow, title, subtitle, description, pricing, includes
         <ul className="mt-3 grid gap-2 text-[0.9rem] text-[var(--color-muted)]">
           {includes.map((item) => (
             <li key={item} className="flex gap-3">
-              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b3887e]" />
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-rose)]" />
               <span>{item}</span>
             </li>
           ))}
@@ -151,7 +151,7 @@ export default function PrivateGroupOfferingsPage() {
       title="Wellness experiences designed around your gathering."
       description="A thoughtfully curated collection of sound, yoga and restorative experiences for private gatherings, community events, celebrations, corporate wellness and intentional moments of rest."
     >
-      <section className="rounded-[32px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.94),rgba(230,194,162,0.24),rgba(168,178,159,0.16))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[32px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.94),rgba(230,194,162,0.24),rgba(168,178,159,0.16))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <div className="mx-auto max-w-[43rem] text-center">
           <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">With Kate Gajewski &amp; The Lightness of Being</span>
           <p className="mt-5 text-[1.06rem] leading-8 text-[var(--color-muted)]">Each experience is designed to meet your group where they are, with space to slow down, reconnect and receive.</p>
@@ -179,13 +179,13 @@ export default function PrivateGroupOfferingsPage() {
         </div>
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr] sm:p-10">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[0.9fr_1.1fr] sm:p-10">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Private Group Yoga</span>
           <h2 className="display-section-title">A personalized yoga experience for your people.</h2>
           <p className="mt-4 leading-7 text-[var(--color-muted)]">Whether you are celebrating, creating space for connection or simply looking to move and breathe together, each class is thoughtfully created for your group. Choose gentle yoga, yin, hatha or vinyasa, from slow and grounding to energizing and playful.</p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.1rem] text-[var(--color-text)]">60-Minute Yoga Experience</strong>
           <dl className="mt-5 grid gap-2 text-[0.92rem]">
             {groupYoga.pricing.map(([group, price]) => (
@@ -194,25 +194,25 @@ export default function PrivateGroupOfferingsPage() {
           </dl>
           <p className="mt-6 text-[0.9rem] font-semibold text-[var(--color-text)]">Includes</p>
           <ul className="mt-3 grid gap-2 text-[0.9rem] text-[var(--color-muted)]">
-            {groupYoga.includes.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b3887e]" />{item}</li>)}
+            {groupYoga.includes.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-rose)]" />{item}</li>)}
           </ul>
         </div>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <article className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.84)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <article className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Travel</span>
           <h2 className="mt-3 display-card-title">Bring the experience to your space.</h2>
           <p className="mt-4 leading-7 text-[var(--color-muted)]">Pricing includes travel within 10 miles of The Lightness of Being in Patchogue. Additional travel fees apply beyond 10 miles. Outdoor experiences may also be hosted in Bayport, weather permitting.</p>
         </article>
-        <article className="rounded-[28px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.84)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <article className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <span className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">Create Your Own Experience</span>
           <h2 className="mt-3 display-card-title">Dreaming of something a little different?</h2>
           <p className="mt-4 leading-7 text-[var(--color-muted)]">From intimate gatherings and celebrations to retreats, circles, corporate wellness experiences and private ceremonies, we can create something meaningful, personal and aligned with your vision.</p>
         </article>
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(255,252,248,0.9),rgba(230,194,162,0.22),rgba(168,178,159,0.16))] p-8 text-center shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
         <h2 className="mx-auto max-w-[26ch] display-section-title">Let&apos;s create something that feels like a true exhale for your group.</h2>
         <p className="mx-auto mt-4 max-w-[39rem] text-[var(--color-muted)]">Share your date, location, guest count and what you are imagining. Kate will help you find the offering that feels right.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">

@@ -43,7 +43,7 @@ export default function CorporateWellnessPage() {
       description="Corporate wellness offerings are designed to bring more calm, presence, and meaningful care into the workplace through sound baths, guided meditation, yoga, and supportive experiences tailored to the environment."
     >
       <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-        <div className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Tailored Team Support
           </span>
@@ -76,7 +76,7 @@ export default function CorporateWellnessPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-[rgba(76,58,48,0.08)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--color-line)] shadow-[0_24px_80px_rgba(59,41,31,0.08)]">
           <div className="mx-auto w-full max-w-[20rem]">
             <img
               src="/homepage-images/corporate-wellness.jpeg"
@@ -91,7 +91,7 @@ export default function CorporateWellnessPage() {
         {offerings.map((item) => (
           <article
             key={item.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.82)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           >
             <h3 className="display-card-title">
               {item.title}
@@ -101,7 +101,7 @@ export default function CorporateWellnessPage() {
         ))}
       </section>
 
-      <section className="grid gap-6 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.78)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
+      <section className="grid gap-6 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] lg:grid-cols-[1fr_0.95fr]">
         <div>
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             What to Expect
@@ -117,7 +117,7 @@ export default function CorporateWellnessPage() {
             connection, appreciation, or simply a more meaningful pause in the day.
           </p>
         </div>
-        <div className="rounded-[24px] bg-[rgba(255,248,242,0.86)] p-6">
+        <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
           <strong className="block text-[1.05rem] text-[var(--color-text)]">
             Good to know
           </strong>

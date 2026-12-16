@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "@/components/portal-redesign.module.css";
 
 export function ReikiLessonPlayer({ slug, title, duration, preview = false, replay = false }: {
   slug: string; title: string; duration: string; preview?: boolean; replay?: boolean;
@@ -25,20 +26,20 @@ export function ReikiLessonPlayer({ slug, title, duration, preview = false, repl
   }
 
   return (
-    <li className="border-t border-[rgba(76,58,48,0.12)] py-4">
-      <h3 className="font-bold">{title}</h3>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">{duration}</p>
+    <li className={styles.lesson}>
+      <h3 className={styles.lessonTitle}>{title}</h3>
+      <p className={styles.lessonDuration}>{duration}</p>
       {url ? (
         <div className="mt-4">
-          <iframe src={url} title={title} className="aspect-video w-full border-0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-          <button type="button" onClick={() => setUrl("")} className="mt-3 text-sm underline underline-offset-4">Close video</button>
+          <iframe src={url} title={title} className={styles.video} allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          <button type="button" onClick={() => setUrl("")} className={styles.closeVideo}>Close video</button>
         </div>
       ) : (
         <button type="button" onClick={openVideo} disabled={loading} className="button-pill mt-3 disabled:opacity-60">
           {loading ? "Loading..." : preview ? "Preview lesson (admin only)" : replay ? "Watch replay" : "Watch lesson"}
         </button>
       )}
-      {error && <p role="alert" className="mt-3 text-sm">{error} <a href="/login" className="underline">Sign in</a> / <a href="/contact" className="underline">Contact Kate</a></p>}
+      {error && <p role="alert" className={styles.error}>{error} <a href="/login" className="underline">Sign in</a> / <a href="/contact" className="underline">Contact Kate</a></p>}
     </li>
   );
 }

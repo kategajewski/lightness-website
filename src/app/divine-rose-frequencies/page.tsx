@@ -146,7 +146,7 @@ export default async function DivineRoseFrequenciesPage({
       title="Divine Rose Frequency"
       description="Handmade rosaries, malas, and sacred adornments made from real rose petals, created with intention and worn with devotion."
     >
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10 lg:p-12">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10 lg:p-12">
         <div className="mx-auto max-w-[65ch]">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Handmade With Intention
@@ -196,7 +196,7 @@ export default async function DivineRoseFrequenciesPage({
         ].map((item) => (
           <article
             key={item.title}
-            className="rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(180deg,rgba(255,252,248,0.88),rgba(250,243,236,0.92))] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
+            className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(180deg,rgba(255,252,248,0.88),rgba(250,243,236,0.92))] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           >
             <div className="mb-5 h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,#fefaf4,rgba(255,255,255,0.12)),linear-gradient(135deg,rgba(168,178,159,0.72),rgba(201,159,146,0.76))]" />
             <h3 className="display-card-title">{item.title}</h3>
@@ -205,7 +205,7 @@ export default async function DivineRoseFrequenciesPage({
         ))}
       </section>
 
-      <section className="rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
+      <section className="rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-6 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-8">
         <div className="mb-7 max-w-[44rem]">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Sacred Adornments
@@ -224,7 +224,7 @@ export default async function DivineRoseFrequenciesPage({
           {galleryItems.map((item) => (
             <article
               key={item.image}
-              className="group flex w-[min(82vw,23rem)] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,252,248,0.86)] shadow-[0_18px_44px_rgba(59,41,31,0.06)]"
+              className="group flex w-[min(82vw,23rem)] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[var(--color-cream)] shadow-[0_18px_44px_rgba(59,41,31,0.06)]"
             >
               <div
                 aria-label={item.title}
@@ -251,7 +251,7 @@ export default async function DivineRoseFrequenciesPage({
       </section>
 
       <section className="grid min-w-0 gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-        <div className="min-w-0 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[rgba(255,251,246,0.82)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
+        <div className="min-w-0 rounded-[30px] border border-[var(--color-line)] bg-[var(--color-cream)] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10">
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Custom Order
           </span>
@@ -271,7 +271,7 @@ export default async function DivineRoseFrequenciesPage({
           </div>
           <Link
             href={site.links.contact}
-            className="mt-7 inline-block font-bold text-[#5d5148]"
+            className="mt-7 inline-block font-bold text-[var(--color-forest)]"
           >
             Ask a general question instead
           </Link>
@@ -279,7 +279,7 @@ export default async function DivineRoseFrequenciesPage({
 
         <form
           action={submitContactInquiry}
-          className="min-w-0 rounded-[30px] border border-[rgba(76,58,48,0.08)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
+          className="min-w-0 rounded-[30px] border border-[var(--color-line)] bg-[linear-gradient(135deg,rgba(248,242,235,0.9),rgba(239,229,217,0.86))] p-8 shadow-[0_24px_80px_rgba(59,41,31,0.08)] sm:p-10"
         >
           <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
             Custom Order Form
@@ -300,7 +300,7 @@ export default async function DivineRoseFrequenciesPage({
           ) : null}
 
           {status === "error" ? (
-            <p className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[rgba(201,167,156,0.18)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <p className="mt-6 rounded-[18px] border border-[rgba(160,95,88,0.18)] bg-[var(--color-blush)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
               {message ?? "There was a problem submitting the form."}
             </p>
           ) : null}
@@ -314,7 +314,7 @@ export default async function DivineRoseFrequenciesPage({
                 type="text"
                 name="name"
                 required
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
 
@@ -327,7 +327,7 @@ export default async function DivineRoseFrequenciesPage({
                   type="email"
                   name="email"
                   required
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 />
               </label>
 
@@ -338,7 +338,7 @@ export default async function DivineRoseFrequenciesPage({
                 <input
                   type="tel"
                   name="phone"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 />
               </label>
             </div>
@@ -356,7 +356,7 @@ export default async function DivineRoseFrequenciesPage({
                 name="referralSource"
                 maxLength={200}
                 aria-describedby="custom-order-referral-help"
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none focus-visible:border-[#9b7c6b] focus-visible:ring-2 focus-visible:ring-[#9b7c6b] focus-visible:ring-offset-2"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none focus-visible:border-[var(--color-forest)] focus-visible:ring-2 focus-visible:ring-[var(--color-forest)] focus-visible:ring-offset-2"
               />
               <p
                 id="custom-order-referral-help"
@@ -373,7 +373,7 @@ export default async function DivineRoseFrequenciesPage({
                 </span>
                 <select
                   name="orderStyle"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 >
                   {strandOptions.map((option) => (
                     <option key={option} value={option}>
@@ -389,7 +389,7 @@ export default async function DivineRoseFrequenciesPage({
                 </span>
                 <select
                   name="rosePetalSource"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 >
                   {petalOptions.map((option) => (
                     <option key={option} value={option}>
@@ -407,7 +407,7 @@ export default async function DivineRoseFrequenciesPage({
               <textarea
                 name="rosePetalDetails"
                 rows={3}
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
 
@@ -418,7 +418,7 @@ export default async function DivineRoseFrequenciesPage({
               <textarea
                 name="intention"
                 rows={3}
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
 
@@ -429,11 +429,11 @@ export default async function DivineRoseFrequenciesPage({
               <input
                 type="text"
                 name="preferredColors"
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
 
-            <div className="rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[rgba(255,251,246,0.72)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
+            <div className="rounded-[18px] border border-[rgba(168,178,159,0.22)] bg-[var(--color-cream)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
               Custom pieces start at $200.
               <br />
               <br />
@@ -453,7 +453,7 @@ export default async function DivineRoseFrequenciesPage({
                   name="quantity"
                   min="1"
                   defaultValue="1"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 />
               </label>
             </div>
@@ -465,7 +465,7 @@ export default async function DivineRoseFrequenciesPage({
                 </span>
                 <select
                   name="deliveryPreference"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 >
                   {deliveryOptions.map((option) => (
                     <option key={option} value={option}>
@@ -482,7 +482,7 @@ export default async function DivineRoseFrequenciesPage({
                 <input
                   type="text"
                   name="shippingAddress"
-                  className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                  className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
                 />
               </label>
             </div>
@@ -495,7 +495,7 @@ export default async function DivineRoseFrequenciesPage({
                 name="message"
                 required
                 rows={5}
-                className="rounded-[16px] border border-[rgba(76,58,48,0.1)] bg-[rgba(255,252,248,0.94)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
               />
             </label>
           </div>

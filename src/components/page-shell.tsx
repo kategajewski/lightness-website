@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FlowerOfLife } from "@/components/brand-motif";
 
 type PageShellProps = {
   eyebrow?: string;
@@ -7,37 +8,18 @@ type PageShellProps = {
   children: ReactNode;
 };
 
-export function PageShell({
-  eyebrow,
-  title,
-  description,
-  children,
-}: PageShellProps) {
+export function PageShell({ eyebrow, title, description, children }: PageShellProps) {
   return (
-    <main className="relative flex flex-col overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[linear-gradient(180deg,var(--color-rose-soft)_0%,var(--color-rose-soft)_55%,var(--color-bg)_100%)]" />
-
-      <section className="relative mx-auto w-full max-w-[1180px] px-4 pb-8 pt-14 sm:px-6 sm:pb-10 sm:pt-16">
-        {eyebrow ? (
-          <span className="mb-4 inline-block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-[var(--color-muted)]">
-            {eyebrow}
-          </span>
-        ) : null}
-        <div className="mx-auto max-w-[68rem] text-center">
-          <h1 className="mx-auto max-w-[22ch] display-page-title">
-            {title}
-          </h1>
-          {description ? (
-            <p className="mx-auto mt-5 max-w-[42rem] text-[1.05rem] text-[var(--color-muted)]">
-              {description}
-            </p>
-          ) : null}
+    <main className="page-shell">
+      <FlowerOfLife className="page-intro-motif" />
+      <section className="page-intro">
+        {eyebrow ? <span className="page-eyebrow">{eyebrow}</span> : null}
+        <div className="page-intro-copy">
+          <h1 className="display-page-title">{title}</h1>
+          {description ? <p className="page-description">{description}</p> : null}
         </div>
       </section>
-
-      <section className="relative mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-4 pb-14 sm:gap-8 sm:px-6 sm:pb-16">
-        {children}
-      </section>
+      <section className="page-content">{children}</section>
     </main>
   );
 }

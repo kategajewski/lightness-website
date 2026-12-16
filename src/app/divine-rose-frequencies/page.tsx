@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { submitContactInquiry } from "@/app/contact/actions";
+import { BrandIcon } from "@/components/brand-motif";
 import { FormSecurityFields } from "@/components/form-security-fields";
 import { PageShell } from "@/components/page-shell";
 import { TurnstileWidget } from "@/components/turnstile-widget";
@@ -198,7 +199,7 @@ export default async function DivineRoseFrequenciesPage({
             key={item.title}
             className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(180deg,rgba(255,252,248,0.88),rgba(250,243,236,0.92))] p-7 shadow-[0_24px_80px_rgba(59,41,31,0.08)]"
           >
-            <div className="mb-5 h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,#fefaf4,rgba(255,255,255,0.12)),linear-gradient(135deg,rgba(168,178,159,0.72),rgba(201,159,146,0.76))]" />
+            <BrandIcon kind="flower" className="brand-icon mb-5 stroke-[3]" />
             <h3 className="display-card-title">{item.title}</h3>
             <p className="mt-3 text-[var(--color-muted)]">{item.description}</p>
           </article>

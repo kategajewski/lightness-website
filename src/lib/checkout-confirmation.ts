@@ -57,6 +57,14 @@ export async function processCheckoutSessionConfirmation(
     return result;
   }
 
+  // Master enrollment has its own reviewed invitation, agreement, seat hold
+  // and fulfillment. Generic success URLs and the legacy webhook must never
+  // issue a generic receipt or grant access for these sessions.
+  if (session.metadata?.purchaseType === "reiki_master_program" ||
+      session.metadata?.purchaseType === "reiki_master_bridge") {
+    return result;
+  }
+
   if (
     session.status !== "complete" ||
     !["paid", "no_payment_required"].includes(session.payment_status)

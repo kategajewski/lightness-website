@@ -11,6 +11,21 @@ import { isAdminEmail } from "@/lib/site";
 
 const portalSpaces = [
   {
+    slug: "reiki-master-bridge",
+    title: "Holy Fire III Bridge Training",
+    description: "Open your separate Bridge preparation and registration guidance.",
+    href: "/library/reiki-master-bridge",
+    cta: "Open Bridge Preparation",
+  },
+  {
+    slug: "reiki-master-mentorship",
+    title: "Reiki Rising Master Teacher Program",
+    description:
+      "Return to your Master Teacher student portal for course guidance and community details as they become available.",
+    href: "/library/reiki-master-program",
+    cta: "Enter Master Teacher Portal",
+  },
+  {
     slug: "reiki-rising-fall-2026",
     title: "Reiki Rising Fall 2026",
     description:
@@ -72,6 +87,7 @@ export default async function AccountPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
+            {hasActiveAccess(accessRows, "reiki-master-mentorship") && <Link href="/account/reiki-master-payments" className="button-pill">Master Tuition Payment Card</Link>}
             <Link href="/reset-password" className="button-pill">
               Change Password
             </Link>

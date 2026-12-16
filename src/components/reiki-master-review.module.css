@@ -1,0 +1,95 @@
+.review { min-width: 0; color: var(--color-ink); }
+.reviewLinks { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.reviewLinks p { width: 100%; font-size: 1rem; line-height: 1.7; color: var(--color-forest); }
+.layout { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+.navigation { display: flex; flex-direction: column; position: sticky; top: 8rem; gap: .35rem; border: 1px solid var(--color-gold); border-radius: 16px; background: var(--color-forest); padding: .75rem; }
+.navigation button { display: flex; gap: .8rem; text-align: left; align-items: center; padding: .9rem .75rem; border: 1px solid transparent; border-radius: 8px; min-height: 48px; color: var(--color-cream); font-size: .95rem; line-height: 1.45; cursor: pointer; }
+.navigation button span { font-family: var(--font-lightness-brand), Georgia, serif; font-size: .875rem; letter-spacing: .08em; color: inherit; }
+.navigation button:hover { background: color-mix(in srgb, var(--color-cream) 10%, var(--color-forest)); }
+.navigation button[aria-current="step"] { border-color: var(--color-gold); background: var(--color-rose); color: var(--color-ink); font-weight: 600; }
+.review button:focus-visible, .review select:focus-visible, .review input:focus-visible, .review summary:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 4px; }
+.navigation button:focus-visible { outline-color: var(--color-gold); }
+.workspace { min-width: 0; }
+.previewControls { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 1rem; padding: 1.25rem; border: 1px solid color-mix(in srgb, var(--color-gold) 65%, transparent); background: var(--color-blush); border-radius: 14px; }
+.previewControls label, .stateLabel { display: flex; min-width: 0; flex-direction: column; gap: .5rem; color: var(--color-ink); font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.previewControls select, .stateLabel select { width: 100%; max-width: 100%; min-height: 48px; border: 1px solid var(--color-forest); border-radius: 8px; padding: .7rem .75rem; background: var(--color-cream); font: inherit; color: var(--color-ink); font-size: 1rem; font-weight: 400; }
+.stepAnnouncement { margin: 1.25rem 0; font-size: .95rem; line-height: 1.5; color: var(--color-forest); }
+.screen { min-width: 0; overflow: hidden; padding: 2.5rem; border: 1px solid var(--color-gold); border-radius: 20px; background: var(--color-cream); }
+.brand { font-family: var(--font-lightness-display), Georgia, serif; font-size: 2rem; line-height: 1.1; padding: 1.75rem 2.5rem; margin: -2.5rem -2.5rem 2rem; border-bottom: 1px solid var(--color-gold); background: var(--color-forest); color: var(--color-cream); }
+.brand span { display: block; font-family: var(--font-lightness-brand), Georgia, serif; font-size: .875rem; letter-spacing: .18em; line-height: 1.5; margin-top: .6rem; }
+.screen h2 { font-family: var(--font-lightness-display), Georgia, serif; font-size: clamp(2.25rem, 3.5vw, 3.2rem); font-weight: 400; line-height: 1.08; max-width: 20ch; margin: .7rem 0 1.5rem; color: var(--color-forest); text-wrap: balance; }
+.screen h3 { font-family: var(--font-lightness-display), Georgia, serif; font-size: 1.8rem; line-height: 1.2; font-weight: 500; color: var(--color-forest); }
+.screen p { font-size: 1rem; color: var(--color-forest); line-height: 1.8; margin-top: 1rem; }
+.screen > button { margin-top: 1.5rem; }
+.kicker { font-family: var(--font-lightness-brand), Georgia, serif; font-size: .875rem !important; line-height: 1.6; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; margin-top: 0 !important; color: var(--color-forest); }
+.screen .finePrint { font-size: .9rem; line-height: 1.75; }
+.softPanel { margin: 1.7rem 0; padding: 1.5rem; border-left: 3px solid var(--color-gold); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--color-blush) 45%, var(--color-cream)); }
+.softPanel p { margin-top: .7rem; }
+.softPanel ol { list-style: decimal; padding-left: 1.2rem; margin-top: 1rem; font-size: 1rem; color: var(--color-forest); line-height: 1.8; }
+.softPanel li + li { margin-top: .6rem; }
+.paymentChoices { border: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.paymentChoices legend { font-weight: 600; margin-bottom: .85rem; font-size: 1rem; }
+.paymentChoices label { display: flex; align-items: start; gap: .75rem; border: 1px solid color-mix(in srgb, var(--color-forest) 55%, transparent); border-radius: 10px; padding: 1rem; cursor: pointer; }
+.paymentChoices .selected { background: var(--color-blush); border-color: var(--color-forest); }
+.paymentChoices input, .acknowledgment input { width: 1.15rem; height: 1.15rem; flex: 0 0 1.15rem; margin-top: .2rem; accent-color: var(--color-forest); }
+.paymentChoices label > span { display: flex; min-width: 0; flex-direction: column; gap: .4rem; font-size: 1rem; }
+.paymentChoices strong { font-size: .95rem; }
+.summary { margin-top: 1.5rem; border-block: 1px solid var(--color-gold); padding: .5rem 0; }
+.summary > div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; font-size: 1rem; }
+.summary dd { font-weight: 600; text-align: right; }
+.details { border-block: 1px solid color-mix(in srgb, var(--color-gold) 70%, transparent); padding: .7rem 0; margin-top: 1.5rem; }
+.details summary { cursor: pointer; min-height: 44px; padding: .65rem 0; font-size: 1rem; font-weight: 600; color: var(--color-forest); }
+.agreementSection { padding: 1.3rem 0; border-top: 1px solid var(--color-line); }
+.agreementSection p { font-size: 1rem; }
+.acknowledgment { display: flex; gap: .8rem; margin-top: 1.5rem; font-size: 1rem; line-height: 1.7; cursor: pointer; }
+.acknowledgment small { display: block; margin-top: .35rem; color: var(--color-forest); font-size: .875rem; }
+.review button:disabled { opacity: .62; cursor: default; }
+.optionGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.optionGrid article { min-width: 0; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold) 65%, transparent); border-radius: 14px; background: var(--color-cream); }
+.optionGrid article p { font-size: 1rem; }
+.optionGrid article .amount { color: var(--color-forest); font-size: 2rem; font-family: var(--font-lightness-display), Georgia, serif; }
+.optionGrid button { margin-top: 1rem; font-size: .95rem; }
+.stateLabel { margin-bottom: 1.5rem; }
+.reviewOnly, .routeNotice, .studentHomeNotice { border-left: 3px solid var(--color-clay); border-radius: 0 12px 12px 0; background: var(--color-blush); color: var(--color-ink); padding: 1rem 1.25rem; line-height: 1.75; }
+.reviewOnly { margin: 1.5rem 0 0 !important; font-size: .9rem !important; line-height: 1.75 !important; color: var(--color-ink) !important; }
+.portalRows { margin-top: 2rem; }
+.portalRows article { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.25rem; border-top: 1px solid var(--color-gold); padding: 1.5rem 0; }
+.portalRows article > span { color: var(--color-forest); font-size: .95rem; line-height: 1.7; }
+.portalRows h3 { font-size: 1.8rem; }
+.portalRows p { font-size: 1rem; margin-top: .5rem; }
+.emailReview { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--color-gold); border-radius: 20px; background: var(--color-cream); }
+.emailSubject { margin-top: .75rem; font-size: 1.1rem; line-height: 1.5; font-weight: 600; color: var(--color-ink); }
+.emailSubject span { display: block; font-family: var(--font-lightness-brand), Georgia, serif; font-weight: 400; font-size: .875rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .4rem; color: var(--color-forest); }
+.recipient { font-size: .9rem; color: var(--color-forest); margin-top: .6rem; line-height: 1.7; }
+.emailFrame { display: block; width: 100%; height: 38rem; border: 1px solid color-mix(in srgb, var(--color-gold) 70%, transparent); margin-top: 1.5rem; background: var(--color-cream); border-radius: 10px; }
+.emailText { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; color: var(--color-forest); line-height: 1.8; padding: 1.25rem 0; }
+.stepActions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.stepActions button, .stepActions a { max-width: 100%; }
+.actualEnrollment { margin-top: 1.5rem; }
+.routeNotice p, .studentHomeNotice p { font-size: 1rem; line-height: 1.75; }
+.studentHomeNotice { width: calc(100% - 2rem); max-width: 80rem; margin: 2rem auto 0; }
+.passwordShell, .catalogSection { min-width: 0; border: 1px solid color-mix(in srgb, var(--color-gold) 70%, transparent); border-radius: 20px; background: var(--color-cream); color: var(--color-ink); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.passwordShell { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2rem; }
+.routeBackLink, .catalogLink { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-forest); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.studentHomeNotice .routeBackLink { margin-top: .75rem; }
+.catalogSection ul, .catalogSection li { min-width: 0; }
+.catalogLink { padding-block: .55rem; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .navigation { position: static; flex-direction: row; max-width: 100%; overflow-x: auto; padding: .6rem; }
+  .navigation button { flex: 0 0 auto; padding: .8rem 1rem; }
+  .navigation button span { display: none; }
+}
+@media (max-width: 600px) {
+  .previewControls, .paymentChoices, .optionGrid { grid-template-columns: minmax(0, 1fr); }
+  .screen { padding: 1.5rem; border-radius: 16px; }
+  .screen h2 { font-size: 2.45rem; }
+  .brand { margin: -1.5rem -1.5rem 1.5rem; padding: 1.5rem; font-size: 1.75rem; }
+  .portalRows article { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .emailFrame { height: 34rem; }
+  .stepActions { gap: .6rem; }
+  .stepActions button { padding-inline: 1rem; }
+}
+@media (min-width: 1024px) {
+  .passwordShell { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; }
+}

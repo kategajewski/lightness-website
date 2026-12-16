@@ -60,7 +60,7 @@ export default async function ForgotPasswordPage({
                 type="email"
                 name="email"
                 required
-                className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+                className="rounded-[16px] border border-[var(--color-forest)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)]"
               />
             </label>
 

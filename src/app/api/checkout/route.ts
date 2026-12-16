@@ -9,6 +9,10 @@ export async function POST(request: Request) {
   const origin = env.siteUrl.replace(/\/$/, "");
   const formData = await request.formData();
   const slug = String(formData.get("slug") ?? "");
+  // Master mentorship enrollment is staged. Direct posts cannot reach Stripe.
+  if (["reiki-master-mentorship", "reiki-master-program"].includes(slug)) {
+    return NextResponse.redirect(`${origin}/reiki-master-program/inquire`, { status: 303 });
+  }
   // Public enrollment is closed. Existing invoices, subscriptions and access remain active.
   if (slug === "reiki-rising") {
     return NextResponse.redirect(`${origin}/reiki-rising`, { status: 303 });

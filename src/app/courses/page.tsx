@@ -2,14 +2,17 @@ import styles from "@/app/marketing-redesign.module.css";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
+import { getReikiMasterEnrollmentWindow, reikiMasterProgram } from "@/lib/reiki-master-program";
 import { site } from "@/lib/site";
 
 export const metadata = createPageMetadata({
   title: "Reiki & Sound Healing Training with Kate Gajewski",
-  description: "Explore The Embodied Healer, private Reiki coaching and sound practitioner training. Reiki Rising returns Fall 2027.",
+  description: "Explore the Reiki Rising Master Teacher Program, private Reiki education, practitioner coaching and sound training. Reiki I & II returns Fall 2027.",
   path: "/courses",
   image: "/homepage-images/ghl-reiki-rising.webp",
 });
+
+export const dynamic = "force-dynamic";
 
 const reikiTrainingPaths = [
   {
@@ -35,6 +38,7 @@ const reikiTrainingPaths = [
 ] as const;
 
 export default function CoursesPage() {
+  const masterApplicationsClosed = getReikiMasterEnrollmentWindow() === "closed";
   return (
     <PageShell
       eyebrow="Courses, Training & Mentorship"
@@ -57,8 +61,8 @@ export default function CoursesPage() {
           Learn Reiki or receive support as your practice continues to grow.
         </h2>
         <p className="mx-auto mt-5 max-w-[44rem] text-[1.03rem] leading-[1.75] text-[var(--color-muted)]">
-          The Embodied Healer and private Reiki coaching are available now.
-          Explore a private certification path or mentorship for trained Reiki practitioners.
+          Explore the 2027 Reiki Rising Master Teacher Program alongside private Reiki education and coaching.
+          Find the group journey or personal guidance that meets your next step.
         </p>
       </section>
 
@@ -83,6 +87,15 @@ export default function CoursesPage() {
             </div>
           </article>
         ))}
+      </section>
+
+      <section aria-labelledby="master-program-heading" className={styles.interestPanel}>
+        <p className={styles.eyebrow}>{masterApplicationsClosed ? "2027 Founding Cohort · Enrollment Closed" : "2027 Founding Cohort · Enrollment Details"}</p>
+        <h2 id="master-program-heading" className="mt-4 display-section-title">Reiki Rising Master Teacher Program</h2>
+        <p className="mt-4 max-w-[48rem] text-[var(--color-muted)]">An intimate 18-week Usui / Holy Fire® III Reiki Master Teacher Program for existing Reiki practitioners. Deepen your practice and prepare to teach through recorded education, 17 live gatherings, personal guidance and an independent Reiki exchange week.</p>
+        <p className="mt-4 max-w-[48rem] text-[var(--color-muted)]">The first module opens January 28, 2027, with the first live gathering on February 3. The cohort is limited to {reikiMasterProgram.maximumStudents} students.</p>
+        <p className="mt-4 max-w-[48rem] text-sm text-[var(--color-muted)]">{masterApplicationsClosed ? "Enrollment for this cohort has closed. Explore the program and contact Kate about future opportunities." : "Upload your Reiki II certificate and share your training details before continuing to tuition and payment. If you are unsure you qualify, contact Kate first. Uploading a certificate does not reserve a place."}</p>
+        <Link href={site.links.reikiMasterProgram} className={`mt-6 button-pill ${styles.compactButton}`}>Explore Master Teacher Program</Link>
       </section>
 
       <section className={styles.interestPanel}>

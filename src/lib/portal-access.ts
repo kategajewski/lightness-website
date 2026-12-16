@@ -3,12 +3,14 @@ import type Stripe from "stripe";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { env, integrations } from "@/lib/env";
 import { getOfferBySlug } from "@/lib/offers";
+import { assertReikiMasterLocalTestRecipient } from "@/lib/reiki-master-local-test";
 
 export type PortalProvisioningResult = {
   accessSlug?: string;
   loginEmail?: string;
   portalHref?: string;
   setupUrl?: string;
+  accountSetup?: "new_setup" | "existing_login";
   temporaryPassword?: string;
   status:
     | "not_applicable"
@@ -48,6 +50,7 @@ const passwordRecoveryCooldownMs = 5 * 60 * 1000;
 
 export async function createPasswordRecoveryLink(email: string) {
   const normalizedEmail = email.trim().toLowerCase();
+  assertReikiMasterLocalTestRecipient(normalizedEmail);
   const supabase = createSupabaseAdminClient();
   const { data: usersData, error: usersError } =
     await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
@@ -204,6 +207,7 @@ async function ensureMemberAccess(email: string, accessSlug: string) {
 }
 
 async function createPasswordSetupLink(email: string) {
+  assertReikiMasterLocalTestRecipient(email);
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase.auth.admin.generateLink({
     type: "recovery",
@@ -266,6 +270,7 @@ export async function provisionOfferPortalAccessFromSession(
   }
 
   try {
+    assertReikiMasterLocalTestRecipient(email);
     await ensureMemberAccess(email, offer.accessSlug);
     const portalUser = await ensurePortalUser(
       email,

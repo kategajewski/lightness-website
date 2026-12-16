@@ -10,7 +10,7 @@ function loadTs(relative, dependencies = {}, globals = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
   }).outputText;
   const context = { exports: {}, Buffer, URL, URLSearchParams, Intl, Date, console,
-    require(name) { return Object.hasOwn(dependencies, name) ? dependencies[name] : require(name); }, ...globals };
+    require(name) { if (name === "@/lib/reiki-master-local-test" && !(name in dependencies)) return { isReikiMasterLocalTestApproved: () => false, getReikiMasterLocalTestContext: () => null, assertReikiMasterLocalTestRecipient: () => undefined }; return Object.hasOwn(dependencies, name) ? dependencies[name] : require(name); }, ...globals };
   // Keep objects in the host realm for pdf-lib's strict native type checks.
   new Function(...Object.keys(context), output)(...Object.values(context));
   return context.exports;

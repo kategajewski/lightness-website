@@ -333,3 +333,69 @@ test("a private intake URL is omitted from the referrer of a later public pagevi
   assert.ok(!JSON.stringify(b.window.dataLayer).includes("private-token"));
   b.cleanup();
 });
+
+
+const privateMasterPaths = [
+  "/reiki-master-program/inquire", "/reiki-master-program/enroll/personal-private-token", "/reiki-master-program/questions", "/reiki-master-program/application-help", "/reiki-master-program/review", "/reiki-master-program/bridge/personal-private-token", "/reiki-master-program/enrollment-status",
+  "/reiki-master-mentorship/inquire", "/reiki-master-mentorship/enroll/personal-private-token", "/reiki-master-mentorship/questions",
+  "/library/reiki-master-program", "/library/reiki-master-program/materials", "/library/reiki-master-mentorship", "/library/reiki-master-mentorship/materials",
+  "/admin/reiki-master", "/admin/reiki-master-bridge", "/admin/reiki-master-payment-care", "/admin/reiki-master/support",
+  "/api/reiki-master", "/api/reiki-master/apply", "/api/reiki-master/certificates/private-application-id",
+  "/account/reiki-master-payments", "/portal-setup", "/portal-setup/continue", "/create-password", "/reset-password", "/auth/callback",
+];
+
+test("Master certificate and token routes never boot Google or queue events and attribution", () => {
+  for (const path of privateMasterPaths) {
+    const b = browser(`${path}?token=private-certificate-token&utm_source=private`, "", { ga4Id: "G-TEST123456", links: ["https://calendly.com/thelightnessofbeing"] });
+    assert.equal(b.scriptLoads.length, 0, path);
+    assert.equal(b.window.dataLayer, undefined, path);
+    assert.equal(b.stored.size, 0, path);
+    assert.equal(new URL(b.anchors[0].href).searchParams.has("utm_source"), false, path);
+    b.click("mailto:private-student@example.invalid");
+    b.click("tel:5555555555");
+    b.tick();
+    assert.equal(b.events().length, 0, path);
+    b.cleanup();
+  }
+});
+
+test("entering every private Master route from a tracked page loads a fresh document", () => {
+  for (const path of privateMasterPaths) {
+    const b = browser("/reiki-master-program", "", { ga4Id: "G-TEST123456" });
+    const before = b.events().length;
+    const click = b.click(`${path}?token=private-certificate-token`);
+    assert.equal(click.defaultPrevented, true, path);
+    assert.deepEqual(b.documentNavigations, [`https://example.invalid${path}?token=private-certificate-token`]);
+    assert.equal(b.window.location.pathname, "/reiki-master-program");
+    assert.equal(b.events().length, before, path);
+    b.navigate(path);
+    b.click("mailto:private-student@example.invalid");
+    assert.equal(b.events().length, before, path);
+    assert.ok(!JSON.stringify(b.window.dataLayer).includes("private-certificate-token"));
+    b.cleanup();
+  }
+});
+
+test("private Master URLs never become a later public pageview referrer", () => {
+  for (const path of privateMasterPaths) {
+    const b = browser("/services", "", { ga4Id: "G-TEST123456", referrer: `https://example.invalid${path}?token=private-certificate-token` });
+    const view = b.events().find(item => item[1] === "page_view");
+    assert.equal(view[2].page_referrer, "", path);
+    assert.ok(!JSON.stringify(b.window.dataLayer).includes("private-certificate-token"));
+    b.cleanup();
+  }
+});
+
+test("public Master pages and unrelated offers retain existing tracking and ordinary navigation", () => {
+  for (const path of ["/reiki-master-program", "/reiki-master-program/participation", "/reiki-master-mentorship", "/reiki-master-mentorship/participation", "/reiki-master-program-info", "/reiki-mentorship/inquire", "/sound-training", "/portal-setup-information", "/authentic-reiki"]) {
+    const b = browser(path, "", { ga4Id: "G-TEST123456" });
+    assert.equal(b.scriptLoads.length, 1, path);
+    assert.equal(b.events().filter(item => item[1] === "page_view").length, 1, path);
+    assert.equal(b.click("/reiki-master-program/participation").defaultPrevented, false, path);
+    assert.equal(b.click("/reiki-master-program").defaultPrevented, false, path);
+    assert.equal(b.click("/reiki-master-program/enroll/private-token", { metaKey: true }).defaultPrevented, false, path);
+    assert.equal(b.click("https://another.invalid/reiki-master-program/enroll/private-token").defaultPrevented, false, path);
+    assert.equal(b.documentNavigations.length, 0, path);
+    b.cleanup();
+  }
+});

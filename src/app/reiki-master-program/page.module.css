@@ -1,0 +1,183 @@
+.page { background: var(--color-bg); color: var(--color-text); }
+.page p { line-height: 1.75; }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid var(--color-brown); outline-offset: 5px; }
+.page section[id] { scroll-margin-top: 7rem; }
+.skipLink { position: absolute; left: 1rem; top: -10rem; z-index: 100; padding: 1rem; background: var(--color-ivory); }
+.skipLink:focus { top: 1rem; }
+.reviewBanner { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem 1rem; background: var(--color-rose-soft); border-bottom: 1px solid var(--color-line); padding: .85rem 1.5rem; font-size: .82rem; text-align: center; }
+.reviewBanner strong { font-weight: 700; }
+.hero, .section, .journey, .personalSession, .mentor, .faqs, .enrollment, .foundingBonus { width: min(100% - 3rem, 1120px); margin-inline: auto; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: 3rem 4rem; }
+.eyebrow { margin: 0 0 1.25rem; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--color-muted); }
+.title { font-family: var(--font-lightness-display), Georgia, serif; font-size: clamp(4.5rem, 8vw, 7rem); line-height: .95; font-weight: 300; letter-spacing: -.025em; margin: 0; }
+.subtitle { font-family: var(--font-lightness-display), Georgia, serif; font-size: clamp(1.65rem, 2.5vw, 2.2rem); line-height: 1.15 !important; margin: 1.5rem 0; font-weight: 400; }
+.invitation { font-family: var(--font-lightness-display), Georgia, serif; font-size: 1.65rem; font-style: italic; line-height: 1.2 !important; margin: 1.5rem 0; }
+.body { max-width: 34rem; margin-top: 1rem; color: var(--color-muted); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.8rem 0 1rem; }
+.textLink { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; text-decoration: underline; text-underline-offset: 5px; font-size: .92rem; }
+.small { font-size: .84rem; color: var(--color-muted); margin-top: 1rem; }
+.heroImage { position: relative; width: 100%; aspect-ratio: 4 / 4.8; margin: 0; overflow: hidden; border-radius: 180px 180px 30px 30px; background: var(--color-rose-soft); }
+.photo { object-fit: cover; }
+.imageCaption { position: absolute; bottom: 0; width: 100%; padding: 2.5rem 1rem 1.25rem; color: #fffaf5; text-align: center; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; background: linear-gradient(transparent, rgba(47,37,32,.9)); }
+.invitationSection { padding: 4.5rem max(1.5rem, calc((100% - 720px) / 2)); background: var(--color-ivory); text-align: center; }
+.invitationSection h2 { margin-bottom: 1.5rem; }
+.invitationSection > p:not(:first-child) { color: var(--color-muted); margin-top: 1rem; }
+.section { padding-block: 5rem; }
+.sectionHeading { max-width: 43rem; margin-bottom: 2rem; }
+.sectionHeading > p:last-child:not(:first-child) { color: var(--color-muted); margin-top: 1.25rem; }
+.inclusions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+.inclusions > div { padding: 1.65rem 0; border-top: 1px solid var(--color-line); }
+.inclusions dt { font-size: 1.9rem; }
+.inclusions dd { margin: .7rem 0 0; color: var(--color-muted); line-height: 1.7; font-size: .95rem; }
+.journey { padding: 3.5rem; background: var(--color-ivory); border: 1px solid var(--color-line); border-radius: 32px; }
+.curriculumOverview { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2.5rem; }
+.curriculumOverview article { border-top: 1px solid var(--color-line); padding-top: 1.4rem; }
+.curriculumOverview h3 { font-size: 1.9rem; }
+.curriculumOverview p { margin-top: .8rem; font-size: .95rem; color: var(--color-muted); }
+.curriculumNote { border-top: 1px solid var(--color-line); margin-top: 2.3rem; padding-top: 1.2rem; color: var(--color-muted); font-size: .86rem; max-width: 50rem; }
+.personalSession { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; padding: 4rem; margin-block: 3rem 5rem; border-radius: 32px; background: var(--color-rose-soft); }
+.personalSession p + p { margin-top: 1rem; }
+.mentor { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 5rem; padding-bottom: 1rem; }
+.mentorImage { position: relative; aspect-ratio: 4 / 4.8; overflow: hidden; border-radius: 30px; }
+.mentor p:not(.eyebrow) { color: var(--color-muted); margin-top: 1.2rem; }
+.mentor a { margin-top: 1.25rem; }
+.priceNotice { border-block: 1px solid var(--color-line); padding-block: .8rem; font-size: .9rem; margin-bottom: 1.7rem; }
+.tuition { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.2rem; }
+.tuition article { padding: 2rem; border-radius: 24px; border: 1px solid var(--color-line); background: var(--color-ivory); }
+.tuition h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.tuition .price { font-family: var(--font-lightness-display), Georgia, serif; font-size: 3.5rem; line-height: 1.2; margin: 1rem 0; font-weight: 300; }
+.tuition p:last-child { font-size: .9rem; color: var(--color-muted); }
+.paymentDetails { margin-top: 1.5rem; border: 1px solid var(--color-line); border-radius: 20px; padding: 0 1.3rem; background: var(--color-ivory); }
+.paymentDetails summary { cursor: pointer; min-height: 56px; padding-block: 1rem; font-weight: 700; }
+.paymentDetails > p { color: var(--color-muted); font-size: .86rem; margin: 1rem 0 1.3rem; }
+.paymentTableWrap { overflow-x: auto; }
+.paymentTableWrap table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.paymentTableWrap caption { text-align: left; margin-bottom: 1rem; font-size: .84rem; color: var(--color-muted); }
+.paymentTableWrap th, .paymentTableWrap td { padding: .8rem .5rem; text-align: left; border-bottom: 1px solid var(--color-line); }
+.paymentTableWrap th { font-weight: 700; }
+.foundingBonus { padding: 2.5rem; margin-bottom: 4rem; border: 1px solid var(--color-line); border-radius: 28px; background: var(--color-ivory); }
+.foundingBonus > p:not(.eyebrow) { margin-top: 1rem; max-width: 52rem; }
+.foundingBonus > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+.foundingBonus article { border-top: 1px solid var(--color-line); padding-top: 1.3rem; }
+.foundingBonus article p { color: var(--color-muted); margin-top: .7rem; }
+.faqs { max-width: 800px; padding-bottom: 5rem; }
+.faqs details { border-bottom: 1px solid var(--color-line); }
+.faqs details:first-of-type { border-top: 1px solid var(--color-line); }
+.faqs summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 64px; padding: 1rem .15rem; font-size: 1rem; font-weight: 700; cursor: pointer; list-style: none; }
+.faqs summary::-webkit-details-marker { display: none; }
+.faqs summary span { font-size: 1.4rem; font-weight: 400; }
+.faqs details[open] summary span { transform: rotate(45deg); }
+.faqs details > p { padding: 0 2rem 1.5rem .15rem; color: var(--color-muted); max-width: 44rem; }
+.enrollment { padding: 3.5rem 2rem; text-align: center; background: var(--color-rose-soft); border-radius: 32px; margin-bottom: 4rem; }
+.enrollment > p:not(.eyebrow) { max-width: 40rem; margin: 1.25rem auto; }
+.enrollment > a:last-child { display: flex; justify-content: center; width: fit-content; margin: 1rem auto 0; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-block: 2.75rem 3rem; gap: 2.5rem; }
+  .heroImage { max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 5; }
+  .title { font-size: clamp(4.3rem, 15vw, 7rem); }
+  .subtitle { font-size: 1.85rem; }
+  .inclusions { grid-template-columns: 1fr 1fr; }
+  .journey { padding: 2rem; }
+  .curriculumOverview { grid-template-columns: 1fr; }
+  .personalSession { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem; margin-bottom: 3rem; }
+  .mentor { grid-template-columns: 1fr; gap: 2rem; }
+  .mentorImage { width: min(100%, 400px); }
+  .tuition { grid-template-columns: 1fr; }
+  .tuition article { padding: 1.5rem; }
+  .foundingBonus { padding: 2rem; }
+  .foundingBonus > div { grid-template-columns: 1fr; }
+  .section { padding-block: 3.25rem; }
+  .invitationSection { padding-block: 3.25rem; }
+  .desktopBreak { display: none; }
+  .enrollment { padding: 2.5rem 1.4rem; }
+}
+@media (max-width: 420px) {
+  .hero, .section, .journey, .personalSession, .mentor, .faqs, .enrollment, .foundingBonus { width: calc(100% - 2rem); }
+  .inclusions { grid-template-columns: 1fr; }
+  .journey, .personalSession { padding: 1.5rem; }
+  .actions { align-items: stretch; flex-direction: column; }
+  .actions > a { justify-content: center; }
+}
+
+/* LOB 2027 sales presentation */
+.page { overflow: hidden; background: var(--color-cream, #f5eee3); color: var(--color-ink, #1f1c19); }
+.page p { line-height: 1.8; }
+.page a:focus-visible, .page summary:focus-visible { outline: 2px solid var(--color-ink, #1f1c19); outline-offset: 3px; box-shadow: 0 0 0 5px var(--color-cream, #f5eee3); }
+.skipLink { background: var(--color-cream, #f5eee3); color: var(--color-ink, #1f1c19); }
+.reviewBanner { padding: 1rem 1.5rem; border-color: var(--color-gold, #c9a24a); background: var(--color-cream, #f5eee3); font-size: .85rem; }
+.hero, .mentor { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 5vw, 5rem); width: 100%; padding: clamp(3.25rem, 6vw, 5.5rem) max(1.5rem, calc((100% - 1200px) / 2)); background: var(--color-forest, #23403a); color: var(--color-cream, #f5eee3); }
+.hero > div, .mentor > div { min-width: 0; }
+.eyebrow { display: block; width: fit-content; margin: 0 0 1.5rem; padding-bottom: .8rem; border-bottom: 1px solid var(--color-gold, #c9a24a); color: var(--color-forest, #23403a); font-family: var(--font-lightness-brand), Georgia, serif; font-size: .75rem; font-weight: 400; line-height: 1.7; letter-spacing: .12em; }
+.title { font-size: clamp(4.5rem, 7.6vw, 7.5rem); font-weight: 400; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.subtitle { font-size: clamp(1.75rem, 2.6vw, 2.45rem); line-height: 1.2 !important; }
+.invitation { font-size: 1.8rem; line-height: 1.3 !important; }
+.body { max-width: 36rem; font-size: 1.05rem; }
+.small { color: var(--color-forest, #23403a); font-size: .88rem; }
+.hero .eyebrow, .hero .body, .hero .small, .mentor .eyebrow, .mentor p:not(.eyebrow) { color: var(--color-cream, #f5eee3); }
+.actions { flex-direction: row; align-items: center; gap: .75rem; margin: 2rem 0 1rem; }
+.actions > a, .mentor a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: fit-content; max-width: 100%; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid var(--color-rose, #e2ae9c); border-radius: 10px; background: var(--color-rose, #e2ae9c); color: var(--color-ink, #1f1c19); font-family: var(--font-lightness-sans), Arial, sans-serif; font-size: .9rem; font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none; }
+.actions > a:hover, .mentor a:hover { background: var(--color-blush, #f2ddd3); border-color: var(--color-blush, #f2ddd3); }
+.textLink { color: var(--color-forest, #23403a); font-size: .95rem; }
+.heroImage, .mentorImage { position: relative; width: 100%; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border: 2px solid var(--color-gold, #c9a24a); border-radius: 999px 999px 0 0; background: var(--color-forest, #23403a); }
+.imageCaption { padding: 3.5rem 1rem 1.25rem; color: var(--color-cream, #f5eee3); font-family: var(--font-lightness-brand), Georgia, serif; letter-spacing: .1em; background: linear-gradient(transparent, #23403af5); }
+.invitationSection { padding: clamp(3.5rem, 6vw, 5.5rem) max(1.5rem, calc((100% - 760px) / 2)); background: var(--color-cream, #f5eee3); }
+.invitationSection .eyebrow { margin-inline: auto; }
+.invitationSection > p:not(:first-child) { color: var(--color-ink, #1f1c19); }
+.section { padding-block: 4.75rem; }
+.sectionHeading { max-width: 47rem; margin-bottom: 2.25rem; }
+.sectionHeading > p:last-child:not(:first-child) { color: var(--color-ink, #1f1c19); }
+.inclusions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inclusions > div { border-color: var(--color-gold, #c9a24a); }
+.inclusions dt { font-size: 2rem; }
+.inclusions dd { margin-top: .8rem; color: var(--color-ink, #1f1c19); font-size: 1rem; line-height: 1.8; }
+.journey { padding: 3rem 0; border: 0; border-block: 1px solid var(--color-gold, #c9a24a); border-radius: 0; background: var(--color-cream, #f5eee3); }
+.curriculumOverview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+.curriculumOverview h3 { font-size: 2rem; }
+.curriculumOverview p { margin-top: .85rem; color: var(--color-ink, #1f1c19); font-size: 1rem; }
+.curriculumNote { max-width: 52rem; margin-top: 2.5rem; padding-top: 1.25rem; border-color: var(--color-gold, #c9a24a); color: var(--color-forest, #23403a); font-size: .9rem; }
+.personalSession { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; padding: clamp(1.5rem, 4vw, 3rem); margin-block: 1rem 4.5rem; border: 1px solid var(--color-gold, #c9a24a); border-radius: 10px; background: var(--color-blush, #f2ddd3); }
+.mentor { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.mentorImage { max-width: 440px; }
+.mentor a { margin-top: 1.5rem; }
+.priceNotice { padding-block: .9rem; border-color: var(--color-gold, #c9a24a); font-size: .95rem; }
+.tuition { gap: 1.25rem; }
+.tuition article { min-width: 0; border-color: var(--color-gold, #c9a24a); border-radius: 10px; background: var(--color-cream, #f5eee3); }
+.tuition h3 { font-family: var(--font-lightness-brand), Georgia, serif; font-weight: 400; line-height: 1.7; letter-spacing: .1em; }
+.tuition .price { font-size: 3.75rem; font-weight: 400; }
+.tuition p:last-child { color: var(--color-ink, #1f1c19); font-size: .95rem; }
+.paymentDetails { border-color: var(--color-gold, #c9a24a); border-radius: 10px; background: var(--color-cream, #f5eee3); }
+.paymentDetails summary { font-weight: 600; }
+.paymentDetails > p { color: var(--color-ink, #1f1c19); font-size: .9rem; }
+.paymentTableWrap table { font-size: .95rem; }
+.paymentTableWrap caption { color: var(--color-forest, #23403a); font-size: .88rem; }
+.paymentTableWrap th, .paymentTableWrap td { padding-block: .9rem; }
+.foundingBonus { margin-bottom: 3rem; padding: clamp(1.5rem, 4vw, 3rem); border-color: var(--color-gold, #c9a24a); border-radius: 10px; background: var(--color-cream, #f5eee3); }
+.foundingBonus > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.foundingBonus article p { margin-top: .8rem; color: var(--color-ink, #1f1c19); }
+.faqs { max-width: 840px; padding-block: 2rem 5rem; }
+.faqs details, .faqs details:first-of-type { border-color: var(--color-gold, #c9a24a); }
+.faqs summary { padding-block: 1.1rem; font-weight: 600; }
+.faqs summary span { color: var(--color-forest, #23403a); font-size: 1.5rem; }
+.faqs details > p { max-width: 46rem; padding-right: 1.5rem; color: var(--color-ink, #1f1c19); }
+.enrollment { padding: clamp(2rem, 5vw, 4rem); border: 1px solid var(--color-gold, #c9a24a); border-radius: 10px; background: var(--color-blush, #f2ddd3); }
+.enrollment .eyebrow { margin-inline: auto; }
+.enrollment > p:not(.eyebrow) { max-width: 42rem; }
+@media (max-width: 800px) {
+  .hero, .mentor { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-block: 3rem; }
+  .heroImage { max-width: 440px; margin-inline: auto; }
+  .title { font-size: clamp(3.75rem, 15vw, 6rem); }
+  .subtitle { font-size: 1.9rem; }
+  .inclusions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .curriculumOverview, .personalSession, .foundingBonus > div { grid-template-columns: minmax(0, 1fr); }
+  .personalSession { gap: 1.25rem; margin-bottom: 3rem; }
+  .mentorImage { width: min(100%, 400px); margin-inline: auto; }
+  .section { padding-block: 3.25rem; }
+  .invitationSection { padding-block: 3.25rem; }
+  .faqs { padding-bottom: 3rem; }
+}
+@media (max-width: 420px) {
+  .hero, .mentor { width: 100%; padding-inline: 1rem; }
+  .inclusions { grid-template-columns: minmax(0, 1fr); }
+  .journey { padding: 1.5rem 0; }
+  .tuition article { padding: 1.5rem; }
+}

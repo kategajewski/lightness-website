@@ -37,6 +37,7 @@ export const site = {
     reiki: "https://bethelightness.com/reiki",
     reikiHealingLongIsland: "/reiki-healing-long-island",
     reikiTraining: "/reiki-rising",
+    reikiMasterProgram: "/reiki-master-program",
     reikiMentorship: "/reiki-mentorship",
     soundTraining: "/sound-training",
     soundHealingLongIsland: "/sound-healing-long-island",

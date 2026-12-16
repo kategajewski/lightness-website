@@ -9,10 +9,20 @@ const source = ts.transpileModule(fs.readFileSync(new URL("../src/lib/email.ts",
 }).outputText;
 const reference = { id: "e62d16ea-46e5-417f-b145-c8a70634be55", submittedAt: "2026-10-28T19:00:00.000Z" };
 
-function harness({ resend = true, gmail = true, rejected = false, forwarding = " owner@example.invalid, second@example.invalid, owner@example.invalid ", admins = ["second@example.invalid", "admin@example.invalid"] } = {}) {
+function localGuard(environment) {
+  const code = ts.transpileModule(fs.readFileSync(new URL("../src/lib/reiki-master-local-test.ts", import.meta.url), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const context = { exports: {}, URL, process: { env: environment } };
+  vm.runInNewContext(code, context);
+  return context.exports;
+}
+
+function harness({ resend = true, gmail = true, rejected = false, forwarding = " owner@example.invalid, second@example.invalid, owner@example.invalid ", admins = ["second@example.invalid", "admin@example.invalid"], localEnvironment = {} } = {}) {
   const requests = [];
   const messages = [];
   const errors = [];
+  let transportCreations = 0;
   const env = {
     emailFrom: "Lightness <sender@example.invalid>", contactForwardTo: forwarding,
     resendApiKey: resend ? "synthetic-resend-key" : "",
@@ -21,7 +31,8 @@ function harness({ resend = true, gmail = true, rejected = false, forwarding = "
     siteUrl: "https://example.invalid",
   };
   const dependencies = {
-    nodemailer: { default: { createTransport: () => ({ sendMail: async message => { messages.push(message); return { messageId: "synthetic-only" }; } }) } },
+    nodemailer: { default: { createTransport: () => { transportCreations++; return { sendMail: async message => { messages.push(message); return { messageId: "synthetic-only" }; } }; } } },
+    "@/lib/reiki-master-local-test": localGuard(localEnvironment),
     "@/lib/env": { env, integrations: {} },
     "@/lib/gift-certificates": {}, "@/lib/offers": {}, "@/lib/reiki-rising-live-calls": {},
     "@/lib/site": { site: { adminEmails: admins, links: {} } },
@@ -37,7 +48,7 @@ function harness({ resend = true, gmail = true, rejected = false, forwarding = "
     },
   };
   vm.runInNewContext(source, context, { filename: "email.ts" });
-  return { email: context.exports, requests, messages, errors };
+  return { email: context.exports, requests, messages, errors, transportCreations: () => transportCreations };
 }
 
 const recipients = ["owner@example.invalid", "second@example.invalid", "admin@example.invalid"];
@@ -98,5 +109,48 @@ test("Resend failure without Gmail remains an error for the save-safe caller to 
   const h = harness({ rejected: true, gmail: false });
   await assert.rejects(() => h.email.sendClientIntakeOwnerNotification(reference), /Resend email failed: 422/);
   assert.equal(h.requests.length, 1);
+  assert.equal(h.messages.length, 0);
+});
+
+const isolatedEnvironment = {
+  REIKI_MASTER_LOCAL_TEST_MODE: "true",
+  NEXT_PUBLIC_SITE_URL: "http://localhost:3047",
+  STRIPE_SECRET_KEY: "sk_test_syntheticnotacredential123",
+  NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "pk_test_syntheticnotacredential123",
+  NEXT_PUBLIC_SUPABASE_URL: "https://abcdefghijklmnopqrst.supabase.co",
+  REIKI_MASTER_LOCAL_TEST_SUPABASE_REF: "abcdefghijklmnopqrst",
+  REIKI_MASTER_LOCAL_TEST_RECIPIENTS: "controlled@example.test",
+};
+
+for (const resend of [true, false]) {
+  test(`local test delivery rejects an unrelated recipient before ${resend ? "Resend fetch" : "Gmail transport"}`, async () => {
+    const h = harness({ resend, localEnvironment: isolatedEnvironment });
+    await assert.rejects(h.email.sendPasswordRecoveryEmail({ email: "unrelated@example.test", recoveryUrl: "http://localhost:3047/reset-password?token=synthetic" }), /controlled recipients/);
+    assert.equal(h.requests.length, 0);
+    assert.equal(h.messages.length, 0);
+    assert.equal(h.transportCreations(), 0);
+  });
+}
+
+test("a mixed owner recipient set cannot partially send in local test mode", async () => {
+  const h = harness({ localEnvironment: isolatedEnvironment, forwarding: "controlled@example.test", admins: ["unrelated@example.test"] });
+  await assert.rejects(h.email.sendClientIntakeOwnerNotification(reference), /controlled recipients/);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.messages.length, 0);
+  assert.equal(h.transportCreations(), 0);
+});
+
+test("explicit test delivery with invalid isolation fails closed before provider work", async () => {
+  const h = harness({ localEnvironment: { ...isolatedEnvironment, VERCEL: "1" } });
+  await assert.rejects(h.email.sendWebsiteEmail({ from: "sender@example.test", to: "controlled@example.test", subject: "Synthetic test", text: "Synthetic test", html: "<p>Synthetic test</p>" }), /controlled recipients/);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.transportCreations(), 0);
+});
+
+test("an allowlisted test recipient can use the existing mocked provider path", async () => {
+  const h = harness({ localEnvironment: isolatedEnvironment });
+  await h.email.sendWebsiteEmail({ from: "sender@example.test", to: "controlled@example.test", subject: "Synthetic test", text: "Synthetic test", html: "<p>Synthetic test</p>" });
+  assert.equal(h.requests.length, 1);
+  assert.equal(h.requests[0].body.to, "controlled@example.test");
   assert.equal(h.messages.length, 0);
 });

@@ -24,6 +24,7 @@ export default async function CheckoutPage({
   searchParams,
 }: CheckoutPageProps) {
   const { slug } = await params;
+  if (["reiki-master-mentorship", "reiki-master-program"].includes(slug)) redirect("/reiki-master-program/inquire");
   if (slug === "reiki-rising") redirect("/reiki-rising");
   const query = await searchParams;
   const offer = getOfferBySlug(slug);

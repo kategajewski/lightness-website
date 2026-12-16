@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { env, integrations } from "@/lib/env";
+import { assertReikiMasterLocalTestRecipient } from "@/lib/reiki-master-local-test";
 import {
   createGiftCertificateCode,
   createGiftCertificatePdf,
@@ -38,6 +39,7 @@ type WebsiteEmailInput = {
   text: string;
   html: string;
   attachments?: WebsiteEmailAttachment[];
+  idempotencyKey?: string;
 };
 
 type WebsiteEmailAttachment = {
@@ -83,7 +85,8 @@ function getOwnerNotificationRecipients() {
   return Array.from(new Set([...configuredRecipients, ...site.adminEmails]));
 }
 
-async function sendWebsiteEmail(input: WebsiteEmailInput) {
+export async function sendWebsiteEmail(input: WebsiteEmailInput) {
+  assertReikiMasterLocalTestRecipient(input.to);
   if (env.resendApiKey) {
     try {
       const response = await fetch("https://api.resend.com/emails", {
@@ -91,6 +94,7 @@ async function sendWebsiteEmail(input: WebsiteEmailInput) {
         headers: {
           Authorization: `Bearer ${env.resendApiKey}`,
           "Content-Type": "application/json",
+          ...(input.idempotencyKey ? { "Idempotency-Key": input.idempotencyKey } : {}),
         },
         body: JSON.stringify({
           from: input.from,
@@ -113,7 +117,7 @@ async function sendWebsiteEmail(input: WebsiteEmailInput) {
 
       return;
     } catch (error) {
-      if (!canSendGmailEmail()) {
+      if (input.idempotencyKey || !canSendGmailEmail()) {
         throw error;
       }
 

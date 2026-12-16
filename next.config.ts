@@ -1,16 +1,24 @@
 import type { NextConfig } from "next";
+import { assertReikiMasterReleasePreflight } from "./scripts/reiki-master-release-preflight.js";
+
+assertReikiMasterReleasePreflight(process.env);
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["stripe"],
   outputFileTracingIncludes: {
     "/api/client-intake/*": ["./public/fonts/intake/*.ttf"],
     "/api/client-intakes/*": ["./public/fonts/intake/*.ttf"],
+    "/api/reiki-master/webhook": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
+    "/api/reiki-master/bridge-webhook": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
+    "/api/reiki-master/bridge": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
     "/library/reiki-rising-fall-2026/materials/*": [
       "./src/content/reiki-rising-fall-2026/*.pdf",
     ],
   },
   async redirects() {
     return [
+      { source: "/reiki-master-mentorship/:path*", destination: "/reiki-master-program/:path*", permanent: true },
+      { source: "/library/reiki-master-mentorship/:path*", destination: "/library/reiki-master-program/:path*", permanent: true },
       {
         source: "/reiki-rising/ReikiLevel1TrainingFinalPDF.pdf",
         destination: "/reiki-rising/reiki-rising-level-one-outline-fall-2026.pdf",
@@ -67,6 +75,16 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      })),
+      ...["/portal-setup/:path*", "/create-password", "/reset-password", "/auth/:path*", "/reiki-master-program/inquire", "/reiki-master-program/enroll/:path*", "/reiki-master-program/bridge/:path*", "/reiki-master-program/questions", "/reiki-master-program/review/:path*", "/reiki-master-program/enrollment-terms", "/reiki-master-program/application-help", "/reiki-master-program/payment-help", "/reiki-master-program/enrollment-status", "/reiki-master-program/bridge-status", "/api/reiki-master/:path*", "/admin/reiki-master/:path*", "/admin/reiki-master-bridge/:path*", "/admin/reiki-master-payment-care/:path*", "/account/reiki-master-payments"].map((source) => ({
+        source,
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          // Preserve the native same-origin POST Origin while suppressing
+          // private path referrers to other websites.
+          { key: "Referrer-Policy", value: "same-origin" },
         ],
       })),
       {

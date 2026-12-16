@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
@@ -28,32 +28,45 @@ const copy = {
 
 type ResetPasswordFormProps = {
   mode?: PasswordFlow;
+  preview?: boolean;
 };
 
-export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
+export function ResetPasswordForm({ mode = "reset", preview = false }: ResetPasswordFormProps) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [status, setStatus] = useState<
     "loading" | "ready" | "submitting" | "success" | "error"
-  >("loading");
+  >(preview ? "ready" : "loading");
   const [message, setMessage] = useState("");
+  const sessionReady = useRef(preview);
+  const submissionStatus = useRef<"idle" | "submitting" | "success">("idle");
   const text = copy[mode];
 
   useEffect(() => {
+    if (preview) return;
     const supabase = createSupabaseBrowserClient();
 
     let mounted = true;
 
-    supabase.auth.getSession().then(({ data }) => {
+    function syncSession(hasSession: boolean) {
       if (!mounted) return;
+      sessionReady.current = hasSession;
+      // Auth events also fire during password updates. They must not reopen
+      // the form while saving or erase the completed confirmation.
+      if (submissionStatus.current !== "idle") return;
 
-      if (data.session) {
+      if (hasSession) {
         setStatus("ready");
+        setMessage("");
         return;
       }
 
       setStatus("error");
       setMessage(text.missingSession);
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      syncSession(Boolean(data.session));
     });
 
     const {
@@ -61,22 +74,22 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
 
-      if (event === "PASSWORD_RECOVERY" || session) {
-        setStatus("ready");
-        setMessage("");
-      }
+      if (session) syncSession(true);
+      else if (event === "SIGNED_OUT") syncSession(false);
     });
 
     return () => {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, [text.missingSession]);
+  }, [preview, text.missingSession]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (preview) return;
+    if (submissionStatus.current !== "idle") return;
 
-    if (status !== "ready") {
+    if (!sessionReady.current) {
       setStatus("error");
       setMessage(text.notReady);
       return;
@@ -94,6 +107,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
       return;
     }
 
+    submissionStatus.current = "submitting";
     setStatus("submitting");
     setMessage("");
 
@@ -101,11 +115,13 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
     const { error } = await supabase.auth.updateUser({ password });
 
     if (error) {
+      submissionStatus.current = "idle";
       setStatus("error");
       setMessage(error.message);
       return;
     }
 
+    submissionStatus.current = "success";
     setStatus("success");
     setMessage(text.success);
     setPassword("");
@@ -114,6 +130,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
 
   return (
     <div className="rounded-[24px] bg-[var(--color-cream)] p-6">
+      {preview && <p role="note" className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">Review only. These fields show the student password screen. Saving is disabled and no account is changed.</p>}
       {status === "loading" ? (
         <p className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[0.95rem] text-[var(--color-text)]">
           {text.waiting}
@@ -148,7 +165,7 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
-              className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+              className="rounded-[16px] border border-[var(--color-forest)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)]"
             />
           </label>
 
@@ -161,13 +178,13 @@ export function ResetPasswordForm({ mode = "reset" }: ResetPasswordFormProps) {
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
               required
-              className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)] outline-none"
+              className="rounded-[16px] border border-[var(--color-forest)] bg-[var(--color-cream)] px-4 py-3 text-[1rem] text-[var(--color-text)]"
             />
           </label>
 
           <button
             type="submit"
-            disabled={status === "submitting" || status === "loading"}
+            disabled={preview || status === "submitting" || status === "loading"}
             className="button-pill disabled:opacity-70"
           >
             {status === "submitting" ? "Saving..." : text.button}

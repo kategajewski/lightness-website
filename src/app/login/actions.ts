@@ -8,6 +8,7 @@ import {
   markPasswordRecoveryEmailSent,
 } from "@/lib/portal-access";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { assertReikiMasterLocalTestRecipient } from "@/lib/reiki-master-local-test";
 
 function getFormValue(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -21,6 +22,8 @@ export async function signInAction(formData: FormData) {
     redirect("/login?error=Please%20enter%20your%20email%20and%20password.");
   }
 
+  try { assertReikiMasterLocalTestRecipient(email); }
+  catch { redirect("/login?error=Local%20test%20sign-in%20is%20unavailable."); }
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({
     email,

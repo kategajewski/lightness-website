@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { assertReikiMasterLocalTestContext } from "@/lib/reiki-master-local-test";
 
 type VerificationType =
   | "signup"
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
   }
 
   try {
+    assertReikiMasterLocalTestContext();
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.verifyOtp({
       token_hash: token,

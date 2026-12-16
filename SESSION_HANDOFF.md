@@ -12,8 +12,19 @@ Rule for future sessions:
 - Brand rule:
   - Keep all future website pages, checkout flows, portals, emails, PDFs, previews, and decks on brand by default.
   - Use `BRAND_GUIDE.md` as the source of truth.
-  - Current primary fonts are `Lato` for body/practical text, `Cormorant Garamond` for display and italic warmth, and `Belleza` only for restrained brand/wordmark accents.
-  - Current brand colors are warm cream, cacao/deep brown, soft brown, sage, peach, and rose. Avoid random fonts, harsh black/white styling, strong cool colors, and off-brand palettes unless Kate explicitly asks.
+  - Current approved LOB 2027 fonts are `Karla` for body, forms and navigation, `Cormorant Garamond` for display and italic warmth and `Cinzel` for restrained labels and brand accents. The earlier Lato/Belleza direction is historical.
+  - Current colors are forest `#23403A`, cream `#F5EEE3`, gold `#C9A24A`, rose `#E2AE9C`, clay `#B8714F`, blush `#F2DDD3` and ink `#1F1C19`. Match current CSS tokens and preserve approved wording and behavior.
+
+## Current Master launch checkpoint: December 15, 2026
+
+- The program has not launched. Existing launch authorization persists. The three new installment policies and correspondence-address use still await explicit owner approval; the tuition prices are already approved.
+- Production database foundation and private storage are installed and verified. All enrollment gates remain closed. Do not rerun migrations001–008.
+- Dedicated live Stripe portal and two disabled webhooks are configured. Their sensitive Vercel production secrets are present. The temporary setup key was expired and its RAM receiver stopped. See `project-notes/2026-12-15-production-provider-setup.md` for nonsecret resource IDs and evidence.
+- Fresh production baseline is `81ee612561ba25811269a38140f01326bb850607`. Retain its current branding, Events, closed Fall 2027 Reiki enrollment and holiday promotion closure. The quiz is currently not mounted and should not be reintroduced.
+- Preserve the original dirty Master source and failed first release worktree. Current integration uses `work/reiki-master-release-2027-isolated`, with an independent Git store under `/private/tmp/reiki-master-release-repository-fdmqg6tc/repository.git`. Its source checks and credential-free production build passed on December16,2026. The release is a clean integration commit on the verified production parent, with Master source provenance preserved in project-notes/2026-12-16-release-integration.md. Proposed financial policies and activation remain pending. Do not deploy the older source over current main.
+- Private journey: `http://127.0.0.1:3069/reiki-master-program/review`. Financial policy draft: `http://localhost:3053/installment-agreement-proposal`. The latter remains unaccepted and cannot take payment. See the latest launch-ui-readiness note for current preview runtime details.
+- Master students get secure password setup; existing students retain their normal credentials. Historical Fall 2026 temporary-password notes below describe that earlier implementation and are not the current Master onboarding design.
+- Next: finish integration/build, obtain the specific financial-policy decision, implement and review the final selected agreement, seed its exact version/hash, deploy with the opt-in release preflight, coordinate webhook/code/database activation and verify production. No student broadcast is implied by launch authorization.
 
 ## Latest Save Point - Private Invoice Enrollment Automation on September 24, 2026
 - Added support for one-time, privately arranged Reiki Rising Fall 2026 enrollment invoices. This does not create subscriptions or recurring billing.

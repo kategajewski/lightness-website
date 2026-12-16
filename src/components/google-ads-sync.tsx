@@ -32,19 +32,28 @@ const conversionLabels = {
   checkoutSuccess: process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_CONVERSION_LABEL,
 };
 
-function isClientIntakePathname(pathname: string | null | undefined) {
-  return ["/client-intake", "/client-intakes", "/api/client-intake", "/api/client-intakes"].some(
-    (prefix) => pathname === prefix || pathname?.startsWith(`${prefix}/`),
-  );
+function isPrivateTrackingPathname(pathname: string | null | undefined) {
+  if (!pathname) return false;
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (["/client-intake", "/client-intakes", "/api/client-intake", "/api/client-intakes", "/api/reiki-master", "/library/reiki-master-program", "/library/reiki-master-mentorship", "/account/reiki-master-payments", "/portal-setup", "/create-password", "/reset-password", "/auth"].some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  )) return true;
+  if (path.startsWith("/admin/reiki-master")) return true;
+  for (const base of ["/reiki-master-program", "/reiki-master-mentorship"]) {
+    // Only the public sales and participation pages may load marketing tags.
+    // Applications, questions, certificates and personal-token routes are private.
+    if (path.startsWith(`${base}/`) && path !== `${base}/participation`) return true;
+  }
+  return false;
 }
 
 function isCurrentPagePrivate() {
-  return typeof window !== "undefined" && isClientIntakePathname(window.location.pathname);
+  return typeof window !== "undefined" && isPrivateTrackingPathname(window.location.pathname);
 }
 
 function publicReferrer(referrer: string) {
   try {
-    return isClientIntakePathname(new URL(referrer).pathname) ? "" : referrer;
+    return isPrivateTrackingPathname(new URL(referrer).pathname) ? "" : referrer;
   } catch {
     return referrer;
   }
@@ -80,7 +89,7 @@ function GoogleAdsEvents() {
   const eventSlug = searchParams.get("eventSlug");
 
   useEffect(() => {
-    if (!googleTagId || isClientIntakePathname(pathname) || isCurrentPagePrivate()) {
+    if (!googleTagId || isPrivateTrackingPathname(pathname) || isCurrentPagePrivate()) {
       return;
     }
 
@@ -96,7 +105,7 @@ function GoogleAdsEvents() {
   }, [pathname, searchParams]);
 
   useEffect(() => {
-    if (isClientIntakePathname(pathname) || isCurrentPagePrivate()) return;
+    if (isPrivateTrackingPathname(pathname) || isCurrentPagePrivate()) return;
     let storage: Storage | undefined;
     try { storage = window.sessionStorage; } catch { /* Storage may be unavailable. */ }
     calendlyAttribution.capture(searchParams, storage);
@@ -169,7 +178,7 @@ function GoogleAdsEvents() {
 
   useEffect(() => {
     function handleClick(event: MouseEvent) {
-      if (isClientIntakePathname(pathname) || isCurrentPagePrivate()) return;
+      if (isPrivateTrackingPathname(pathname) || isCurrentPagePrivate()) return;
       const target = event.target;
 
       if (!(target instanceof Element)) {
@@ -230,7 +239,7 @@ export function GoogleAdsSync() {
       } catch {
         return;
       }
-      if (destination.origin !== window.location.origin || !isClientIntakePathname(destination.pathname)) return;
+      if (destination.origin !== window.location.origin || !isPrivateTrackingPathname(destination.pathname)) return;
 
       // Enter a fresh document so an already loaded tag cannot observe a private SPA URL.
       event.preventDefault();
@@ -242,8 +251,8 @@ export function GoogleAdsSync() {
     return () => document.removeEventListener("click", openPrivatePage, true);
   }, []);
 
-  // Private intake pages have no Google loader, event handlers or campaign decoration.
-  if (isClientIntakePathname(pathname)) return null;
+  // Private document and enrollment pages have no Google loader, event handlers or campaign decoration.
+  if (isPrivateTrackingPathname(pathname)) return null;
 
   return (
     <>

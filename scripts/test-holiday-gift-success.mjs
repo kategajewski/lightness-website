@@ -47,6 +47,7 @@ function harness({ sessionPatch = {}, lookupFailure = false, configured = true }
   const page = load("../src/app/checkout/success/page.tsx", {
     "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
     "next/link": { default: "link" },
+    "next/navigation": { redirect() { throw new Error("Unexpected redirect in gift or event success flow"); } },
     "@/lib/checkout-confirmation": confirmation,
     "@/lib/offers": { getOfferBySlug: (slug) => ["gift-certificate", "sound-training"].includes(slug) ? { slug, name: slug === "gift-certificate" ? "Gift Certificate" : "Sound Training" } : undefined },
     "@/lib/events": { getEventBySlug: (slug) => slug === "synthetic-event" ? { confirmationTitle: "Your event place is reserved.", confirmationDescription: "The original event confirmation wording.", detailHref: "/synthetic-event" } : undefined },

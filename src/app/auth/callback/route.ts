@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { assertReikiMasterLocalTestContext } from "@/lib/reiki-master-local-test";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -20,6 +21,8 @@ export async function GET(request: Request) {
   }
 
   if (code) {
+    try { assertReikiMasterLocalTestContext(); }
+    catch { return NextResponse.redirect(new URL("/portal-setup?status=expired", requestUrl.origin)); }
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 

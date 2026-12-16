@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { processCheckoutSessionConfirmation } from "@/lib/checkout-confirmation";
 import { getEventBySlug } from "@/lib/events";
 import { getOfferBySlug } from "@/lib/offers";
@@ -17,6 +18,10 @@ export default async function CheckoutSuccessPage({
   searchParams,
 }: CheckoutSuccessPageProps) {
   const { type, slug, eventSlug, session_id: sessionId } = await searchParams;
+  // Enrollment is staged. A crafted success URL must not imply a purchase or trigger fulfillment.
+  if (["reiki-master-mentorship", "reiki-master-program"].includes(slug ?? "")) {
+    redirect("/reiki-master-program?enrollment=closed#enrollment");
+  }
   const confirmationResult = sessionId
     ? await processCheckoutSessionConfirmation(sessionId, "success_page")
     : undefined;

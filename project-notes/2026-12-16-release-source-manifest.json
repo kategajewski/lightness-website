@@ -1,0 +1,192 @@
+{
+  "productionBase": "81ee612561ba25811269a38140f01326bb850607",
+  "committedMasterSource": "3d546af95e272092a5d7a7b09a5fe5c8383449ec",
+  "computedMergeTree": "4e1a799b307c3bc34207b3d6dc15b567117555ce",
+  "frozenInputs": [
+    {
+      "path": "BRAND_GUIDE.md",
+      "sourceSha256": "af93a41076d2f93c96ba3edca6dac65c48e887f66ae7d00e4c9faf82947d8f18",
+      "releaseSha256": "af93a41076d2f93c96ba3edca6dac65c48e887f66ae7d00e4c9faf82947d8f18"
+    },
+    {
+      "path": "SESSION_HANDOFF.md",
+      "sourceSha256": "1d876e4f19a1480e3456e5a1d05b06a30bcef2ce9df57bd2b98a4a1ad07ba1c3",
+      "releaseSha256": "4079a7e19072b66dc721adeb2cace8e111fe3da8c5446ace718293e6d310f532"
+    },
+    {
+      "path": "next.config.ts",
+      "sourceSha256": "2c4e06711cea843b1f1537c4002d42a4996f68295d21eab90116132267a414d8",
+      "releaseSha256": "2c4e06711cea843b1f1537c4002d42a4996f68295d21eab90116132267a414d8"
+    },
+    {
+      "path": "outputs/master-review/installment-agreement-proposal.html",
+      "sourceSha256": "7cff1eabcd550213bced20e328539f018f1c57bc1342077fcc6d49f1547baa6a",
+      "releaseSha256": "7cff1eabcd550213bced20e328539f018f1c57bc1342077fcc6d49f1547baa6a"
+    },
+    {
+      "path": "project-notes/2026-12-15-launch-ui-readiness.md",
+      "sourceSha256": "c41727325e8f3e1935482e5a6f9de1bb66f72d589b3d8070bb9176abe0af8bf1",
+      "releaseSha256": "c41727325e8f3e1935482e5a6f9de1bb66f72d589b3d8070bb9176abe0af8bf1"
+    },
+    {
+      "path": "project-notes/2026-12-15-master-brand-refresh.md",
+      "sourceSha256": "748f3e1d8c2e8d02e091e8ffb4bc52f80cfc31686e636e498b3695aaba455566",
+      "releaseSha256": "748f3e1d8c2e8d02e091e8ffb4bc52f80cfc31686e636e498b3695aaba455566"
+    },
+    {
+      "path": "project-notes/2026-12-15-master-deploy-preflight.md",
+      "sourceSha256": "7b78fa796fbac6fe13ab04a45f96a54faaf793e93dc67e645cdd634548c036e7",
+      "releaseSha256": "7b78fa796fbac6fe13ab04a45f96a54faaf793e93dc67e645cdd634548c036e7"
+    },
+    {
+      "path": "project-notes/2026-12-15-production-provider-setup.md",
+      "sourceSha256": "c3a6769fcbfcc557a6d60f2713c74e9c8afecdbae154fa3f0e4b5455a7105534",
+      "releaseSha256": "c3a6769fcbfcc557a6d60f2713c74e9c8afecdbae154fa3f0e4b5455a7105534"
+    },
+    {
+      "path": "scripts/reiki-master-release-preflight.js",
+      "sourceSha256": "ad347383a79e586114b530980410f8333884e165615afe13d9cf5b4d8c3ee3e0",
+      "releaseSha256": "ad347383a79e586114b530980410f8333884e165615afe13d9cf5b4d8c3ee3e0"
+    },
+    {
+      "path": "scripts/test-reiki-master-local-test.mjs",
+      "sourceSha256": "d95dd6c4b2e1e64084e2330924a70998e2812da3fa455e40cf06fce6779e1728",
+      "releaseSha256": "d95dd6c4b2e1e64084e2330924a70998e2812da3fa455e40cf06fce6779e1728"
+    },
+    {
+      "path": "scripts/test-reiki-master-release-preflight.mjs",
+      "sourceSha256": "040eda1d0b6e9078cc37df005968412a184647aff4139d903c9a8deb2e084d34",
+      "releaseSha256": "040eda1d0b6e9078cc37df005968412a184647aff4139d903c9a8deb2e084d34"
+    },
+    {
+      "path": "src/app/account/page.tsx",
+      "sourceSha256": "e39924e7afdc5f02f53026754e3bc4e78d73c5c30c2316ff8f4565a76657eba2",
+      "releaseSha256": "ad159b57fd985410d1f1c0b72c94e5455c7b5889b005748b54c7e519951a5e54"
+    },
+    {
+      "path": "src/app/create-password/page.tsx",
+      "sourceSha256": "901b92baa2539748bff5efcb668b7c4185a57f80986712fae7de52b4a26a1097",
+      "releaseSha256": "901b92baa2539748bff5efcb668b7c4185a57f80986712fae7de52b4a26a1097"
+    },
+    {
+      "path": "src/app/forgot-password/page.tsx",
+      "sourceSha256": "98c978832a9d7deca6a7c7c63d73809a7f5a9c57b59a4d28e3a87cf222bd49e4",
+      "releaseSha256": "b8ff3bae735a630c0a2fbd498f85c07daca9b182d268cf477e2f1b54a780d87b"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sourceSha256": "01925dec2ed1a37814c24891c926e7e7f79df4e9e632fc1d6eb2a1552d8b71ab",
+      "releaseSha256": "01925dec2ed1a37814c24891c926e7e7f79df4e9e632fc1d6eb2a1552d8b71ab"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sourceSha256": "106f85ce0775c6713287aa36e468b3893dfc3fa7d673b0847df83c789589d1e0",
+      "releaseSha256": "106f85ce0775c6713287aa36e468b3893dfc3fa7d673b0847df83c789589d1e0"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "sourceSha256": "9db61f0330ffecaf366ecc60a8dfcccdab540f2c9f3d35a4e697e876129cdd74",
+      "releaseSha256": "89c2de95ef8d7d54d8ef7bf0e84f923099860bf00737053704a7d407ca25b2b7"
+    },
+    {
+      "path": "src/app/portal-setup/page.tsx",
+      "sourceSha256": "d170a670fa62c7d9351e574a22758e937bde3246e45d497786520ca5b8864d78",
+      "releaseSha256": "d170a670fa62c7d9351e574a22758e937bde3246e45d497786520ca5b8864d78"
+    },
+    {
+      "path": "src/app/reiki-master-program/page.module.css",
+      "sourceSha256": "aa88ff0bcc99237e1047165a83237fd80961baa8a079420dadced74d1d540ae0",
+      "releaseSha256": "aa88ff0bcc99237e1047165a83237fd80961baa8a079420dadced74d1d540ae0"
+    },
+    {
+      "path": "src/app/reiki-master-program/review/page.tsx",
+      "sourceSha256": "eee74e0b94b96a9040820a7cb66d838bc368749e47348b53e809714b49c91741",
+      "releaseSha256": "eee74e0b94b96a9040820a7cb66d838bc368749e47348b53e809714b49c91741"
+    },
+    {
+      "path": "src/app/reiki-master-program/review/password/page.tsx",
+      "sourceSha256": "a9eb1e05ce225ffb7f6df1f0211fb6cdee1cf469a4d8a1ac187f7ee1e2e17402",
+      "releaseSha256": "a9eb1e05ce225ffb7f6df1f0211fb6cdee1cf469a4d8a1ac187f7ee1e2e17402"
+    },
+    {
+      "path": "src/app/reiki-master-program/review/screens/page.tsx",
+      "sourceSha256": "314ba9f5d5bab2c42b213d9f11047d29566b2fb3e98ebb09a1a89a13b78148de",
+      "releaseSha256": "314ba9f5d5bab2c42b213d9f11047d29566b2fb3e98ebb09a1a89a13b78148de"
+    },
+    {
+      "path": "src/app/reiki-master-program/review/student-home/page.tsx",
+      "sourceSha256": "af87074b7787610c54faeaa839e8946ee76f5302604fc7df5e56f178e49eaac3",
+      "releaseSha256": "af87074b7787610c54faeaa839e8946ee76f5302604fc7df5e56f178e49eaac3"
+    },
+    {
+      "path": "src/app/reset-password/page.tsx",
+      "sourceSha256": "63b15aee701ac76c33a191d0372fd1f63613303680fa2f56dacabdd6e23dbca8",
+      "releaseSha256": "63b15aee701ac76c33a191d0372fd1f63613303680fa2f56dacabdd6e23dbca8"
+    },
+    {
+      "path": "src/app/reset-password/reset-password-form.tsx",
+      "sourceSha256": "b319e38c93a20ecfb499eb7d320f6d23229e392076b4bc32acbbbda5a0e30149",
+      "releaseSha256": "32d57ab32bb5388d9943cac8d218a188996939b2a9c8d18e51a6c7212b3aec83"
+    },
+    {
+      "path": "src/components/brand-motif.tsx",
+      "sourceSha256": "2f8fae73c45b6d2e83cf0ce76060418538b008b1cb9731d9adde52d08cffc34e",
+      "releaseSha256": "2f8fae73c45b6d2e83cf0ce76060418538b008b1cb9731d9adde52d08cffc34e"
+    },
+    {
+      "path": "src/components/page-shell.tsx",
+      "sourceSha256": "dd16226323bbc616463ab0ef8a7d19edfd2037f2e765cf5801ad7a0b691e0876",
+      "releaseSha256": "dd16226323bbc616463ab0ef8a7d19edfd2037f2e765cf5801ad7a0b691e0876"
+    },
+    {
+      "path": "src/components/reiki-master-certificate-form.tsx",
+      "sourceSha256": "77667d6abeaadfde94c397424f32da5aba831a72979ada990e934ce9f416e619",
+      "releaseSha256": "77667d6abeaadfde94c397424f32da5aba831a72979ada990e934ce9f416e619"
+    },
+    {
+      "path": "src/components/reiki-master-class-calendar.tsx",
+      "sourceSha256": "c27e5e57328693316770cfbe44025ad724dcef2409a4fdf360785cc210090acc",
+      "releaseSha256": "c27e5e57328693316770cfbe44025ad724dcef2409a4fdf360785cc210090acc"
+    },
+    {
+      "path": "src/components/reiki-master-enrollment-form.tsx",
+      "sourceSha256": "6247b4b8637aff275d946e82a44076031a34656ef845fd758273c3bde253a451",
+      "releaseSha256": "6247b4b8637aff275d946e82a44076031a34656ef845fd758273c3bde253a451"
+    },
+    {
+      "path": "src/components/reiki-master-interest-form.tsx",
+      "sourceSha256": "b4cdfd17eb358362ee11a3e28fc94599e73a91541cfd547cc9c93c2304d17029",
+      "releaseSha256": "b4cdfd17eb358362ee11a3e28fc94599e73a91541cfd547cc9c93c2304d17029"
+    },
+    {
+      "path": "src/components/reiki-master-question-form.tsx",
+      "sourceSha256": "f9f42bee7ff490b4eacb7690395985c72026df1ce15e6f76f8fed25034e751b4",
+      "releaseSha256": "f9f42bee7ff490b4eacb7690395985c72026df1ce15e6f76f8fed25034e751b4"
+    },
+    {
+      "path": "src/components/reiki-master-review.module.css",
+      "sourceSha256": "462e21f755a2893af73dbb73fb60dac6ee762bb89d9801de22cb4cddf44392a6",
+      "releaseSha256": "462e21f755a2893af73dbb73fb60dac6ee762bb89d9801de22cb4cddf44392a6"
+    },
+    {
+      "path": "src/components/site-footer.tsx",
+      "sourceSha256": "1c5ff49108fe3e367e71e7d4aee58cf052e18467f30b04218b76fcc2e25ca7c4",
+      "releaseSha256": "1c5ff49108fe3e367e71e7d4aee58cf052e18467f30b04218b76fcc2e25ca7c4"
+    },
+    {
+      "path": "src/components/site-header.tsx",
+      "sourceSha256": "0e5d828ef53463004abdd315f57eef91b2b8a776c5182948826a8d8acb6be6a4",
+      "releaseSha256": "0e5d828ef53463004abdd315f57eef91b2b8a776c5182948826a8d8acb6be6a4"
+    },
+    {
+      "path": "src/lib/reiki-master-email-template.ts",
+      "sourceSha256": "59ac326751d44415304919130c6e04876d9d92482c27576a0d3e980c516c9dff",
+      "releaseSha256": "59ac326751d44415304919130c6e04876d9d92482c27576a0d3e980c516c9dff"
+    },
+    {
+      "path": "src/lib/reiki-master-payment-care.ts",
+      "sourceSha256": "6685eb4d5bb10f7d78c9b1b284163779b3c23f86b48b3a6c5bfd69a9c8477963",
+      "releaseSha256": "6685eb4d5bb10f7d78c9b1b284163779b3c23f86b48b3a6c5bfd69a9c8477963"
+    }
+  ]
+}

@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { ResetPasswordForm } from "@/app/reset-password/reset-password-form";
+import { assertReikiMasterLocalTestContext } from "@/lib/reiki-master-local-test";
+
+export const dynamic = "force-dynamic";
 
 export default function ResetPasswordPage() {
+  try { assertReikiMasterLocalTestContext(); }
+  catch {
+    return <PageShell eyebrow="Student Portal" title="Password support." description="Password setup is unavailable right now. Please contact Kate for help with your student account."><Link href="mailto:kate@bethelightness.com" className="button-pill">Contact Kate</Link></PageShell>;
+  }
   return (
     <PageShell
       eyebrow="Set New Password"

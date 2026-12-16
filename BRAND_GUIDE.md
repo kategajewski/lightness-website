@@ -1,6 +1,22 @@
 # The Lightness of Being Brand Guide
 
-Last updated: July 10, 2026
+## Current approved website direction: December 15, 2026
+
+Kate's approved LOB 2027 design system supersedes the July reference below for current website work, Master Program screens and new branded materials. Match the implemented tokens in `src/app/globals.css` and the private Master refresh described in `project-notes/2026-12-15-master-brand-refresh.md`.
+
+- Body, navigation, forms and buttons: Karla with practical sans-serif fallbacks.
+- Display headings and italic warmth: Cormorant Garamond with serif fallbacks.
+- Restrained labels and brand accents: Cinzel with serif fallbacks.
+- Forest: `#23403A`; cream: `#F5EEE3`; gold: `#C9A24A`; rose: `#E2AE9C`.
+- Supporting colors: clay `#B8714F`, blush `#F2DDD3` and ink `#1F1C19`.
+- Use cream reading areas, forest feature sections and footers, restrained gold motifs and borders and compact rose actions. Check text contrast rather than using decorative gold for small text on cream.
+- Preserve approved wording and functional behavior when applying the visual system. Embedded local preview fonts must be allowed by that preview's font CSP. Email clients need reliable fallback fonts.
+
+The remaining July 10, 2026 guide is retained as historical context. Its older Lato/Belleza typography, brown palette and rose-only website direction are superseded by the current direction above.
+
+---
+
+## Historical guide: July 10, 2026
 
 ## Standing Brand Rule
 

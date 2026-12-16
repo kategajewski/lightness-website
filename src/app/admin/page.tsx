@@ -5,6 +5,13 @@ import { getCurrentUserWithAccess } from "@/lib/member-access";
 import { isAdminEmail } from "@/lib/site";
 
 const adminTools = [
+  { title: "Reiki Master Bridge", description: "Review separate Bridge arrangements, purchases and refund information.", href: "/admin/reiki-master-bridge" },
+  { title: "Reiki Master Payment Care", description: "Review overdue tuition and approved alternative arrangements.", href: "/admin/reiki-master-payment-care" },
+  {
+    title: "Reiki Master Enrollment",
+    description: "Review Master Program applications and prepare personal enrollment invitations.",
+    href: "/admin/reiki-master",
+  },
   {
     title: "Holiday Vouchers",
     description:

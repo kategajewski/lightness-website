@@ -9,6 +9,7 @@ const routes = [
   ["/events", 0.9, "weekly"],
   ["/membership", 0.85, "monthly"],
   ["/reiki-rising", 0.85, "monthly"],
+  [site.links.reikiMasterProgram, 0.85, "weekly"],
   ["/reiki-mentorship", 0.85, "monthly"],
   ["/sound-training", 0.85, "monthly"],
   ["/sound-journeys-at-sanctuary", 0.9, "weekly"],

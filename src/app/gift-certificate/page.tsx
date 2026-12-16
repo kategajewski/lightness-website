@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HolidayGiftDisclosures } from "@/components/holiday-gift-promotion";
 import { HolidayGiftOrderForm } from "@/components/holiday-gift-order-form";
-import { APPROVED_HOLIDAY_RULES, formatHolidayMoney, holidayBonusForOption, isHolidayCampaignActive } from "@/lib/holiday-gift-campaign";
+import { APPROVED_HOLIDAY_RULES, formatHolidayMoney, holidayBonusForOption, isHolidayCampaignOpenForPurchase } from "@/lib/holiday-gift-campaign";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
@@ -50,7 +50,7 @@ const priceClass = "shrink-0 text-right font-bold tabular-nums";
 export const dynamic = "force-dynamic";
 
 export default function GiftCertificatePage() {
-  const holidayActive = isHolidayCampaignActive();
+  const holidayActive = isHolidayCampaignOpenForPurchase();
   const offer = getOfferBySlug("gift-certificate");
   if (!offer) notFound();
 

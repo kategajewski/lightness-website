@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HolidayGiftDisclosures } from "@/components/holiday-gift-promotion";
 import { HolidayGiftOrderForm } from "@/components/holiday-gift-order-form";
-import { APPROVED_HOLIDAY_RULES, formatHolidayMoney, holidayBonusForOption, isHolidayCampaignActive } from "@/lib/holiday-gift-campaign";
+import { APPROVED_HOLIDAY_RULES, formatHolidayMoney, holidayBonusForOption, isHolidayCampaignOpenForPurchase } from "@/lib/holiday-gift-campaign";
 import { notFound, redirect } from "next/navigation";
 import {
   getAvailablePurchaseOptions,
@@ -36,7 +36,7 @@ export default async function CheckoutPage({
   const isSoundTraining = offer.slug === "sound-training";
   const isGiftCertificate = offer.slug === "gift-certificate";
   const isReikiRising = offer.slug === "reiki-rising";
-  const holidayActive = isGiftCertificate && isHolidayCampaignActive();
+  const holidayActive = isGiftCertificate && isHolidayCampaignOpenForPurchase();
   const availableOptions = getAvailablePurchaseOptions(offer).filter((option) => !(holidayActive && option.key === "gift-140" && APPROVED_HOLIDAY_RULES?.gift140 === "hidden"));
   const hasOptions = availableOptions.length > 0;
   const checkoutFeatures = offer.features;

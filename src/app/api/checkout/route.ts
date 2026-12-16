@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { addHolidayCheckoutMetadata, isHolidayCampaignActive } from "@/lib/holiday-gift-campaign";
+import { addHolidayCheckoutMetadata, isHolidayCampaignOpenForPurchase } from "@/lib/holiday-gift-campaign";
 import { parseHolidayGiftOrder } from "@/lib/holiday-gift-order";
 import { env, integrations } from "@/lib/env";
 import { getOfferBySlug, isPurchaseOptionAvailable } from "@/lib/offers";
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       option.key === optionKey && isPurchaseOptionAvailable(option),
   );
 
-  const holidayActive = isHolidayCampaignActive();
+  const holidayActive = isHolidayCampaignOpenForPurchase();
   const giftOrder = offer.slug === "gift-certificate"
     ? parseHolidayGiftOrder({
         optionKey,

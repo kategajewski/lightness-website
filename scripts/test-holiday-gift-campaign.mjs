@@ -44,6 +44,27 @@ test("campaign launches explicitly and closes at midnight December 16 Eastern", 
   assert.equal(c.isHolidayCampaignActive(new Date("2026-12-16T18:00:00Z"), settings), false);
 });
 
+test("the public offer closes immediately without shortening the promised payment deadline", () => {
+  const closure = Date.parse(c.HOLIDAY_CAMPAIGN.newPurchasesEndAt);
+  assert.equal(c.isHolidayCampaignOpenForPurchase(new Date(closure - 1), settings), true);
+  assert.equal(c.isHolidayCampaignOpenForPurchase(new Date(closure), settings), false);
+  assert.equal(c.isHolidayCampaignActive(new Date(closure), settings), true);
+});
+
+test("closed offers cannot stamp new qualifying checkouts or re-enable through an old purchase page", () => {
+  const body = new URLSearchParams();
+  assert.equal(c.addHolidayCheckoutMetadata(body, { key: "gift-500", amountCents: 50000 }, new Date(c.HOLIDAY_CAMPAIGN.newPurchasesEndAt), settings), false);
+  assert.equal(body.has("metadata[holidayCampaignId]"), false);
+  assert.equal(c.isHolidayCampaignOpenForPurchase(new Date("2027-01-01"), settings), false);
+});
+
+test("a previously promised checkout still qualifies after the public offer closes", () => {
+  const session = paidSession(c.HOLIDAY_CAMPAIGN.tiers[0]);
+  const initiated = Date.parse("2026-12-16T04:59:59Z") / 1000;
+  assert.equal(c.isHolidayCampaignOpenForPurchase(new Date(initiated * 1000), settings), false);
+  assert.equal(c.qualifyHolidayPurchase(session, initiated, settings).bonusCents, 500);
+});
+
 test("disabled or unapproved campaign never advertises or stamps a checkout", () => {
   const now = new Date("2026-12-01");
   for (const override of [{ enabled: false }, { rules: null }, { launchedAt: "" }]) {

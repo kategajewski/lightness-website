@@ -3,6 +3,9 @@ export const HOLIDAY_CAMPAIGN = {
   id: "a-little-light-2026",
   name: "A Little Light Goes a Long Way",
   tagline: "Give a little. Get a little.",
+  // Kate closed the public offer on December 15. Preserve the original deadline
+  // below for checkouts that already promised a voucher and delayed settlements.
+  newPurchasesEndAt: "2026-12-16T02:49:23.000Z",
   purchaseEndsAt: "2026-12-16T05:00:00.000Z",
   validFrom: "2027-01-01T05:00:00.000Z",
   expiresAt: "2027-04-01T04:00:00.000Z",
@@ -79,6 +82,15 @@ export function isHolidayCampaignActive(
     && now.getTime() < Date.parse(HOLIDAY_CAMPAIGN.purchaseEndsAt);
 }
 
+/** Public offers and new checkout metadata close independently of promised payments. */
+export function isHolidayCampaignOpenForPurchase(
+  now: Date = new Date(),
+  settings: HolidayCampaignSettings = getHolidayCampaignSettings(),
+) {
+  return isHolidayCampaignActive(now, settings)
+    && now.getTime() < Date.parse(HOLIDAY_CAMPAIGN.newPurchasesEndAt);
+}
+
 export function holidayBonusForOption(optionKey: string, rules = APPROVED_HOLIDAY_RULES) {
   if (optionKey === "gift-140" && rules?.gift140 === "bonus-15") return 1500;
   return HOLIDAY_CAMPAIGN.tiers.find((tier) => tier.optionKey === optionKey)?.bonusCents ?? 0;
@@ -106,7 +118,7 @@ export function addHolidayCheckoutMetadata(
   now = new Date(),
   settings = getHolidayCampaignSettings(),
 ) {
-  if (!isHolidayCampaignActive(now, settings)) return false;
+  if (!isHolidayCampaignOpenForPurchase(now, settings)) return false;
   const quantity = option.quantity ?? 1;
   const purchaseCents = option.purchaseCents ?? (option.amountCents ?? 0) * quantity;
   const bonus = holidayBonusForTotal(purchaseCents);

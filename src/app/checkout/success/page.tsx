@@ -35,8 +35,8 @@ export default async function CheckoutSuccessPage({
   const description =
     (unconfirmedGift
       ? giftPaymentStatus === "pending"
-        ? "Bank payments can take time to process. Your paid gift certificate will be emailed only after payment succeeds. If your purchase qualifies for the holiday promotion, your complimentary voucher will arrive in a separate email after successful payment."
-        : "We could not confirm your payment status right now. Please check your Stripe confirmation or contact Kate before trying another payment. Gift certificates are issued only after successful payment. Any qualifying complimentary holiday voucher is emailed separately."
+        ? "Bank payments can take time to process. Your paid gift certificate will be emailed only after payment succeeds."
+        : "We could not confirm your payment status right now. Please check your Stripe confirmation or contact Kate before trying another payment. Gift certificates are issued only after successful payment."
       : undefined) ?? event?.confirmationDescription ??
     (offer
       ? offer.slug === "gift-certificate"

@@ -85,7 +85,7 @@ function checkoutHarness(active = true, { stripeConfigured = true, secretKey = "
     "@/lib/offers": { getOfferBySlug: (slug) => slug === offer.slug ? offer : null, isPurchaseOptionAvailable: () => true },
     "@/lib/reiki-rising-agreement": {},
     "@/lib/holiday-gift-order": order,
-    "@/lib/holiday-gift-campaign": { isHolidayCampaignActive: () => active, addHolidayCheckoutMetadata: (_body, data) => stamps.push(data) },
+    "@/lib/holiday-gift-campaign": { isHolidayCampaignOpenForPurchase: () => active, addHolidayCheckoutMetadata: (_body, data) => stamps.push(data) },
   }, { fetch: async (url, input) => { requests.push({ url, body: new URLSearchParams(input.body) }); return { ok: true, json: async () => ({ url: "https://checkout.stripe.invalid/synthetic" }) }; } });
   async function post(fields) {
     const form = new FormData();

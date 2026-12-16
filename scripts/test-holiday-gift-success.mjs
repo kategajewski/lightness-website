@@ -84,7 +84,7 @@ test("pending bank gift success page does not claim payment completion or certif
   assert.match(content, /Your payment is not confirmed yet/);
   assert.match(content, /Bank payments can take time to process/);
   assert.match(content, /gift certificate will be emailed only after payment succeeds/);
-  assert.match(content, /complimentary voucher will arrive in a separate email after successful payment/);
+  assert.doesNotMatch(content, /complimentary|holiday promotion/);
   assert.doesNotMatch(content, /Payment Complete|has been received|on its way to your email/);
   assert.equal(h.calls.retrieve, 1);
   assert.equal(h.calls.customerEmail + h.calls.ownerEmail, 0);

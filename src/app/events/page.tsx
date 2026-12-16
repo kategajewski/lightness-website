@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
 const upcomingEvents = [
   {
     sortKey: "2026-12-11",
-    isActive: true,
+    isActive: false,
     eyebrow: "A Gathering for Women",
     title: "Rooted Vision: A Women's Circle",
     description:
@@ -268,7 +268,7 @@ export default function EventsPage() {
             Explore upcoming gatherings and seasonal experiences.
           </h2>
           <p className="mt-4 text-[var(--color-muted)]">
-            Browse upcoming women&apos;s circles, sound journeys and community events.
+            Browse upcoming sound journeys and community events.
             For a one-on-one session, explore{" "}
             <Link
               href={site.links.soundHealingLongIsland}

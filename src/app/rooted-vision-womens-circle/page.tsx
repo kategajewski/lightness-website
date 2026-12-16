@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { createPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -52,7 +53,11 @@ const eventJsonLd = {
   },
 };
 
+const registrationPublished = false;
+
 export default function RootedVisionWomensCirclePage() {
+  if (!registrationPublished) notFound();
+
   return (
     <PageShell
       eyebrow="A Gathering for Women"

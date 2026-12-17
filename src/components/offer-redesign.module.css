@@ -90,15 +90,16 @@
 .feature :global(.button-pill),
 .featureGrid :global(.button-pill),
 .bookingFeature :global(.button-pill) {
-  border-color: var(--color-rose);
-  background: var(--color-rose);
+  border-color: var(--color-button-line);
+  background: var(--color-button);
   color: var(--color-ink);
 }
 
 .feature :global(.button-pill):hover,
 .featureGrid :global(.button-pill):hover,
 .bookingFeature :global(.button-pill):hover {
-  background: var(--color-blush);
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .feature :is(a, button, input, select, textarea):focus-visible,

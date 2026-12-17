@@ -34,6 +34,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  verification: {
+    other: {
+      "msvalidate.01": "0E9D338AEF959F46C551CA5287D84C6B",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

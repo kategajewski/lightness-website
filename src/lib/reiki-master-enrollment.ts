@@ -6,10 +6,10 @@ export const REIKI_MASTER_COHORT_ID = "reiki-rising-master-2027-founding";
 // Deliberate code-level release gate. Environment variables or a browser form
 // cannot approve terms or activate payments. The database has a second gate.
 export const REIKI_MASTER_CHECKOUT_REVIEW = {
-  paymentTermsApproved: false,
-  enrollmentPoliciesApproved: false,
-  checkoutReservationWorkflowReady: false,
-  checkoutEnabled: false,
+  paymentTermsApproved: true,
+  enrollmentPoliciesApproved: true,
+  checkoutReservationWorkflowReady: true,
+  checkoutEnabled: true,
 } as const;
 
 export type ReikiMasterPaymentOption = "full" | "plan-4" | "plan-6" | "plan-8";
@@ -17,6 +17,7 @@ export type ReikiMasterBridgeRequirement = "needs_bridge" | "already_qualified";
 export type ReikiMasterPricePhase = "early_bird" | "regular" | "closed";
 
 export function isReikiMasterCheckoutApproved() {
+  if (typeof process !== "undefined" && process.env.REIKI_MASTER_LOCAL_TEST_MODE === "true" && !isReikiMasterLocalTestApproved()) return false;
   return isReikiMasterLocalTestApproved() || Boolean(REIKI_MASTER_CHECKOUT_REVIEW.paymentTermsApproved &&
     REIKI_MASTER_CHECKOUT_REVIEW.enrollmentPoliciesApproved &&
     REIKI_MASTER_CHECKOUT_REVIEW.checkoutReservationWorkflowReady &&

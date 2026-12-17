@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { REIKI_MASTER_COHORT_ID, type ReikiMasterPaymentOption } from "@/lib/reiki-master-enrollment";
 import { REIKI_MASTER_PROGRAM_NAME } from "@/lib/reiki-master-program";
 import { isReikiMasterInvitationToken, REIKI_MASTER_STRIPE_EXPIRY_BUFFER_SECONDS } from "@/lib/reiki-master-admission";
+import { parseReikiMasterAgreementDetails } from "@/lib/reiki-master-selected-agreement";
 
 export const REIKI_MASTER_ACKNOWLEDGMENT_KEYS = [
   "tuition", "payment_schedule", "refunds", "missed_payments", "attendance_certification", "bridge_requirements",
@@ -21,6 +22,9 @@ export type ReikiMasterCheckoutHold = {
   checkout_session_id?: string | null;
   checkout_expires_at?: string | null;
   status: string;
+  selected_agreement_hash?: string | null;
+  agreement_version?: string;
+  agreement_hash?: string;
 };
 
 export function parseReikiMasterCheckoutRequest(form: FormData) {
@@ -38,12 +42,17 @@ export function parseReikiMasterCheckoutRequest(form: FormData) {
   if (!["early_bird", "regular"].includes(quotedPricePhase) || !/^[1-9]\d{0,8}$/.test(quotedTotal)) throw new Error("Review the displayed tuition before continuing.");
   const quotedTotalCents = Number(quotedTotal);
   if (requestId && !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(requestId)) throw new Error("Refresh your enrollment invitation before trying again.");
+  const details = parseReikiMasterAgreementDetails(form);
+  const agreementDraftId = String(form.get("agreementDraftId") ?? "");
+  const selectedAgreementHash = String(form.get("selectedAgreementHash") ?? "");
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(agreementDraftId) || !/^[a-f0-9]{64}$/.test(selectedAgreementHash)) throw new Error("Prepare and open your selected agreement before continuing.");
+  if (form.get("electronicDeliveryConsent") !== "yes" || form.get("agreementPdfAccessConfirmed") !== "yes") throw new Error("Confirm your PDF access and electronic consent before continuing.");
   const acknowledgments = {} as ReikiMasterAcknowledgments;
   for (const key of REIKI_MASTER_ACKNOWLEDGMENT_KEYS) {
     if (form.get(`acknowledgment_${key}`) !== "yes") throw new Error("Please review and acknowledge every enrollment requirement.");
     acknowledgments[key] = true;
   }
-  return { token, paymentOption, agreementVersion, agreementFullName, quotedPricePhase: quotedPricePhase as "early_bird" | "regular", quotedTotalCents, requestId: requestId || undefined, acknowledgments };
+  return { token, paymentOption, agreementVersion, agreementFullName: details.fullName, agreementAddress: details.address, agreementDraftId, selectedAgreementHash, electronicDeliveryConsent: true as const, agreementPdfAccessConfirmed: true as const, quotedPricePhase: quotedPricePhase as "early_bird" | "regular", quotedTotalCents, requestId: requestId || undefined, acknowledgments };
 }
 
 export function reikiMasterCheckoutOrigin(siteUrl: string) {
@@ -81,6 +90,7 @@ export function buildReikiMasterCheckoutParameters(
     installmentCount: String(expectedCount),
     agreementVersion: agreement.version,
     agreementHash: agreement.hash,
+    ...(hold.selected_agreement_hash ? { selectedAgreementHash: hold.selected_agreement_hash } : {}),
   };
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: expectedCount === 1 ? "payment" : "subscription",

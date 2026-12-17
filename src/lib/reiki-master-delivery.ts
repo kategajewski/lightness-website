@@ -7,9 +7,10 @@ import { createReikiMasterMessage } from "@/lib/reiki-master-messages";
 import { renderReikiMasterEmailHtml } from "@/lib/reiki-master-email-template";
 import { createReikiMasterAgreementPdf } from "@/lib/reiki-master-agreement-pdf";
 import { assertReikiMasterLocalTestRecipient, isReikiMasterLocalTestApproved } from "@/lib/reiki-master-local-test";
+import { createReikiMasterBillingScheduleDocument, type ReikiMasterBillingSchedule } from "@/lib/reiki-master-billing-schedule";
 
 // Kate requested a visual and wording review before any messages are sent.
-export const REIKI_MASTER_MESSAGE_DELIVERY_APPROVED = false;
+export const REIKI_MASTER_MESSAGE_DELIVERY_APPROVED = true;
 
 function requireMasterDeliveryApproval(email: string) {
   if (!(REIKI_MASTER_MESSAGE_DELIVERY_APPROVED || isReikiMasterLocalTestApproved())) throw new Error("Master message delivery awaits Kate's review");
@@ -29,6 +30,8 @@ export type ReikiMasterEnrollmentEmailInput = {
   agreementText?: string;
   agreementVersion?: string;
   agreementAcceptedAt?: string;
+  electronicConsent?: { version: string; consentedAt: string; pdfRequestedAt: string; pdfAccessConfirmed: true };
+  billingSchedule?: ReikiMasterBillingSchedule;
   idempotencyKey?: string;
 };
 
@@ -44,7 +47,8 @@ export async function sendReikiMasterEnrollmentEmail(input: ReikiMasterEnrollmen
   if (!integrations.emailDelivery) throw new Error("Master email delivery is not configured");
   const base = env.siteUrl.replace(/\/$/, "");
   const { portalUrl, accountSetup, actionLabel } = reikiMasterPortalEmailAccess(input.portalAccess);
-  const agreementPdf = input.agreementText && input.agreementVersion ? await createReikiMasterAgreementPdf({ document: input.agreementText, version: input.agreementVersion, acceptedAt: input.agreementAcceptedAt, name: input.name, totalTuitionCents: input.totalTuitionCents, paymentsCents: input.paymentScheduleCents }) : undefined;
+  const agreementPdf = input.agreementText && input.agreementVersion ? await createReikiMasterAgreementPdf({ document: input.agreementText, version: input.agreementVersion, acceptedAt: input.agreementAcceptedAt, name: input.name, totalTuitionCents: input.totalTuitionCents, paymentsCents: input.paymentScheduleCents, ...(input.agreementAcceptedAt ? { stage: "accepted" as const } : {}), electronicConsent: input.electronicConsent }) : undefined;
+  const billingPdf = input.billingSchedule ? await createReikiMasterAgreementPdf({ document: JSON.stringify(createReikiMasterBillingScheduleDocument(input.billingSchedule)), version: "billing-schedule-1", recordKind: "billing_schedule", title: "Your Reiki Rising payment schedule", totalTuitionCents: input.billingSchedule.totalTuitionCents, paymentsCents: input.billingSchedule.scheduledPayments.map(payment => payment.amountCents) }) : undefined;
   const message = createReikiMasterMessage("welcome", {
     ...input,
     paymentScheduleCents: input.paymentScheduleCents ? Array.from(input.paymentScheduleCents) : undefined,
@@ -62,7 +66,10 @@ export async function sendReikiMasterEnrollmentEmail(input: ReikiMasterEnrollmen
     text: message.text,
     html: renderReikiMasterEmailHtml(message, { portalUrl, actionLabel }),
     idempotencyKey: input.idempotencyKey,
-    ...(agreementPdf ? { attachments: [{ filename: `reiki-rising-enrollment-agreement-${input.agreementVersion || "accepted"}.pdf`, content: agreementPdf, contentType: "application/pdf" }] } : {}),
+    ...(agreementPdf ? { attachments: [
+      { filename: `reiki-rising-enrollment-agreement-${input.agreementVersion || "accepted"}.pdf`, content: agreementPdf, contentType: "application/pdf" },
+      ...(billingPdf ? [{ filename: "reiki-rising-confirmed-payment-schedule.pdf", content: billingPdf, contentType: "application/pdf" }] : []),
+    ] } : {}),
   });
 }
 

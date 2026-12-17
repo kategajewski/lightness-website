@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FlowerOfLife } from "@/components/brand-motif";
 import { createPageMetadata } from "@/lib/seo";
 import { formatReikiMasterMoney, getReikiMasterEnrollmentWindow, reikiMasterProgram, reikiMasterTuition, splitReikiMasterTuition } from "@/lib/reiki-master-program";
 import { isReikiMasterSelfServiceConfigured } from "@/lib/reiki-master-self-service-server";
@@ -103,6 +104,7 @@ export default function ReikiMasterMentorshipPage() {
       </div>
 
       <section id="program-invitation" className={styles.hero} aria-labelledby="master-title">
+        <FlowerOfLife className={styles.heroMotif} />
         <div>
           <p className={styles.eyebrow}>Live online · 18 weeks with Kate Gajewski</p>
           <h1 id="master-title" className={styles.title}>Reiki Rising</h1>
@@ -123,7 +125,7 @@ export default function ReikiMasterMentorshipPage() {
 
       <section className={styles.invitationSection} aria-labelledby="invitation-title">
         <p className={styles.eyebrow}>An invitation to deepen</p>
-        <h2 id="invitation-title" className="display-section-title">Give yourself time to become<br className={styles.desktopBreak} /> the teacher you feel called to be.</h2>
+        <h2 id="invitation-title" className="display-section-title">Give yourself time to become<br className={styles.desktopBreak} /> the Reiki Master Teacher you are meant to be.</h2>
         <p>There is a difference between learning something and finding your own relationship with it. Reiki Rising creates space for both. You can practice, notice what comes up and return with questions throughout the program.</p>
         <p>You may be drawn to deepening your own practice, sharing Reiki more confidently or beginning to teach. This journey is designed to support that growth with care and intention.</p>
       </section>
@@ -217,7 +219,7 @@ export default function ReikiMasterMentorshipPage() {
               <thead><tr><th scope="col">Payments</th>{earlyBird && <th scope="col">Early bird</th>}<th scope="col">Regular</th></tr></thead>
               <tbody>{reikiMasterTuition.installmentCounts.map((count) => (
                 <tr key={count}><th scope="row">{count} monthly</th>{earlyBird && <td>{formatReikiMasterMoney(splitReikiMasterTuition(reikiMasterTuition.earlyBirdInstallmentTotalCents, count)[0])}</td>}<td>{formatReikiMasterMoney(splitReikiMasterTuition(reikiMasterTuition.regularInstallmentTotalCents, count)[0])}</td></tr>
-              ))}<tr><th scope="row">Total tuition</th>{earlyBird && <td>$2,297</td>}<td>$2,497</td></tr></tbody>
+              ))}<tr><th scope="row">Total tuition</th>{earlyBird && <td>{formatReikiMasterMoney(reikiMasterTuition.earlyBirdInstallmentTotalCents)}</td>}<td>{formatReikiMasterMoney(reikiMasterTuition.regularInstallmentTotalCents)}</td></tr></tbody>
             </table>
           </div>
           <p>Final installments are adjusted by a few cents where needed to match the exact total. Scheduled payments may continue after the program concludes. Review your selected schedule and the complete enrollment agreement before paying.</p>

@@ -1,21 +1,20 @@
 import { isReikiMasterCheckoutApproved, type ReikiMasterBridgeRequirement, type ReikiMasterPaymentOption } from "@/lib/reiki-master-enrollment";
 import { isReikiMasterLocalTestApproved } from "@/lib/reiki-master-local-test";
 
-// Staged operational choices. None of these flags are approval to publish,
-// issue invitations, reserve a place or collect a payment.
+// Owner-approved launch choices. Runtime storage, invitation, certificate,
+// agreement, capacity and verified-payment checks still apply.
 export const REIKI_MASTER_ADMISSION_REVIEW = {
-  administratorWorkflowApproved: false,
-  invitationsApproved: false,
-  reservationPolicyApproved: false,
+  administratorWorkflowApproved: true,
+  invitationsApproved: true,
+  reservationPolicyApproved: true,
 } as const;
 
 export const REIKI_MASTER_CHECKOUT_HOLD_SECONDS = 30 * 60;
 export const REIKI_MASTER_STRIPE_EXPIRY_BUFFER_SECONDS = 60;
-// Proposed only until reservationPolicyApproved is explicitly reviewed. A
-// pre-cutoff reservation fixes its displayed quote for its finite Checkout;
+// The approved policy fixes a pre-cutoff reservation's displayed quote for its finite Checkout;
 // new invitations/holds still stop at the published enrollment deadline.
 export const REIKI_MASTER_RESERVATION_POLICY = {
-  status: "proposed_pending_owner_review",
+  status: "owner_approved",
   honorPreCutoffQuoteUntilProviderExpiry: true,
   maximumReservationSeconds: REIKI_MASTER_CHECKOUT_HOLD_SECONDS + REIKI_MASTER_STRIPE_EXPIRY_BUFFER_SECONDS,
 } as const;
@@ -74,4 +73,7 @@ export type ReikiMasterCheckoutHold = {
   status: "reserved" | "attached" | "confirmed" | "released";
   checkout_session_id?: string | null;
   checkout_expires_at?: string | null;
+  selected_agreement_hash?: string | null;
+  agreement_version?: string;
+  agreement_hash?: string;
 };

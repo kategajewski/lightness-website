@@ -5,6 +5,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
+import { createHash } from "node:crypto";
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const require = createRequire(path.join(root, "package.json"));
@@ -26,6 +27,8 @@ function load(file, dependencies = {}) {
   return scope.exports;
 }
 const program = load("src/lib/reiki-master-program.ts");
+const enrollment = load("src/lib/reiki-master-enrollment.ts", { "@/lib/reiki-master-program": program, "@/lib/reiki-master-local-test": { isReikiMasterLocalTestApproved: () => false } });
+const selected = load("src/lib/reiki-master-selected-agreement.ts", { "@/lib/reiki-master-program": program, "@/lib/reiki-master-enrollment": enrollment });
 const terms = load("src/lib/reiki-master-enrollment-terms.ts").reikiMasterEnrollmentTerms;
 const bridge = load("src/lib/reiki-master-bridge-agreement.ts", { "@/lib/reiki-master-program": program });
 const copy = load("src/lib/reiki-master-agreement-copy.ts", { "@/lib/reiki-master-program": program });
@@ -68,7 +71,7 @@ async function assertPreserved(input, filename) {
   const buffer = await renderer.createReikiMasterAgreementPdf(freeze(input));
   assert.equal(JSON.stringify(input), original);
   const result = await inspect(buffer);
-  assert.ok(result.text.includes("YOUR ENROLLMENT"));
+  assert.ok(result.text.includes(input.recordKind === "billing_schedule" ? "YOUR BILLING SCHEDULE" : input.stage === "prepared" ? "YOUR PREPARED AGREEMENT" : "YOUR ENROLLMENT"));
   for (const paragraph of expected.split("\n\n")) assert.ok(result.text.includes(normalize(paragraph)), `Missing retained text: ${paragraph.slice(0, 85)}`);
   if (input.documentFormat === "bridge_text") {
     let styledHeading = false;
@@ -79,8 +82,10 @@ async function assertPreserved(input, filename) {
     assert.ok(styledHeading, "Bridge section titles need their own readable heading style");
   }
   const attachments = Object.values(await result.document.getAttachments());
-  assert.equal(Buffer.from(attachments.find(item => item.filename === "accepted-agreement.txt").content).toString("utf8"), expected);
-  assert.equal(Buffer.from(attachments.find(item => item.filename.startsWith("retained-agreement.")).content).toString("utf8"), input.document);
+  const copyFilename = input.recordKind === "billing_schedule" ? "confirmed-payment-schedule.txt" : input.stage === "prepared" ? "prepared-agreement.txt" : "accepted-agreement.txt";
+  assert.equal(Buffer.from(attachments.find(item => item.filename === copyFilename).content).toString("utf8"), expected);
+  const retainedFilename = input.recordKind === "billing_schedule" ? "retained-payment-schedule.json" : input.documentFormat === "bridge_text" ? "retained-agreement.txt" : "retained-agreement.json";
+  assert.equal(Buffer.from(attachments.find(item => item.filename === retainedFilename).content).toString("utf8"), input.document);
   await fsPromises.writeFile(path.join(directory, filename), buffer);
   await result.document.destroy();
 }
@@ -88,9 +93,30 @@ async function assertPreserved(input, filename) {
 test("Master PDF preserves every retained term, acknowledgment and exact six-payment schedule", async () => {
   await assertPreserved({
     document: JSON.stringify(terms), version: terms.version, name: "Zoë Łukasz Жанна",
-    acceptedAt: "2026-12-15T20:15:00.000Z", totalTuitionCents: 229700,
-    paymentsCents: [38283, 38283, 38283, 38283, 38283, 38285],
+    acceptedAt: "2026-12-16T20:15:00.000Z", totalTuitionCents: 219700,
+    paymentsCents: [36617, 36617, 36617, 36617, 36617, 36615],
   }, "synthetic-master-agreement.pdf");
+});
+
+const baseText = JSON.stringify(terms);
+const prepared = selected.createReikiMasterSelectedAgreement({
+  baseAgreement: { version: terms.version, hash: createHash("sha256").update(baseText).digest("hex"), document: baseText },
+  student: { fullName: "Alex Example", email: "alex@example.test", address: { line1: "123 Example Lane", line2: "", city: "Exampletown", region: "NY", postalCode: "10001", country: "United States" } },
+  paymentOption: "plan-6", phase: "early_bird", preparedAt: "2026-12-16T20:00:00.000Z", expiresAt: "2026-12-16T20:15:00.000Z",
+});
+test("prepared selected PDF is complete and truthful without an acceptance receipt", async () => {
+  await assertPreserved({ document: JSON.stringify(prepared), version: prepared.version, stage: "prepared" }, "selected-prepared-agreement.pdf");
+});
+test("accepted selected PDF preserves the selected terms and electronic consent receipt", async () => {
+  await assertPreserved({ document: JSON.stringify(prepared), version: prepared.version, stage: "accepted", acceptedAt: "2026-12-16T20:10:00.000Z", electronicConsent: { version: selected.REIKI_MASTER_ELECTRONIC_DELIVERY_VERSION, consentedAt: "2026-12-16T20:10:00.000Z", pdfRequestedAt: "2026-12-16T20:05:00.000Z", pdfAccessConfirmed: true } }, "selected-accepted-agreement.pdf");
+});
+test("confirmed billing PDF remains a separate payment record without claiming acceptance", async () => {
+  const document = { version: "billing-schedule-1", sections: [
+    { title: "Your confirmed billing schedule", paragraphs: ["This separate confirmation records the verified Stripe billing anchor and finite schedule. It does not replace or amend the estimates and terms retained in your accepted enrollment agreement.", "Initial payment received: December 16, 2026 at 3:12 PM Eastern Time (2026-12-16T20:12:00.000Z UTC)."] },
+    { title: "Scheduled payments", paragraphs: prepared.selectedEnrollment.quote.paymentsCents.map((amount, index) => `Payment ${index + 1}: ${program.formatReikiMasterMoney(amount)}, scheduled ${selected.reikiMasterMonthlyDate("2026-12-16T20:12:00.000Z", index)} UTC.`) },
+    { title: "Your fixed tuition commitment", paragraphs: ["Total scheduled tuition: $2,197. The finite schedule ends after the final scheduled payment and does not renew.", "These are scheduled billing dates. Actual payment completion may occur later when a charge is unsuccessful."] },
+  ] };
+  await assertPreserved({ document: JSON.stringify(document), version: document.version, recordKind: "billing_schedule", title: "Your Reiki Rising payment schedule" }, "selected-confirmed-payment-schedule.pdf");
 });
 
 for (const [option, total] of [["group", 0], ["group", 11100], ["private", 22200]]) {

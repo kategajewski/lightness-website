@@ -13,7 +13,7 @@ export function renderReikiMasterEmailHtml(message: Message, options: { portalUr
       if (!parsed.username && !parsed.password && (parsed.protocol === "https:" || (parsed.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname)))) link = parsed;
     } catch { /* The complete plain-text message remains available. */ }
   }
-  const action = link ? `<a href="${escapeHtml(link.toString())}" style="display:inline-block;background:#e2ae9c;border:1px solid #e2ae9c;border-radius:10px;padding:14px 22px;color:#1f1c19;font-family:Karla,Arial,sans-serif;font-size:14px;text-decoration:none">${escapeHtml(options.actionLabel || "Open your student portal")}</a>` : "";
+  const action = link ? `<a href="${escapeHtml(link.toString())}" style="display:inline-block;background:#f2ddd3;border:1px solid #f2ddd3;border-radius:10px;padding:14px 22px;color:#1f1c19;font-family:Karla,Arial,sans-serif;font-size:14px;text-decoration:none">${escapeHtml(options.actionLabel || "Open your student portal")}</a>` : "";
   let actionRenderedInline = false;
   const paragraphs = message.text.split(/\n\s*\n/).map((paragraph) => {
     const content = paragraph.split("\n").map((line) => {

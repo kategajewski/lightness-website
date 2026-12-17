@@ -3,10 +3,10 @@ import { reikiMasterProgram } from "@/lib/reiki-master-program";
 import { isReikiMasterLocalTestApproved } from "@/lib/reiki-master-local-test";
 
 export const REIKI_MASTER_SELF_SERVICE_REVIEW = {
-  certificateWorkflowApproved: false,
-  eligibilityCriteriaApproved: false,
-  privateStorageReady: false,
-  selfEnrollmentEnabled: false,
+  certificateWorkflowApproved: true,
+  eligibilityCriteriaApproved: true,
+  privateStorageReady: true,
+  selfEnrollmentEnabled: true,
 } as const;
 
 export const REIKI_MASTER_CERTIFICATE_BUCKET = "reiki-master-certificates";

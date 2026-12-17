@@ -34,8 +34,8 @@ test("bridge and first class instants render on the approved Eastern dates and h
 
 test("all six installment schedules preserve the approved totals and adjust only the last installment", () => {
   for (const [total, expected] of [
-    [tuition.earlyBirdInstallmentTotalCents, [[4, 57425, 57425], [6, 38283, 38285], [8, 28713, 28709]]],
-    [tuition.regularInstallmentTotalCents, [[4, 62425, 62425], [6, 41617, 41615], [8, 31213, 31209]]],
+    [tuition.earlyBirdInstallmentTotalCents, [[4, 54925, 54925], [6, 36617, 36615], [8, 27463, 27459]]],
+    [tuition.regularInstallmentTotalCents, [[4, 59925, 59925], [6, 39950, 39950], [8, 29963, 29959]]],
   ]) {
     for (const [count, monthly, final] of expected) {
       const payments = Array.from(split(total, count));
@@ -46,13 +46,17 @@ test("all six installment schedules preserve the approved totals and adjust only
       assert.equal(payments.at(-1), final);
     }
   }
+  assert.equal(tuition.earlyBirdPaidInFullCents, 199700);
+  assert.equal(tuition.regularPaidInFullCents, 219700);
+  assert.equal(tuition.earlyBirdInstallmentTotalCents - tuition.earlyBirdPaidInFullCents, 20000);
+  assert.equal(tuition.regularInstallmentTotalCents - tuition.regularPaidInFullCents, 20000);
   assert.equal(tuition.bridgeGroupCents, 11100);
   assert.equal(tuition.bridgeRecordedEducationCents, 11100);
   assert.equal(tuition.bridgePrivateCents, 22200);
 });
 
-test("installment helper cannot turn an arbitrary or paid-in-full amount into an unsupported plan", () => {
-  for (const [total, count] of [[0, 4], [-1, 4], [1.5, 4], [199700, 4], [229700, 3], [249700, 4.5], [NaN, 6]]) assert.throws(() => split(total, count));
+test("installment helper rejects superseded tuition totals and unsupported schedules", () => {
+  for (const [total, count] of [[0, 4], [-1, 4], [1.5, 4], [199700, 4], [229700, 4], [249700, 6], [219700, 3], [239700, 4.5], [NaN, 6]]) assert.throws(() => split(total, count));
 });
 
 

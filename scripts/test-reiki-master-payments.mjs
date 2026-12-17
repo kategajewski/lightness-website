@@ -13,19 +13,22 @@ function load(file, dependencies = {}) {
 }
 const program = load("../src/lib/reiki-master-program.ts");
 const rules = load("../src/lib/reiki-master-enrollment.ts", { "@/lib/reiki-master-program": program });
+const selected = load("../src/lib/reiki-master-selected-agreement.ts", { "@/lib/reiki-master-enrollment": rules, "@/lib/reiki-master-program": program });
 const admission = load("../src/lib/reiki-master-admission.ts", { "@/lib/reiki-master-enrollment": rules });
 const terms = load("../src/lib/reiki-master-enrollment-terms.ts");
-const checkout = load("../src/lib/reiki-master-checkout.ts", { "@/lib/reiki-master-enrollment": rules, "@/lib/reiki-master-program": program, "@/lib/reiki-master-admission": admission });
+const checkout = load("../src/lib/reiki-master-checkout.ts", { "@/lib/reiki-master-enrollment": rules, "@/lib/reiki-master-program": program, "@/lib/reiki-master-admission": admission, "@/lib/reiki-master-selected-agreement": selected });
 const forbidden = () => assert.fail("A closed or rejected enrollment must not access an external service");
-const server = load("../src/lib/reiki-master-checkout-server.ts", {
+const serverDependencies = {
   "server-only": {}, "node:crypto": crypto, "@/lib/env": { env: { siteUrl: "https://example.test" } },
   "@/lib/reiki-master-enrollment": rules, "@/lib/reiki-master-enrollment-terms": terms, "@/lib/reiki-master-checkout": checkout,
   "@/lib/stripe/server": { getStripe: forbidden },
   "@/lib/reiki-master-payment-care-server": { registerReikiMasterPaymentPlan: forbidden },
+  "@/lib/reiki-master-billing-schedule": { retrieveReikiMasterBillingSchedule: forbidden },
   "@/lib/reiki-master-admission-server": { createReikiMasterCheckoutHold: forbidden, attachReikiMasterCheckoutSession: forbidden, expireReikiMasterCheckoutHold: forbidden },
   "@/lib/reiki-master-delivery": { REIKI_MASTER_MESSAGE_DELIVERY_APPROVED: false },
   "@/lib/reiki-master-payment-care": { isReikiMasterPaymentCareApproved: () => false },
-});
+};
+const server = load("../src/lib/reiki-master-checkout-server.ts", serverDependencies);
 const installments = load("../src/lib/reiki-master-installments.ts", { "@/lib/reiki-master-enrollment": rules });
 const fulfillment = load("../src/lib/reiki-master-fulfillment.ts", {
   "server-only": {}, "node:crypto": crypto, "@/lib/env": { env: { siteUrl: "https://example.test" }, integrations: { supabase: false } },
@@ -35,29 +38,36 @@ const fulfillment = load("../src/lib/reiki-master-fulfillment.ts", {
   "@/lib/reiki-master-delivery": { sendReikiMasterEnrollmentEmail: forbidden, REIKI_MASTER_MESSAGE_DELIVERY_APPROVED: false },
   "@/lib/stripe/server": { getStripe: forbidden },
   "@/lib/reiki-master-payment-care-server": { registerReikiMasterPaymentPlan: forbidden },
+  "@/lib/reiki-master-billing-schedule": { retrieveReikiMasterBillingSchedule: forbidden },
 });
 const now = new Date("2027-01-04T17:00:00Z");
 const holdId = "11111111-1111-4111-8111-111111111111";
 const reviewId = "22222222-2222-4222-8222-222222222222";
 const enrollmentId = "33333333-3333-4333-8333-333333333333";
 const token = "A".repeat(43);
-const input = { token, paymentOption: "plan-6", agreementVersion: terms.reikiMasterEnrollmentTerms.version, agreementFullName: "Example Student", quotedPricePhase: "early_bird", quotedTotalCents: 229700, requestId: "44444444-4444-4444-8444-444444444444", acknowledgments: Object.fromEntries(checkout.REIKI_MASTER_ACKNOWLEDGMENT_KEYS.map((key) => [key, true])) };
+const address = { line1: "123 Example Road", line2: "", city: "Patchogue", region: "NY", postalCode: "11772", country: "United States" };
+const draftId = "55555555-5555-4555-8555-555555555555";
+const input = { agreementAddress: address, agreementDraftId: draftId, selectedAgreementHash: "b".repeat(64), electronicDeliveryConsent: true, agreementPdfAccessConfirmed: true, token, paymentOption: "plan-6", agreementVersion: terms.reikiMasterEnrollmentTerms.version, agreementFullName: "Example Student", quotedPricePhase: "early_bird", quotedTotalCents: 219700, requestId: "44444444-4444-4444-8444-444444444444", acknowledgments: Object.fromEntries(checkout.REIKI_MASTER_ACKNOWLEDGMENT_KEYS.map((key) => [key, true])) };
 function hold(option = "plan-6", phase = "early_bird") {
   const quote = rules.quoteReikiMasterTuitionForPhase(option, phase);
   return { hold_id: holdId, review_id: reviewId, student_email: "student@example.test", payment_option: option, price_phase: phase, total_tuition_cents: quote.totalCents,
-    initial_paid_cents: quote.initialPaymentCents, payments_cents: Array.from(quote.paymentsCents), expires_at: new Date(now.getTime() + 1800000).toISOString(), status: "reserved" };
+    initial_paid_cents: quote.initialPaymentCents, payments_cents: Array.from(quote.paymentsCents), expires_at: new Date(now.getTime() + 1800000).toISOString(), status: "reserved", selected_agreement_hash: input.selectedAgreementHash };
 }
 function paidSession(option = "plan-6", phase = "early_bird") {
   const params = checkout.buildReikiMasterCheckoutParameters(hold(option, phase), "https://example.test", { version: terms.reikiMasterEnrollmentTerms.version, hash: "a".repeat(64) }, now.getTime() / 1000);
-  return { id: "cs_test_master_synthetic", object: "checkout.session", status: "complete", payment_status: "paid", livemode: false, currency: "usd", mode: params.mode,
+  const value = { id: "cs_test_master_synthetic", object: "checkout.session", status: "complete", payment_status: "paid", livemode: false, currency: "usd", mode: params.mode,
     amount_total: hold(option, phase).initial_paid_cents, metadata: params.metadata, subscription: params.mode === "subscription" ? "sub_master_synthetic" : null,
     client_reference_id: reviewId, payment_method_types: ["card"], customer: "cus_master_synthetic", customer_details: { email: "student@example.test" }, created: now.getTime() / 1000 };
+  delete value.metadata.selectedAgreementHash; // Retained legacy session fixture. New selected records are tested separately.
+  return value;
 }
 
 test("checkout requires the real invitation format, typed name and every explicit acknowledgment", () => {
   const form = new FormData();
   form.set("invitationToken", token); form.set("paymentOption", "plan-6"); form.set("agreementVersion", input.agreementVersion); form.set("agreementFullName", "  Example   Student  ");
-  form.set("quotedPricePhase", "early_bird"); form.set("quotedTotalCents", "229700");
+  form.set("quotedPricePhase", "early_bird"); form.set("quotedTotalCents", "219700");
+  form.set("agreementDraftId", draftId); form.set("selectedAgreementHash", input.selectedAgreementHash); form.set("electronicDeliveryConsent", "yes"); form.set("agreementPdfAccessConfirmed", "yes");
+  for (const [key, value] of Object.entries(address)) form.set(`agreementAddress${key[0].toUpperCase()}${key.slice(1)}`, value);
   for (const key of checkout.REIKI_MASTER_ACKNOWLEDGMENT_KEYS) form.set(`acknowledgment_${key}`, "yes");
   assert.equal(checkout.parseReikiMasterCheckoutRequest(form).agreementFullName, "Example Student");
   for (const key of checkout.REIKI_MASTER_ACKNOWLEDGMENT_KEYS) { form.delete(`acknowledgment_${key}`); assert.throws(() => checkout.parseReikiMasterCheckoutRequest(form)); form.set(`acknowledgment_${key}`, "yes"); }
@@ -68,9 +78,9 @@ test("checkout requires the real invitation format, typed name and every explici
 test("Checkout uses the server hold only, card payment and canonical safe return URLs", () => {
   const reserved = hold();
   const params = checkout.buildReikiMasterCheckoutParameters(reserved, "https://example.test", { version: input.agreementVersion, hash: "a".repeat(64) }, now.getTime() / 1000);
-  assert.equal(params.mode, "subscription"); assert.equal(params.line_items[0].price_data.unit_amount, 38283);
+  assert.equal(params.mode, "subscription"); assert.equal(params.line_items[0].price_data.unit_amount, 36617);
   assert.deepEqual(Array.from(params.payment_method_types), ["card"]); assert.equal(params.allow_promotion_codes, false);
-  assert.equal(params.metadata.checkoutHoldId, holdId); assert.equal(params.metadata.tuitionTotalCents, "229700");
+  assert.equal(params.metadata.checkoutHoldId, holdId); assert.equal(params.metadata.tuitionTotalCents, "219700");
   assert.ok(!params.success_url.includes(token)); assert.ok(!params.cancel_url.includes(token));
   assert.throws(() => checkout.buildReikiMasterCheckoutParameters({ ...reserved, payments_cents: [1] }, "https://example.test", { version: input.agreementVersion, hash: "a".repeat(64) }, now.getTime() / 1000));
   assert.throws(() => checkout.reikiMasterCheckoutOrigin("http://example.test"));
@@ -90,6 +100,12 @@ function checkoutHarness(overrides = {}) {
   return { calls, run: server.createReikiMasterCheckoutProcessor(deps) };
 }
 
+test("approved source selects LIVE explicitly and rejects mismatched or missing credentials", () => {
+  assert.equal(server.REIKI_MASTER_STRIPE_EXPECTED_MODE, "live");
+  const configured = overrides => load("../src/lib/reiki-master-checkout-server.ts", { ...serverDependencies, "@/lib/env": { env: { siteUrl: "https://example.test", stripeSecretKey: "sk_live_syntheticnotacredential", stripePublishableKey: "pk_live_syntheticnotacredential", ...overrides } } });
+  assert.equal(configured({}).getVerifiedReikiMasterStripeLiveMode(), true);
+  for (const values of [{ stripeSecretKey: "sk_test_syntheticnotacredential" }, { stripePublishableKey: "pk_test_syntheticnotacredential" }, { stripeSecretKey: "" }]) assert.throws(() => configured(values).getVerifiedReikiMasterStripeLiveMode(), /mode verification failed/);
+});
 test("production and injected closed checkout stop before reservation or Stripe", async () => {
   assert.equal((await server.createReikiMasterCheckout(input)).status, "closed");
   const h = checkoutHarness({ approved: () => false }); assert.equal((await h.run(input)).status, "closed"); assert.equal(h.calls.length, 0);
@@ -106,11 +122,23 @@ test("a stale displayed quote cannot reach Stripe, while an existing matching he
   const stale = checkoutHarness({ createHold: async () => hold("plan-6", "regular") });
   await assert.rejects(stale.run(input), /Displayed tuition changed/); assert.ok(!stale.calls.some(([kind]) => kind === "stripe"));
   const wrongAcknowledgment = checkoutHarness({ createHold: async () => ({ ...hold(), checkout_session_id: "cs_test_existing", status: "attached" }) });
-  await assert.rejects(wrongAcknowledgment.run({ ...input, quotedPricePhase: "regular", quotedTotalCents: 249700 }), /Displayed tuition changed/);
+  await assert.rejects(wrongAcknowledgment.run({ ...input, quotedPricePhase: "regular", quotedTotalCents: 239700 }), /Displayed tuition changed/);
   assert.equal(wrongAcknowledgment.calls.length, 0);
   const matching = checkoutHarness({ now: () => new Date("2027-01-11T05:00:01Z"), createHold: async () => ({ ...hold(), checkout_session_id: "cs_test_existing", status: "attached" }),
     retrieveSession: async () => ({ id: "cs_test_existing", status: "open", url: "https://checkout.stripe.com/c/pay/existing", livemode: false, expires_at: Date.parse("2027-01-11T05:20:00Z") / 1000 }) });
   assert.equal((await matching.run(input)).status, "ready");
+});
+test("superseded installment totals cannot create or reuse a payable Checkout", async () => {
+  for (const [phase, oldTotal] of [["early_bird", 229700], ["regular", 249700]]) {
+    for (const option of ["plan-4", "plan-6", "plan-8"]) {
+      for (const attached of [false, true]) {
+        const h = checkoutHarness({ createHold: async () => ({ ...hold(option, phase),
+          ...(attached ? { checkout_session_id: "cs_test_existing", status: "attached" } : {}) }) });
+        await assert.rejects(h.run({ ...input, paymentOption: option, quotedPricePhase: phase, quotedTotalCents: oldTotal }), /Displayed tuition changed/);
+        assert.equal(h.calls.length, 0, "An outdated quote must not call Stripe or attach a session");
+      }
+    }
+  }
 });
 test("uncertain Stripe creation retains capacity until absence of a payable session is proved", async () => {
   const h = checkoutHarness({ createSession: async () => { throw new Error("network timeout"); } });
@@ -145,7 +173,10 @@ test("all six fixed plans include the paid first month, exact final cents and au
     assert.equal(update.phases.reduce((sum, p) => sum + p.duration.interval_count, 0), quote.installmentCount);
     const total = update.phases.reduce((sum, p) => sum + p.duration.interval_count * (p.items[0].price_data?.unit_amount ?? quote.initialPaymentCents), 0);
     assert.equal(total, quote.totalCents); assert.equal(update.phases[0].start_date, now.getTime() / 1000);
-    if (option !== "plan-4") assert.equal(update.phases.at(-1).items[0].price_data.unit_amount, quote.paymentsCents.at(-1));
+    if (quote.paymentsCents.at(-1) !== quote.initialPaymentCents) {
+      assert.equal(update.phases.length, 2);
+      assert.equal(update.phases.at(-1).items[0].price_data.unit_amount, quote.paymentsCents.at(-1));
+    } else assert.equal(update.phases.length, 1);
   }
 });
 test("fixed plan retries are idempotent and mismatched subscription prices never get scheduled", async () => {
@@ -196,6 +227,33 @@ test("self-enrollment welcome receives its trusted admission route after paid fu
   assert.equal(welcome.admissionMethod, "certificate_self_enrollment");
   assert.equal(welcome.bridgeRequirement, "already_qualified");
 });
+test("selected fulfillment retains the exact document, consent and payments before account delivery", async () => {
+  const quote = rules.quoteReikiMasterTuitionForPhase("plan-6", "early_bird");
+  const baseDocument = JSON.stringify(terms.reikiMasterEnrollmentTerms);
+  const snapshot = selected.createReikiMasterSelectedAgreement({ baseAgreement: { version: input.agreementVersion, document: baseDocument, hash: "a".repeat(64) }, student: { fullName: "Example Student", email: "student@example.test", address }, paymentOption: "plan-6", phase: "early_bird", preparedAt: now.toISOString(), expiresAt: new Date(now.getTime() + 900000).toISOString() });
+  const retained = JSON.stringify(snapshot); const selectedHash = crypto.createHash("sha256").update(retained).digest("hex");
+  const consent = { version: snapshot.selectedEnrollment.electronicDelivery.version, consentedAt: now.toISOString(), pdfRequestedAt: now.toISOString(), pdfAccessConfirmed: true };
+  const order = []; let welcome;
+  const h = fulfillmentHarness({
+    configureInstallments: async () => { order.push("schedule"); return { schemaVersion: 1, checkoutSessionId: "cs_test_master_synthetic" }; },
+    finalize: async value => { assert.equal(value.selected_agreement_hash, selectedHash); return { outcome: "created", enrollment: { id: enrollmentId, student_email: "student@example.test", checkout_session_id: "cs_test_master_synthetic", total_tuition_cents: quote.totalCents, initial_paid_cents: quote.initialPaymentCents, bonus_kind: "none" } }; },
+    recordBillingSchedule: async (id, value) => { assert.equal(id, enrollmentId); order.push("retain-billing"); return value; },
+    claim: async () => ({ claimed: true, lease_token: "lease", bridge_requirement: "already_qualified", agreement_document: baseDocument, agreement_version: input.agreementVersion, accepted_at: now.toISOString(), agreement_full_name: "Example Student", selected_agreement_document: retained, selected_agreement_hash: selectedHash, payments_cents: Array.from(quote.paymentsCents), total_tuition_cents: quote.totalCents, electronic_delivery_consent: consent }),
+    provisionAccess: async () => { order.push("portal"); return { status: "provisioned", accessSlug: "reiki-master-mentorship", accountSetup: "existing_login", portalHref: "https://example.test/library/reiki-master-program" }; },
+    sendWelcome: async value => { order.push("email"); welcome = value; },
+  });
+  h.session.metadata.selectedAgreementHash = selectedHash;
+  assert.equal((await h.run(h.session.id, evidence)).status, "completed");
+  assert.deepEqual(order, ["schedule", "retain-billing", "portal", "email"]);
+  assert.equal(welcome.agreementText, retained); assert.deepEqual(welcome.paymentScheduleCents, Array.from(quote.paymentsCents));
+  assert.deepEqual(welcome.electronicConsent, consent); assert.equal(welcome.billingSchedule.schemaVersion, 1);
+});
+test("selected snapshot absence stops before account provisioning or sending", async () => {
+  const h = fulfillmentHarness({ configureInstallments: async () => ({ schemaVersion: 1, checkoutSessionId: "cs_test_master_synthetic" }), recordBillingSchedule: async (_id, value) => value });
+  h.session.metadata.selectedAgreementHash = "b".repeat(64);
+  await assert.rejects(h.run(h.session.id, evidence), /retained selected agreement/);
+  assert.ok(!h.calls.includes("portal")); assert.ok(!h.calls.includes("email")); assert.equal(h.calls.at(-1), "manual_review");
+});
 test("ambiguous delivery is retained for manual review instead of automatically sending a second email", async () => {
   const h = fulfillmentHarness({ sendWelcome: async () => { h.calls.push("email"); throw new Error("transport timeout"); } });
   await assert.rejects(h.run(h.session.id, evidence)); assert.equal(h.calls.at(-1), "manual_review");
@@ -223,6 +281,7 @@ function provisioningHarness({ existingAccount = false, concurrentCreation = fal
     "@/lib/reiki-master-admission-server": { finalizeReikiMasterCheckoutHold: forbidden },
     "@/lib/reiki-master-delivery": { sendReikiMasterEnrollmentEmail: forbidden, REIKI_MASTER_MESSAGE_DELIVERY_APPROVED: false },
     "@/lib/stripe/server": { getStripe: forbidden }, "@/lib/reiki-master-payment-care-server": { registerReikiMasterPaymentPlan: forbidden },
+  "@/lib/reiki-master-billing-schedule": { retrieveReikiMasterBillingSchedule: forbidden },
   });
   return { calls, writes, provisioning };
 }
@@ -277,7 +336,8 @@ test("dedicated browser checkout and webhook stay closed before parsing request 
   const next = { NextResponse: { json: (value, init) => Response.json(value, init), redirect: (url, init) => new Response(null, { ...init, headers: { ...init.headers, Location: String(url) } }) } };
   const route = load("../src/app/api/reiki-master/checkout/route.ts", {
     "next/server": next, "@/lib/env": { env: { siteUrl: "https://example.test" } }, "@/lib/form-security": { hasValidTurnstileToken: forbidden, isLikelyAutomatedSubmission: forbidden },
-    "@/lib/reiki-master-enrollment": rules, "@/lib/reiki-master-checkout": checkout, "@/lib/reiki-master-checkout-server": { createReikiMasterCheckout: forbidden },
+    "@/lib/reiki-master-enrollment": { ...rules, isReikiMasterCheckoutApproved: () => false }, "@/lib/reiki-master-checkout": checkout, "@/lib/reiki-master-checkout-server": { createReikiMasterCheckout: forbidden },
+    "@/lib/reiki-master-agreement-http": { readReikiMasterAgreementForm: forbidden },
   });
   const webhook = load("../src/app/api/reiki-master/webhook/route.ts", {
     "next/server": next, "@/lib/stripe/server": { getStripe: forbidden }, "@/lib/reiki-master-fulfillment": fulfillment,

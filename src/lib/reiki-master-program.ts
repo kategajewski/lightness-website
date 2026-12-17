@@ -64,18 +64,18 @@ export const reikiMasterBridgePolicy = [
 export const reikiMasterTuition = {
   earlyBirdPaidInFullCents: 199700,
   regularPaidInFullCents: 219700,
-  earlyBirdInstallmentTotalCents: 229700,
-  regularInstallmentTotalCents: 249700,
+  earlyBirdInstallmentTotalCents: 219700,
+  regularInstallmentTotalCents: 239700,
   installmentCounts: [4, 6, 8],
   bridgeGroupCents: 11100,
   bridgeRecordedEducationCents: 11100,
   bridgePrivateCents: 22200,
   privateMakeupCents: 7500,
-  status: "approved_rates_checkout_pending_terms",
+  status: "owner_approved_rates",
 } as const;
 
-// Kept as an alias for the staged enrollment service. Rates are now approved;
-// the installment terms and all checkout activation remain unapproved.
+// Retained alias for enrollment consumers. Release approval is enforced by
+// the separate code and database gates rather than this pricing record.
 export const reikiMasterTuitionProposal = reikiMasterTuition;
 
 export function getReikiMasterEnrollmentWindow(now = new Date()): "early_bird" | "regular" | "closed" {

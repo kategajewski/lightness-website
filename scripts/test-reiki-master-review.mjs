@@ -12,6 +12,7 @@ function load(file, dependencies = {}, globals = {}) {
   const context = { exports: {}, URL, ...globals, require: (name) => {
     if (name === "react/jsx-runtime") return jsxRuntime;
     if (name === "@/components/reiki-master-review.module.css") return { default: new Proxy({}, { get: (_target, key) => String(key) }) };
+    if (name === "@/lib/reiki-master-billing-schedule" && !(name in dependencies)) return { createReikiMasterBillingScheduleDocument: () => assert.fail("Legacy message inputs must not invent a billing confirmation") };
     if (name === "@/lib/reiki-master-local-test" && !(name in dependencies)) return { isReikiMasterLocalTestApproved: () => false, getReikiMasterLocalTestContext: () => null, assertReikiMasterLocalTestRecipient: () => undefined }; assert.ok(name in dependencies, `Unexpected dependency ${name}`);
     return dependencies[name];
   } };
@@ -61,14 +62,14 @@ test("proposed messages require reviewed Placement status before describing exem
 });
 
 test("welcome stays brief while separate payment copy retains exact installment details and safe links", () => {
-  const data = { name: "Alex", bridgeRequirement: "already_qualified", bonusKind: "private_30_minutes", totalTuitionCents: 229700, paymentScheduleCents: [38283, 38283, 38283, 38283, 38283, 38285] };
+  const data = { name: "Alex", bridgeRequirement: "already_qualified", bonusKind: "private_30_minutes", totalTuitionCents: 219700, paymentScheduleCents: [36617, 36617, 36617, 36617, 36617, 36615] };
   const welcome = messages.createReikiMasterMessage("welcome", { ...data, agreementText: "Retained agreement" });
   assert.ok(welcome.text.split(/\s+/).length < 260);
   assert.match(welcome.text, /enrollment agreement is attached/);
   assert.ok(!/\$|monthly payments|45-minute|30-minute|Ignitions|practice logs/.test(welcome.text));
   const confirmed = messages.createReikiMasterMessage("payment_confirmed", data);
-  assert.match(confirmed.text, /\$2,297.*6 monthly payments/s);
-  assert.match(confirmed.text, /final payment is \$382\.85/);
+  assert.match(confirmed.text, /\$2,197.*6 monthly payments/s);
+  assert.match(confirmed.text, /final payment is \$366\.15/);
   const unsafe = messages.createReikiMasterMessage("application_receipt", { programUrl: "javascript:alert(1)" });
   assert.ok(!unsafe.text.includes("javascript:"));
   for (const kind of messages.reikiMasterMessageKinds) {

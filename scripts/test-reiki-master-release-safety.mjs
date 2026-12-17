@@ -61,10 +61,10 @@ test("retained agreement copy stays readable, exact and rejects a mismatched sch
   const program = load("../src/lib/reiki-master-program.ts", {});
   const terms = load("../src/lib/reiki-master-enrollment-terms.ts", {}).reikiMasterEnrollmentTerms;
   const loaded = load("../src/lib/reiki-master-agreement-copy.ts", { "@/lib/reiki-master-program": program });
-  const input = { document: JSON.stringify(terms), version: terms.version, totalTuitionCents: 229700, paymentsCents: [38283,38283,38283,38283,38283,38285] };
+  const input = { document: JSON.stringify(terms), version: terms.version, totalTuitionCents: 219700, paymentsCents: [36617,36617,36617,36617,36617,36615] };
   const copy = loaded.renderReikiMasterAgreementCopy(input);
-  assert.ok(copy.includes("Full tuition: $2,297"));
-  assert.ok(copy.includes("Payment 6 monthly: $382.85"));
+  assert.ok(copy.includes("Full tuition: $2,197"));
+  assert.ok(copy.includes("Payment 6 monthly: $366.15"));
   for (const section of terms.sections) for (const paragraph of section.paragraphs) assert.ok(copy.includes(paragraph));
   assert.throws(() => loaded.renderReikiMasterAgreementCopy({ ...input, version: "old" }), /invalid/);
   assert.throws(() => loaded.renderReikiMasterAgreementCopy({ ...input, totalTuitionCents: 1 }), /schedule/);

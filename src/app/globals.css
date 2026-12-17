@@ -18,9 +18,9 @@
   --color-rose-hero: var(--color-blush);
   --color-beige: var(--color-cream);
   --color-brown: var(--color-ink);
-  --color-button: var(--color-rose);
-  --color-button-hover: var(--color-blush);
-  --color-button-line: var(--color-rose);
+  --color-button: var(--color-blush);
+  --color-button-hover: color-mix(in srgb, var(--color-blush) 88%, var(--color-clay));
+  --color-button-line: var(--color-blush);
 }
 
 @theme inline {
@@ -42,9 +42,9 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .display-page-title { font-size: clamp(2.8rem, 5.8vw, 5.2rem); line-height: 1.04; }
 .display-section-title { font-size: clamp(2rem, 3.9vw, 3.65rem); line-height: 1.09; }
 .display-card-title { font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.12; }
-.button-pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; max-width: 100%; border: 1px solid var(--color-rose); border-radius: 10px; background: var(--color-rose); color: var(--color-ink); padding: .65rem 1.2rem; font-size: .94rem; font-weight: 600; line-height: 1.4; text-align: center; box-shadow: none; transition: background-color 160ms ease, border-color 160ms ease; }
-.button-pill:hover { background: var(--color-blush); border-color: var(--color-blush); }
-.button-pill-secondary { background: var(--color-rose); border-color: var(--color-rose); color: var(--color-ink); }
+.button-pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; max-width: 100%; border: 1px solid var(--color-button-line); border-radius: 10px; background: var(--color-button); color: var(--color-ink); padding: .65rem 1.2rem; font-size: .94rem; font-weight: 600; line-height: 1.4; text-align: center; box-shadow: none; transition: background-color 160ms ease, border-color 160ms ease; }
+.button-pill:hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
+.button-pill-secondary { background: var(--color-button); border-color: var(--color-button-line); color: var(--color-ink); }
 .button-pill:disabled, .button-pill[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
 .surface-rose { background: var(--color-blush); }
 .surface-ivory, .surface-beige { background: var(--color-cream); }

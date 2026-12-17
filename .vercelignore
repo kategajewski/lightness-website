@@ -1,0 +1,17 @@
+.git
+.vercel
+node_modules
+.next
+.env*
+output
+outputs
+project-notes
+validation-logs
+validation-tmp
+source-manifest.json
+snapshot-manifest.json
+*.log
+*.tsbuildinfo
+.agents
+.codex
+.tooling

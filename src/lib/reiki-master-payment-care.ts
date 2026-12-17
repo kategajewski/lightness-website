@@ -2,14 +2,15 @@ import { isReikiMasterAdmissionApproved } from "@/lib/reiki-master-admission";
 import { getReikiMasterLocalTestContext } from "@/lib/reiki-master-local-test";
 
 export const REIKI_MASTER_PAYMENT_CARE_REVIEW = {
-  workflowApproved: false,
-  reminderDeliveryApproved: false,
-  graceReviewPolicyApproved: false,
-  paymentMethodPortalApproved: false,
+  workflowApproved: true,
+  reminderDeliveryApproved: true,
+  graceReviewPolicyApproved: true,
+  paymentMethodPortalApproved: true,
 } as const;
 
 export function isReikiMasterPaymentCareApproved() {
-  if (getReikiMasterLocalTestContext()?.paymentPortalConfigurationId) return true;
+  const local = getReikiMasterLocalTestContext();
+  if (local) return Boolean(local.paymentPortalConfigurationId);
   return Boolean(isReikiMasterAdmissionApproved() &&
     REIKI_MASTER_PAYMENT_CARE_REVIEW.workflowApproved &&
     REIKI_MASTER_PAYMENT_CARE_REVIEW.reminderDeliveryApproved &&
@@ -25,14 +26,19 @@ export function isReikiMasterPaymentCareApproved() {
 export const REIKI_MASTER_PAYMENT_PORTAL_CONFIGURATION_ID = "bpc_1Un9ceElTVNK9O7piyavm4fU";
 
 export function getReikiMasterPaymentPortalConfigurationId() {
-  return getReikiMasterLocalTestContext()?.paymentPortalConfigurationId ?? REIKI_MASTER_PAYMENT_PORTAL_CONFIGURATION_ID;
+  const local = getReikiMasterLocalTestContext();
+  if (local) {
+    if (!local.paymentPortalConfigurationId) throw new Error("An isolated test payment portal configuration is required.");
+    return local.paymentPortalConfigurationId;
+  }
+  return REIKI_MASTER_PAYMENT_PORTAL_CONFIGURATION_ID;
 }
 
 export const reikiMasterPaymentCarePolicy = {
   graceCalendarDays: 7,
   lateFeeCents: 0,
   timeZone: "America/New_York",
-  graceClockStatus: "proposed_date_only_review_required",
+  graceClockStatus: "owner_approved_date_only_review",
   escalation: "owner_review_only",
   telegramSuspensionAutomated: false,
   certificateBalanceGate: false,
@@ -52,7 +58,7 @@ export function getReikiMasterGraceDates(failedAt: string | Date) {
 export function needsReikiMasterPaymentReview(input: { status: string; graceThroughDate: string | null; alternativeArrangementApproved: boolean }, now = new Date()) {
   if (input.status !== "open" || input.alternativeArrangementApproved || !input.graceThroughDate) return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.graceThroughDate)) throw new Error("Invalid payment review date");
-  // Conservative date-only proposal: queue for owner review after that Eastern
+  // Approved date-only policy: queue for owner review after that Eastern
   // date has passed. This never automatically suspends access or issues a fee.
   return getReikiMasterGraceDates(now).failedDate > input.graceThroughDate;
 }

@@ -9,8 +9,8 @@ function load(environment = {}) {
   return loadModule("../src/lib/reiki-master-local-test.ts", {}, environment);
 }
 
-function loadModule(relative, dependencies, environment) {
-  const source = fs.readFileSync(new URL(relative, import.meta.url), "utf8");
+function loadModule(relative, dependencies, environment, transform = value => value) {
+  const source = transform(fs.readFileSync(new URL(relative, import.meta.url), "utf8"));
   const code = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
@@ -93,6 +93,7 @@ test("canonical local context agrees with actual NextRequest URLs without relaxi
     "@/lib/reiki-master-enrollment": { REIKI_MASTER_COHORT_ID: "test-cohort" },
     "@/lib/reiki-master-program": { REIKI_MASTER_PROGRAM_NAME: "Test program" },
     "@/lib/reiki-master-admission": {},
+    "@/lib/reiki-master-selected-agreement": { parseReikiMasterAgreementDetails: () => { throw new Error("Unused in origin fixture"); } },
   }, {});
   const context = helper.getReikiMasterLocalTestContext(settings());
   const local = new NextRequest(`${context.origin}/api/reiki-master/apply`, { method: "POST", headers: { Origin: context.origin } });
@@ -172,31 +173,57 @@ test("a missing test mode does not impose new restrictions on ordinary delivery"
   assert.doesNotThrow(() => helper.assertReikiMasterLocalTestRecipient("ordinary@example.test", settings({ REIKI_MASTER_LOCAL_TEST_MODE: "false" })));
 });
 
-function gateTree(environment) {
+function gateTree(environment, disabled) {
+  const read = (file, dependencies) => loadModule(file, dependencies, environment, source => {
+    if (disabled?.file !== file) return source;
+    const current = `${disabled.field}: true`; assert.ok(source.includes(current), current);
+    return source.replace(current, `${disabled.field}: false`);
+  });
   const local = load(environment);
-  const program = loadModule("../src/lib/reiki-master-program.ts", {}, environment);
+  const program = read("../src/lib/reiki-master-program.ts", {});
   const shared = { "@/lib/reiki-master-local-test": local, "@/lib/reiki-master-program": program };
-  const enrollment = loadModule("../src/lib/reiki-master-enrollment.ts", shared, environment);
-  const admission = loadModule("../src/lib/reiki-master-admission.ts", { ...shared, "@/lib/reiki-master-enrollment": enrollment }, environment);
+  const enrollment = read("../src/lib/reiki-master-enrollment.ts", shared);
+  const admission = read("../src/lib/reiki-master-admission.ts", { ...shared, "@/lib/reiki-master-enrollment": enrollment });
   const inherited = { ...shared, "@/lib/reiki-master-enrollment": enrollment, "@/lib/reiki-master-admission": admission };
-  const selfService = loadModule("../src/lib/reiki-master-self-service.ts", inherited, environment);
-  const care = loadModule("../src/lib/reiki-master-payment-care.ts", inherited, environment);
-  const operations = loadModule("../src/lib/reiki-master-bridge-operations.ts", shared, environment);
-  const bridgeAgreement = loadModule("../src/lib/reiki-master-bridge-agreement.ts", shared, environment);
-  const bridge = loadModule("../src/lib/reiki-master-bridge.ts", { ...inherited, "@/lib/reiki-master-bridge-agreement": bridgeAgreement, "@/lib/reiki-master-checkout": { reikiMasterCheckoutOrigin: value => new URL(value).origin } }, environment);
+  const selfService = read("../src/lib/reiki-master-self-service.ts", inherited);
+  const care = read("../src/lib/reiki-master-payment-care.ts", inherited);
+  const operations = read("../src/lib/reiki-master-bridge-operations.ts", shared);
+  const bridgeAgreement = read("../src/lib/reiki-master-bridge-agreement.ts", shared);
+  const bridge = read("../src/lib/reiki-master-bridge.ts", { ...inherited, "@/lib/reiki-master-bridge-agreement": bridgeAgreement, "@/lib/reiki-master-checkout": { reikiMasterCheckoutOrigin: value => new URL(value).origin } });
   return { enrollment, admission, selfService, care, operations, bridge };
 }
 
-test("actual Master gates remain closed by default with all production approvals false", () => {
+const approvedGroups = [
+  ["reiki-master-enrollment.ts", "enrollment", "REIKI_MASTER_CHECKOUT_REVIEW", "isReikiMasterCheckoutApproved"],
+  ["reiki-master-admission.ts", "admission", "REIKI_MASTER_ADMISSION_REVIEW", "isReikiMasterAdmissionApproved"],
+  ["reiki-master-self-service.ts", "selfService", "REIKI_MASTER_SELF_SERVICE_REVIEW", "isReikiMasterSelfServiceApproved"],
+  ["reiki-master-payment-care.ts", "care", "REIKI_MASTER_PAYMENT_CARE_REVIEW", "isReikiMasterPaymentCareApproved"],
+  ["reiki-master-bridge.ts", "bridge", "REIKI_MASTER_BRIDGE_REVIEW", "isReikiMasterBridgeApproved"],
+];
+test("approved release enables Master and group Bridge while private, recorded and owner operations remain closed", () => {
   const tree = gateTree({});
-  assert.equal(tree.enrollment.isReikiMasterCheckoutApproved(), false);
-  assert.equal(tree.admission.isReikiMasterAdmissionApproved(), false);
-  assert.equal(tree.selfService.isReikiMasterSelfServiceApproved(), false);
-  assert.equal(tree.bridge.isReikiMasterBridgeApproved(), false);
-  assert.equal(tree.care.isReikiMasterPaymentCareApproved(), false);
-  assert.match(tree.care.REIKI_MASTER_PAYMENT_PORTAL_CONFIGURATION_ID, /^bpc_[A-Za-z0-9_]+$/);
+  for (const [, key, , predicate] of approvedGroups) assert.equal(tree[key][predicate](), true);
+  assert.equal(tree.bridge.isReikiMasterBridgeOptionApproved("group"), true);
+  assert.equal(tree.bridge.isReikiMasterBridgeOptionApproved("private"), false);
+  assert.equal(tree.bridge.isReikiMasterBridgeOptionApproved("recorded"), false);
+  assert.equal(tree.operations.isReikiMasterBridgeOperationsApproved(true), false);
   assert.equal(tree.care.getReikiMasterPaymentPortalConfigurationId(), tree.care.REIKI_MASTER_PAYMENT_PORTAL_CONFIGURATION_ID);
-  for (const review of [tree.enrollment.REIKI_MASTER_CHECKOUT_REVIEW, tree.admission.REIKI_MASTER_ADMISSION_REVIEW, tree.selfService.REIKI_MASTER_SELF_SERVICE_REVIEW, tree.bridge.REIKI_MASTER_BRIDGE_REVIEW, tree.care.REIKI_MASTER_PAYMENT_CARE_REVIEW, tree.operations.REIKI_MASTER_BRIDGE_OPERATIONS_REVIEW]) assert.ok(Object.values(review).every(value => value === false));
+});
+test("each individual approval remains an effective gate in the approved release", () => {
+  const approved = gateTree({});
+  for (const [filename, key, constant, predicate] of approvedGroups) for (const [field, value] of Object.entries(approved[key][constant])) {
+    if (!value) continue;
+    const controlled = gateTree({}, { file: `../src/lib/${filename}`, field });
+    assert.equal(controlled[key][predicate](), false, `${filename}:${field}`);
+  }
+});
+test("invalid explicit local test contexts cannot inherit production approval or use the live payment portal", () => {
+  for (const overrides of [{ NEXT_PUBLIC_SITE_URL: "https://bethelightness.com" }, { NEXT_PUBLIC_SUPABASE_URL: "https://gsdnogcziofykbwqteli.supabase.co" }, { VERCEL: "1" }]) {
+    const tree = gateTree(settings(overrides));
+    for (const [, key, , predicate] of approvedGroups) assert.equal(tree[key][predicate](), false);
+  }
+  const missingPortal = gateTree(settings());
+  assert.throws(() => missingPortal.care.getReikiMasterPaymentPortalConfigurationId(), /test payment portal/);
 });
 
 test("actual local gate wiring opens only test operations and requires a portal configuration for installments", () => {

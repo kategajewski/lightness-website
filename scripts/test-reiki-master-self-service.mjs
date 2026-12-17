@@ -36,7 +36,7 @@ function harness(overrides = {}) {
   return { calls, process };
 }
 
-test("new certificate workflow is closed before parsing a file or contacting storage", async () => {
+test("a disabled admission dependency stops the certificate workflow before parsing or storage", async () => {
   assert.equal(pure.isReikiMasterSelfServiceApproved(), false); assert.equal(server.isReikiMasterSelfServiceConfigured(), false);
   const h = harness({ approved: () => false }); await assert.rejects(h.process({ get() { assert.fail("parsed closed form"); } }), error => error.issue === "application_unavailable");
   assert.equal(h.calls.uploaded.length, 0); assert.equal(h.calls.submitted.length, 0);

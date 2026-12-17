@@ -6,7 +6,7 @@
 .navigation button { display: flex; gap: .8rem; text-align: left; align-items: center; padding: .9rem .75rem; border: 1px solid transparent; border-radius: 8px; min-height: 48px; color: var(--color-cream); font-size: .95rem; line-height: 1.45; cursor: pointer; }
 .navigation button span { font-family: var(--font-lightness-brand), Georgia, serif; font-size: .875rem; letter-spacing: .08em; color: inherit; }
 .navigation button:hover { background: color-mix(in srgb, var(--color-cream) 10%, var(--color-forest)); }
-.navigation button[aria-current="step"] { border-color: var(--color-gold); background: var(--color-rose); color: var(--color-ink); font-weight: 600; }
+.navigation button[aria-current="step"] { border-color: var(--color-gold); background: var(--color-button); color: var(--color-ink); font-weight: 600; }
 .review button:focus-visible, .review select:focus-visible, .review input:focus-visible, .review summary:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 4px; }
 .navigation button:focus-visible { outline-color: var(--color-gold); }
 .workspace { min-width: 0; }

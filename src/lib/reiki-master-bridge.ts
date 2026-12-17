@@ -6,15 +6,15 @@ import { reikiMasterCheckoutOrigin } from "@/lib/reiki-master-checkout";
 import { reikiMasterBridgeAgreement } from "@/lib/reiki-master-bridge-agreement";
 import { isReikiMasterLocalTestApproved } from "@/lib/reiki-master-local-test";
 
-// Independent Bridge release gates. These are not approvals or environment
-// switches and remain false until the whole separate purchase path is reviewed.
+// Only the reviewed live group Bridge path is approved for this release.
+// Private and recorded Placement arrangements remain independently closed.
 export const REIKI_MASTER_BRIDGE_REVIEW = {
-  groupWorkflowApproved: false,
+  groupWorkflowApproved: true,
   formalPlacementArrangementsApproved: false,
   privateAppointmentWorkflowApproved: false,
-  messagingApproved: false,
-  webhookAndDeliveryReady: false,
-  checkoutEnabled: false,
+  messagingApproved: true,
+  webhookAndDeliveryReady: true,
+  checkoutEnabled: true,
 } as const;
 
 export function isReikiMasterBridgeApproved() {

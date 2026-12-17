@@ -115,8 +115,8 @@
 .small { color: var(--color-forest, #23403a); font-size: .88rem; }
 .hero .eyebrow, .hero .body, .hero .small, .mentor .eyebrow, .mentor p:not(.eyebrow) { color: var(--color-cream, #f5eee3); }
 .actions { flex-direction: row; align-items: center; gap: .75rem; margin: 2rem 0 1rem; }
-.actions > a, .mentor a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: fit-content; max-width: 100%; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid var(--color-rose, #e2ae9c); border-radius: 10px; background: var(--color-rose, #e2ae9c); color: var(--color-ink, #1f1c19); font-family: var(--font-lightness-sans), Arial, sans-serif; font-size: .9rem; font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none; }
-.actions > a:hover, .mentor a:hover { background: var(--color-blush, #f2ddd3); border-color: var(--color-blush, #f2ddd3); }
+.actions > a, .mentor a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: fit-content; max-width: 100%; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid var(--color-button, #f2ddd3); border-radius: 10px; background: var(--color-button, #f2ddd3); color: var(--color-ink, #1f1c19); font-family: var(--font-lightness-sans), Arial, sans-serif; font-size: .9rem; font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none; }
+.actions > a:hover, .mentor a:hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
 .textLink { color: var(--color-forest, #23403a); font-size: .95rem; }
 .heroImage, .mentorImage { position: relative; width: 100%; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border: 2px solid var(--color-gold, #c9a24a); border-radius: 999px 999px 0 0; background: var(--color-forest, #23403a); }
 .imageCaption { padding: 3.5rem 1rem 1.25rem; color: var(--color-cream, #f5eee3); font-family: var(--font-lightness-brand), Georgia, serif; letter-spacing: .1em; background: linear-gradient(transparent, #23403af5); }
@@ -180,4 +180,15 @@
   .inclusions { grid-template-columns: minmax(0, 1fr); }
   .journey { padding: 1.5rem 0; }
   .tuition article { padding: 1.5rem; }
+}
+
+/* A shared gold signature behind the program portrait. */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.heroMotif { position: absolute; z-index: 0; top: -7rem; right: -10rem; width: clamp(34rem, 58vw, 52rem); height: auto; max-width: none; color: var(--color-gold); opacity: .72; pointer-events: none; }
+.hero > div, .heroImage { position: relative; z-index: 1; }
+@media (max-width: 800px) {
+  .heroMotif { top: auto; right: -9rem; bottom: -1.5rem; width: 40rem; opacity: .65; }
+}
+@media (max-width: 420px) {
+  .heroMotif { right: -6.5rem; bottom: 6rem; width: 28rem; }
 }

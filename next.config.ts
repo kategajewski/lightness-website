@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     "/api/reiki-master/webhook": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
     "/api/reiki-master/bridge-webhook": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
     "/api/reiki-master/bridge": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
+    "/api/reiki-master/agreement/pdf": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
+    "/api/reiki-master/agreement/sample": ["./public/fonts/intake/*.ttf", "./public/homepage-images/hand-logo.png"],
     "/library/reiki-rising-fall-2026/materials/*": [
       "./src/content/reiki-rising-fall-2026/*.pdf",
     ],

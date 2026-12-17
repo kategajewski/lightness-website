@@ -50,15 +50,15 @@ function harness(approved = true, administrator = async () => "kate@example.test
   return { service, calls };
 }
 function input(overrides = {}) {
-  return { token, paymentOption: "plan-6", agreementVersion: terms.reikiMasterEnrollmentTerms.version,
-    agreementFullName: "Student Example", quotedPricePhase: "early_bird", quotedTotalCents: 229700, acknowledgments, stripeLivemode: false, ...overrides };
+  return { agreementAddress: { line1: "123 Example Road", line2: "", city: "Patchogue", region: "NY", postalCode: "11772", country: "United States" }, agreementDraftId: "55555555-5555-4555-8555-555555555555", selectedAgreementHash: "b".repeat(64), electronicDeliveryConsent: true, agreementPdfAccessConfirmed: true, token, paymentOption: "plan-6", agreementVersion: terms.reikiMasterEnrollmentTerms.version,
+    agreementFullName: "Student Example", quotedPricePhase: "early_bird", quotedTotalCents: 219700, acknowledgments, stripeLivemode: false, ...overrides };
 }
 
-test("production admission flags remain closed before authentication or storage", async () => {
-  assert.equal(admission.isReikiMasterAdmissionApproved(), false);
-  assert.ok(Object.values(admission.REIKI_MASTER_ADMISSION_REVIEW).every((value) => value === false));
-  assert.equal(await server.loadReikiMasterInvitation(token), null);
-  await assert.rejects(server.issueReikiMasterInvitation(reviewId), /pending review/);
+test("approved admission still rejects an unconfigured store and injected closed workflow", async () => {
+  assert.equal(admission.isReikiMasterAdmissionApproved(), true);
+  assert.ok(Object.values(admission.REIKI_MASTER_ADMISSION_REVIEW).every((value) => value === true));
+  await assert.rejects(server.loadReikiMasterInvitation(token), /storage is unavailable/);
+  await assert.rejects(server.issueReikiMasterInvitation(reviewId), /administration is unavailable/);
   const h = harness(false, async () => { throw new Error("Unexpected admin lookup"); });
   await assert.rejects(h.service.createReikiMasterCheckoutHold(input()), /pending review/);
   assert.equal(h.calls.length, 0);
@@ -106,11 +106,11 @@ test("checkout requires every explicit acknowledgment, current terms and a bound
 test("hold quotes and agreement evidence are derived on the server", async () => {
   const h = harness(); await h.service.createReikiMasterCheckoutHold(input({ amount: 1, total: 1 }));
   const call = h.calls.find((item) => item.name === "create_reiki_master_checkout_hold");
-  assert.equal(call.input.total_tuition_cents, 229700);
-  assert.equal(call.input.initial_paid_cents, 38283);
+  assert.equal(call.input.total_tuition_cents, 219700);
+  assert.equal(call.input.initial_paid_cents, 36617);
   assert.equal(call.input.review_id, reviewId);
   assert.equal(call.input.agreement_full_name, "Student Example");
-  assert.equal(call.input.ack_price_phase, "early_bird"); assert.equal(call.input.ack_total_cents, 229700);
+  assert.equal(call.input.ack_price_phase, "early_bird"); assert.equal(call.input.ack_total_cents, 219700);
   assert.equal(call.input.agreement_hash, crypto.createHash("sha256").update(call.input.agreement_document, "utf8").digest("hex"));
   assert.equal(call.input.agreement_document, JSON.stringify(terms.reikiMasterEnrollmentTerms));
   assert.ok(!JSON.stringify(call).includes(token));

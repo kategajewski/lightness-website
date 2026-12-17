@@ -7,6 +7,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { reikiMasterEnrollmentTerms } from "@/lib/reiki-master-enrollment-terms";
 import { quoteReikiMasterTuition, REIKI_MASTER_COHORT_ID, type ReikiMasterBridgeRequirement, type ReikiMasterPaymentOption } from "@/lib/reiki-master-enrollment";
 import { reikiMasterProgram } from "@/lib/reiki-master-program";
+import type { ReikiMasterAgreementAddress } from "@/lib/reiki-master-selected-agreement";
 import { hasAllReikiMasterAcknowledgments, isReikiMasterAdmissionApproved, isReikiMasterInvitationToken, type ReikiMasterAcknowledgments, type ReikiMasterAdmissionMethod, type ReikiMasterCheckoutHold, type ReikiMasterInvitation } from "@/lib/reiki-master-admission";
 
 export function hashReikiMasterInvitationToken(token: string) {
@@ -100,7 +101,7 @@ export function createReikiMasterAdmissionService(dependencies: AdmissionDepende
     },
     // Master enrollment depends on reviewed Reiki eligibility and accepted terms,
     // not on purchasing or completing the optional Bridge Training.
-    async createReikiMasterCheckoutHold(input: { token: string; paymentOption: ReikiMasterPaymentOption; agreementVersion: string; agreementFullName: string; quotedPricePhase: "early_bird" | "regular"; quotedTotalCents: number; acknowledgments: ReikiMasterAcknowledgments; stripeLivemode: boolean; requestId?: string }): Promise<ReikiMasterCheckoutHold> {
+    async createReikiMasterCheckoutHold(input: { token: string; paymentOption: ReikiMasterPaymentOption; agreementVersion: string; agreementFullName: string; agreementAddress: ReikiMasterAgreementAddress; agreementDraftId: string; selectedAgreementHash: string; electronicDeliveryConsent: boolean; agreementPdfAccessConfirmed: boolean; quotedPricePhase: "early_bird" | "regular"; quotedTotalCents: number; acknowledgments: ReikiMasterAcknowledgments; stripeLivemode: boolean; requestId?: string }): Promise<ReikiMasterCheckoutHold> {
       requireApproved();
       const invitation = await loadReikiMasterInvitation(input.token);
       if (!invitation || invitation.alreadyEnrolled) throw new Error("A current approved enrollment invitation is required");
@@ -109,6 +110,8 @@ export function createReikiMasterAdmissionService(dependencies: AdmissionDepende
       if (!["early_bird", "regular"].includes(input.quotedPricePhase) || !Number.isSafeInteger(input.quotedTotalCents) || input.quotedTotalCents <= 0) throw new Error("Review the displayed tuition before continuing");
       const fullName = input.agreementFullName.trim();
       if (fullName.length < 2 || fullName.length > 160) throw new Error("Please enter your full name for the enrollment agreement");
+      if (!/^[a-f0-9]{64}$/.test(input.selectedAgreementHash) || !input.agreementAddress || !input.electronicDeliveryConsent || !input.agreementPdfAccessConfirmed) throw new Error("Prepare and open the selected agreement and confirm electronic delivery");
+      uuid(input.agreementDraftId);
       const agreement = getReikiMasterAgreementSnapshot();
       if (input.agreementVersion !== agreement.version) throw new Error("The enrollment agreement changed. Please review the current version");
       const quote = quoteReikiMasterTuition(input.paymentOption, dependencies.now());
@@ -118,6 +121,9 @@ export function createReikiMasterAdmissionService(dependencies: AdmissionDepende
         total_tuition_cents: quote.totalCents, initial_paid_cents: quote.initialPaymentCents, stripe_livemode: input.stripeLivemode,
         agreement_version: agreement.version, agreement_hash: agreement.hash, agreement_document: agreement.document,
         agreement_full_name: fullName,
+        agreement_draft_id: input.agreementDraftId, selected_agreement_hash: input.selectedAgreementHash,
+        agreement_address: input.agreementAddress, electronic_delivery_consent: input.electronicDeliveryConsent === true,
+        agreement_pdf_access_confirmed: input.agreementPdfAccessConfirmed === true,
         ack_price_phase: input.quotedPricePhase, ack_total_cents: input.quotedTotalCents,
         acknowledgments: input.acknowledgments,
       })) as unknown as ReikiMasterCheckoutHold;

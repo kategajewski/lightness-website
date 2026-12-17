@@ -43,9 +43,9 @@ function harness(options = {}) {
   return { service, calls };
 }
 
-test("production payment-care gate stays closed before invoice parsing, storage or delivery", async () => {
+test("a disabled admission dependency closes payment care before parsing, storage or delivery", async () => {
   assert.equal(care.isReikiMasterPaymentCareApproved(), false);
-  assert.ok(Object.values(care.REIKI_MASTER_PAYMENT_CARE_REVIEW).every((flag) => flag === false));
+  assert.ok(Object.values(care.REIKI_MASTER_PAYMENT_CARE_REVIEW).every((flag) => flag === true));
   const h = harness({ approved: false });
   assert.equal((await h.service.processReikiMasterInvoiceEvent(null)).status, "closed");
   await assert.rejects(server.registerReikiMasterPaymentPlan({ enrollmentId: randomUUID(), subscriptionId: "sub_test", customerId: "cus_test", stripeLivemode: false }), /pending review/);

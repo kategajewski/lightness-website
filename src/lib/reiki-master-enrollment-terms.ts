@@ -1,9 +1,10 @@
-// Kate's proposed December 2 terms. This is a review draft, not an accepted
-// agreement, compliance determination or instruction to enable payments.
+// Owner-confirmed founding-cohort terms. Their status records Kate's decisions,
+// not legal clearance or an instruction to enable checkout.
 export const reikiMasterEnrollmentTerms = {
-  version: "2026-12-03-proposed-5",
-  status: "proposed_pending_approval_and_legal_review",
+  version: "2026-12-16-final-1",
+  status: "owner_approved",
   operator: "Be The Lightness Inc.",
+  operatorAddress: "98 Medford Ave, Patchogue, NY 11772, United States",
   refundDays: 14,
   missedPaymentGraceDays: 7,
   privateSessionCancellationHours: 24,
@@ -49,7 +50,17 @@ export const reikiMasterEnrollmentTerms = {
       paragraphs: [
         "Payment plans are installments toward the full program tuition rather than cancel-anytime memberships.",
         "Students selecting a payment plan agree to complete all scheduled payments, including installments scheduled after the conclusion of the program.",
+        "The selected payment plan has a fixed total and an agreed schedule of four, six or eight monthly payments. The plan ends after its final scheduled payment and does not renew.",
+        "No additional discretionary discount or tuition refund is offered solely for paying earlier. Any right to pay early or receive a credit or refund required by applicable law remains protected.",
         "Voluntary withdrawal does not automatically release the student from their remaining financial commitment, subject to applicable law and the agreed enrollment terms.",
+      ],
+    },
+    {
+      title: "Your agreement and electronic records",
+      paragraphs: [
+        "You can download your complete prepared agreement and selected payment disclosure before accepting. Preparing or downloading a document does not accept an agreement, reserve a place or collect payment.",
+        "Electronic delivery covers this enrollment's agreement, financial disclosures, payment schedules and confirmations. You need an email address, a browser that supports this enrollment form and a PDF viewer that lets you open, save or print these records. Open the prepared PDF before continuing and retain a copy. You may request a paper copy at no charge, update your contact details or withdraw consent for future electronic delivery by emailing kate@bethelightness.com or writing to Be The Lightness Inc., 98 Medford Ave, Patchogue, NY 11772. Withdrawing consent does not by itself cancel enrollment or your payment obligation.",
+        "Before continuing to secure payment, you confirm that you opened the PDF, can save or print it and consent to receive these records electronically and sign the agreement electronically. Your accepted document and the confirmed billing schedule are retained separately from the earlier estimated dates. You receive a copy following verified payment.",
       ],
     },
     {

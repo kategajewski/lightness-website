@@ -32,13 +32,6 @@ export const reikiMasterPracticeRequirements: readonly ReikiMasterPracticeRequir
     description: "Complete and document at least 30 minutes per distance Reiki session.",
   },
   {
-    key: "aura-clearing-balancing",
-    label: "Aura Clearing practice sessions",
-    count: 2,
-    minimumMinutes: null,
-    description: "Complete and document two Aura Clearing practice sessions.",
-  },
-  {
     key: "experience-facilitation",
     label: "Practice facilitating a Holy Fire® Experience",
     count: 1,

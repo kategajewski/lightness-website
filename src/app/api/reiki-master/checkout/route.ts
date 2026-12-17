@@ -4,6 +4,7 @@ import { hasValidTurnstileToken, isLikelyAutomatedSubmission } from "@/lib/form-
 import { isReikiMasterCheckoutApproved } from "@/lib/reiki-master-enrollment";
 import { isReikiMasterRequestOrigin, parseReikiMasterCheckoutRequest } from "@/lib/reiki-master-checkout";
 import { createReikiMasterCheckout } from "@/lib/reiki-master-checkout-server";
+import { readReikiMasterAgreementForm } from "@/lib/reiki-master-agreement-http";
 
 function paymentHelp(issue: "enrollment_unavailable" | "invitation_required" | "security_check" | "quote_changed" | "payment_unavailable") {
   const target = new URL("/reiki-master-program/payment-help", env.siteUrl);
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   if (!isReikiMasterCheckoutApproved()) return paymentHelp("enrollment_unavailable");
   if (!isReikiMasterRequestOrigin(request, env.siteUrl)) return paymentHelp("invitation_required");
   try {
-    const form = await request.formData();
+    const form = await readReikiMasterAgreementForm(request, env.siteUrl);
     if (isLikelyAutomatedSubmission(form) || !(await hasValidTurnstileToken(form, "reiki_master_checkout"))) return paymentHelp("security_check");
     const result = await createReikiMasterCheckout(parseReikiMasterCheckoutRequest(form));
     if (result.status !== "ready") return paymentHelp("enrollment_unavailable");

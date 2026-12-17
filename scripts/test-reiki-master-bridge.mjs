@@ -54,9 +54,11 @@ function checkoutHarness(overrides = {}) {
   return { calls, process: server.createReikiMasterBridgeProcessor(dependencies) };
 }
 
-test("all independent Bridge gates remain false and closed processing has no side effects", async () => {
+test("group approval retains private and recorded restrictions and disabled admission stops side effects", async () => {
   assert.equal(bridge.isReikiMasterBridgeApproved(), false);
-  assert.ok(Object.values(bridge.REIKI_MASTER_BRIDGE_REVIEW).every((value) => value === false));
+  assert.equal(bridge.REIKI_MASTER_BRIDGE_REVIEW.groupWorkflowApproved, true);
+  assert.equal(bridge.REIKI_MASTER_BRIDGE_REVIEW.formalPlacementArrangementsApproved, false);
+  assert.equal(bridge.REIKI_MASTER_BRIDGE_REVIEW.privateAppointmentWorkflowApproved, false);
   assert.equal((await server.createReikiMasterBridgeCheckout(input)).status, "closed");
   const harness = checkoutHarness({ approved: () => false });
   assert.equal((await harness.process(input)).status, "closed");

@@ -50,6 +50,7 @@ const entitlement = (slug, status = "active") => ({
 const curriculumData = load("../src/lib/reiki-master-curriculum.ts", {});
 const programData = load("../src/lib/reiki-master-program.ts", {});
 const practiceData = load("../src/lib/reiki-master-practice.ts", {});
+const brandMotif = load("../src/components/brand-motif.tsx", {});
 const studentHome = load("../src/components/reiki-master-student-home.tsx", {
   "@/components/reiki-master-class-calendar": { ReikiMasterClassCalendar: function ReikiMasterClassCalendar() {} },
   "next/link": { default: function Link() {} },
@@ -92,6 +93,7 @@ function descendantText(element) {
 
 test("public overview does not load the private syllabus or expose practice assignments", () => {
   const page = load("../src/app/reiki-master-program/page.tsx", {
+    "@/components/brand-motif": brandMotif,
     "next/image": { default: function Image() {} },
     "next/link": { default: function Link() {} },
     "@/lib/seo": { createPageMetadata: (value) => value },

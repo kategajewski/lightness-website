@@ -140,8 +140,9 @@ export const reikiMasterCurriculum: readonly ReikiMasterWeek[] = [
       "Individual feedback",
       "Questions and troubleshooting"
     ],
-    "assignment": [
-      "Practice Aura Clearing with yourself or a consenting practice partner and document eligible practice toward the two-session requirement."
+    "assignment": [],
+    "optionalPractice": [
+      "You may practice Aura Clearing with yourself or a consenting practice partner. This is optional practice, not a practice-log or certification requirement."
     ],
     "independentExchange": false
   },

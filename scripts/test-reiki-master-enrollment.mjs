@@ -40,7 +40,7 @@ test("all payment choices use server-derived founding tuition and exact installm
   assert.equal(rules.quoteReikiMasterTuition("full", early).totalCents, 199700);
   assert.equal(rules.quoteReikiMasterTuition("full", regular).totalCents, 219700);
   for (const option of ["plan-4", "plan-6", "plan-8"]) {
-    for (const [clock, total] of [[early, 229700], [regular, 249700]]) {
+    for (const [clock, total] of [[early, 219700], [regular, 239700]]) {
       const quote = rules.quoteReikiMasterTuition(option, clock);
       assert.equal(quote.paymentsCents.reduce((sum, cents) => sum + cents, 0), total);
       assert.equal(quote.totalCents, total);
@@ -51,14 +51,14 @@ test("all payment choices use server-derived founding tuition and exact installm
   assert.throws(() => rules.quoteReikiMasterTuition("full", new Date("2027-01-28T05:00:00Z")));
 });
 
-test("capacity/deadline rules remain fail-closed without approved terms and verified capacity", () => {
+test("approved checkout still enforces verified capacity and the enrollment deadline", () => {
   const early = new Date("2027-01-01T12:00:00Z");
   assert.equal(rules.getReikiMasterEnrollmentState(early).remainingSeats, null);
-  assert.equal(rules.getReikiMasterEnrollmentState(early, 0).enrollmentOpen, false);
+  assert.equal(rules.getReikiMasterEnrollmentState(early, 0).enrollmentOpen, true);
   assert.equal(rules.getReikiMasterEnrollmentState(early, 12).reason, "capacity");
   assert.equal(rules.getReikiMasterEnrollmentState(early, 13).remainingSeats, 0);
   assert.equal(rules.getReikiMasterEnrollmentState(new Date("2027-01-28T05:00:00Z"), 0).reason, "deadline");
-  assert.equal(rules.isReikiMasterCheckoutApproved(), false);
+  assert.equal(rules.isReikiMasterCheckoutApproved(), true);
   assert.throws(() => rules.getReikiMasterEnrollmentState(early, -1));
 });
 
@@ -94,8 +94,8 @@ function session(option = "full", phase = "early_bird") {
   };
 }
 
-test("production and injected closed processors stop before Stripe or database access", async () => {
-  assert.equal((await server.confirmReikiMasterEnrollment("anything")).status, "closed");
+test("malformed production references and an injected closed processor stop before external access", async () => {
+  await assert.rejects(server.confirmReikiMasterEnrollment("anything"), /Invalid checkout session reference/);
   const process = server.createReikiMasterEnrollmentProcessor({ checkoutApproved: () => false, retrieveCheckout: forbidden, allocate: forbidden });
   assert.equal((await process("anything")).status, "closed");
 });

@@ -17,7 +17,7 @@ function load(path) {
 const practice = load("../src/lib/reiki-master-practice.ts");
 const curriculum = load("../src/lib/reiki-master-curriculum.ts");
 
-test("practice policy preserves all six approved categories without inventing durations", () => {
+test("practice policy preserves the five approved categories without inventing durations", () => {
   const actual = Object.fromEntries(practice.reikiMasterPracticeRequirements.map((item) => [
     item.key, [item.count, item.minimumMinutes],
   ]));
@@ -25,7 +25,6 @@ test("practice policy preserves all six approved categories without inventing du
     "self-reiki": [18, 20],
     "reiki-for-others": [6, 45],
     "distance-reiki": [4, 30],
-    "aura-clearing-balancing": [2, null],
     "experience-facilitation": [1, null],
     "independent-exchange": [1, null],
   }));
@@ -43,8 +42,11 @@ test("gridwork and moving meditation remain educational and explicitly optional 
   assert.ok(!practice.reikiMasterPracticeRequirements.some((item) => /Grid|Meditation/.test(item.label)));
 });
 
-test("Aura Clearing remains one practice category and one unified teaching", () => {
+test("Aura Clearing remains an optional practice and one unified teaching", () => {
   const week = curriculum.reikiMasterCurriculum.find((item) => item.number === 6);
+  assert.ok(!practice.reikiMasterPracticeRequirements.some((item) => /aura/i.test(item.key)));
+  assert.equal(week.assignment.length, 0);
+  assert.match(week.optionalPractice.join(" "), /optional practice, not a practice-log or certification requirement/);
   assert.ok(week.prerecorded.some((item) => item.includes("Aura Clearing")));
   assert.ok(!JSON.stringify([practice.reikiMasterPracticeRequirements, curriculum.reikiMasterCurriculum, curriculum.reikiMasterBonusLibrary]).includes("Aura Balancing"));
   assert.ok(!week.prerecorded.join(" ").includes("not included in the traditional training manual"));

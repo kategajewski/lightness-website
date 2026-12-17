@@ -11,9 +11,9 @@ import { REIKI_MASTER_MESSAGE_DELIVERY_APPROVED } from "@/lib/reiki-master-deliv
 import { isReikiMasterPaymentCareApproved } from "@/lib/reiki-master-payment-care";
 import { isReikiMasterLocalTestApproved } from "@/lib/reiki-master-local-test";
 
-// Intentionally unset until the Stripe account/environment and sandbox journey
-// have been verified. Credentials alone cannot select or enable a money mode.
-export const REIKI_MASTER_STRIPE_EXPECTED_MODE: "test" | "live" | null = null;
+// The approved release uses the verified live Stripe account. Runtime credentials
+// must still match this explicit mode; credentials alone never enable checkout.
+export const REIKI_MASTER_STRIPE_EXPECTED_MODE: "test" | "live" | null = "live";
 export type ReikiMasterCheckoutInput = ReturnType<typeof parseReikiMasterCheckoutRequest>;
 type CheckoutSessionResult = { id: string; url?: string | null; livemode: boolean; expires_at: number; status?: string | null };
 
@@ -42,6 +42,7 @@ export function createReikiMasterCheckoutProcessor(dependencies: ReikiMasterChec
     // These submitted values only record what the student saw and acknowledged.
     // They never determine the charge, which comes from the server-held quote.
     if (hold.price_phase !== input.quotedPricePhase || hold.total_tuition_cents !== input.quotedTotalCents) throw new Error("Displayed tuition changed; review the current quote");
+    if (!/^[a-f0-9]{64}$/.test(input.selectedAgreementHash) || hold.selected_agreement_hash !== input.selectedAgreementHash) throw new Error("The selected agreement changed. Prepare and open it again.");
     if (hold.checkout_session_id) {
       const existing = await dependencies.retrieveSession(hold.checkout_session_id);
       const url = existing.url ? new URL(existing.url) : null;

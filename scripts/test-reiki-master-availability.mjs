@@ -53,6 +53,10 @@ const enrollment = load("../src/lib/reiki-master-enrollment.ts", {
   "@/lib/reiki-master-local-test": { isReikiMasterLocalTestApproved: () => false },
 });
 const terms = load("../src/lib/reiki-master-enrollment-terms.ts");
+const selectedAgreement = load("../src/lib/reiki-master-selected-agreement.ts", {
+  "@/lib/reiki-master-enrollment": enrollment,
+  "@/lib/reiki-master-program": program,
+});
 const early = new Date("2027-01-04T17:00:00.000Z");
 const regular = new Date("2027-01-11T05:00:00.000Z");
 const cutoff = new Date("2027-01-28T05:00:00.000Z");
@@ -69,6 +73,7 @@ function sales(options) {
   const page = load("../src/app/reiki-master-program/page.tsx", {
     ...availability(options),
     "next/image": { default: Image }, "next/link": { default: Link },
+    "@/components/brand-motif": { FlowerOfLife: () => null },
     "@/lib/seo": { createPageMetadata: value => value },
     "./page.module.css": { default: {} },
   });
@@ -90,12 +95,18 @@ function inquire(options) {
 }
 
 function form({ selected = "full", ...props } = {}) {
+  let stateCalls = 0;
   const formModule = load("../src/components/reiki-master-enrollment-form.tsx", {
-    react: { useState: () => [selected, () => {}] },
+    react: {
+      useState: initial => [stateCalls++ === 0 ? selected : typeof initial === "function" ? initial() : initial, () => {}],
+      useRef: initial => ({ current: initial }),
+      useEffect() {},
+    },
     "@/components/form-security-fields": { FormSecurityFields: SecurityFields },
     "@/lib/reiki-master-enrollment-terms": { reikiMasterEnrollmentTerms: terms.reikiMasterEnrollmentTerms },
     "@/lib/reiki-master-enrollment": enrollment,
     "@/lib/reiki-master-program": program,
+    "@/lib/reiki-master-selected-agreement": selectedAgreement,
   });
   const tree = formModule.ReikiMasterEnrollmentForm({
     invitationToken: "A".repeat(43), email: "student@example.test", name: "Alex",
@@ -133,11 +144,13 @@ test("approved monthly plans expose all existing prices without changing paid-in
   const earlyPage = sales({ configured: true, installments: true });
   assert.ok(earlyPage.html.includes("Monthly payment options"));
   assert.ok(earlyPage.nodes.some(node => node.type === "table"));
-  for (const amount of ["$1,997", "$2,197", "$2,297", "$2,497"]) assert.ok(earlyPage.html.includes(amount), amount);
+  for (const amount of ["$1,997", "$2,197", "$2,397"]) assert.ok(earlyPage.html.includes(amount), amount);
+  for (const superseded of ["$2,297", "$2,497"]) assert.ok(!earlyPage.html.includes(superseded), superseded);
   for (const count of [4, 6, 8]) assert.match(earlyPage.html, new RegExp(`${count} monthly`));
   const regularPage = sales({ configured: true, installments: true, now: regular });
-  assert.ok(!regularPage.html.includes("$1,997")); assert.ok(!regularPage.html.includes("$2,297"));
-  assert.ok(regularPage.html.includes("$2,197")); assert.ok(regularPage.html.includes("$2,497"));
+  assert.ok(!regularPage.html.includes("$1,997"));
+  for (const superseded of ["$2,297", "$2,497"]) assert.ok(!regularPage.html.includes(superseded), superseded);
+  assert.ok(regularPage.html.includes("$2,197")); assert.ok(regularPage.html.includes("$2,397"));
 });
 
 test("the real enrollment cutoff overrides otherwise configured sales availability", () => {
@@ -156,9 +169,10 @@ test("certificate-page sidebar advertises monthly plans only when their workflow
     assert.ok(fullOnly.html.includes(now === early ? "$1,997" : "$2,197"));
     assert.equal(fullOnly.nodes.find(node => node.type === CertificateForm).props.enabled, true);
     const withPlans = inquire({ configured: true, installments: true, now });
-    assert.ok(withPlans.html.includes("$2,497"));
+    assert.ok(withPlans.html.includes("$2,397"));
     assert.ok(withPlans.html.includes("Choose 4, 6 or 8 monthly payments"));
-    if (now === early) assert.ok(withPlans.html.includes("$2,297"));
+    if (now === early) assert.ok(withPlans.html.includes("$2,197"));
+    for (const superseded of ["$2,297", "$2,497"]) assert.ok(!withPlans.html.includes(superseded), superseded);
   }
 });
 
@@ -191,7 +205,12 @@ test("actual tuition form defaults to paid in full and rejects stale hidden plan
       assert.equal(page.options[0].props.checked, true);
       assert.equal(page.quote, phase === "early_bird" ? 199700 : 219700);
       assert.equal(page.tree.props.action, "/api/reiki-master/checkout");
-      assert.equal(page.submit.props.disabled, false);
+      // Choosing tuition alone cannot bypass the prepared-document and
+      // electronic-access acknowledgments, even for paid-in-full checkout.
+      assert.equal(page.submit.props.disabled, true);
+      let prevented = false;
+      page.tree.props.onSubmit({ preventDefault() { prevented = true; } });
+      assert.equal(prevented, true);
       assert.ok(!page.html.includes('value="plan-'));
     }
   }
@@ -202,10 +221,11 @@ test("approved installment form preserves all four choices and exact six-payment
     const page = form({ phase, selected: "plan-6", installmentsAvailable: true });
     assert.deepEqual(page.options.map(node => node.props.value), ["full", "plan-4", "plan-6", "plan-8"]);
     assert.equal(page.options.find(node => node.props.checked).props.value, "plan-6");
-    assert.equal(page.quote, phase === "early_bird" ? 229700 : 249700);
+    assert.equal(page.quote, phase === "early_bird" ? 219700 : 239700);
     const quote = enrollment.quoteReikiMasterTuitionForPhase("plan-6", phase);
     assert.equal(quote.paymentsCents.reduce((sum, amount) => sum + amount, 0), page.quote);
     assert.ok(page.html.includes(program.formatReikiMasterMoney(quote.paymentsCents.at(-1))));
+    assert.equal(page.submit.props.disabled, true);
   }
 });
 

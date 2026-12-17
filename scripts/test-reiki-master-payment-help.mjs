@@ -23,6 +23,7 @@ function harness(kind, options = {}) {
     "@/lib/reiki-master-enrollment": { isReikiMasterCheckoutApproved: () => options.approved !== false },
     "@/lib/reiki-master-checkout": { isReikiMasterRequestOrigin: () => { calls.origin++; return options.origin !== false; }, parseReikiMasterCheckoutRequest: parse },
     "@/lib/reiki-master-checkout-server": { createReikiMasterCheckout: process },
+    "@/lib/reiki-master-agreement-http": { readReikiMasterAgreementForm: async request => request.formData() },
     "@/lib/reiki-master-bridge": { isReikiMasterBridgeApproved: () => options.approved !== false, parseReikiMasterBridgeRequest: parse },
     "@/lib/reiki-master-bridge-server": { createReikiMasterBridgeCheckout: process },
   });

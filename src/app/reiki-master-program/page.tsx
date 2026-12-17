@@ -225,6 +225,9 @@ export default function ReikiMasterMentorshipPage() {
           <p>Final installments are adjusted by a few cents where needed to match the exact total. Scheduled payments may continue after the program concludes. Review your selected schedule and the complete enrollment agreement before paying.</p>
         </details>}
         <p className={styles.small}>{enrollmentReady ? "Start with your certificate and training details. You will review your full tuition and all enrollment terms before continuing to secure payment." : enrollmentClosed ? "Contact Kate with questions about a future cohort. No new enrollment payment is available for this cohort." : "No enrollment payment is available while enrollment is closed. Kate can help with questions about the program."}</p>
+        <div className={styles.actions}>
+          <Link href={applicationHref} className="button-pill">{applicationLabel}</Link>
+        </div>
       </section>
 
       <section className={styles.foundingBonus} aria-labelledby="founding-bonus-title">

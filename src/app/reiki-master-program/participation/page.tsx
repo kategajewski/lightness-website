@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { ReikiMasterClassCalendar } from "@/components/reiki-master-class-calendar";
 import { createPageMetadata } from "@/lib/seo";
-import { reikiMasterBridgePolicy, reikiMasterCertificationScope, reikiMasterMilestones, reikiMasterProgram } from "@/lib/reiki-master-program";
+import { reikiMasterBridgePolicy, reikiMasterCertificationScope } from "@/lib/reiki-master-program";
 import {
   reikiMasterAccessPolicies,
   reikiMasterCertificationRequirements,
@@ -31,19 +31,6 @@ export default function ReikiMasterParticipationPage() {
       <p className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-rose-soft)] p-5 text-sm leading-relaxed">
         Begin by uploading your Reiki II certificate and answering the training questions. Then review the complete tuition options and enrollment agreement before paying. Six months of Reiki II practice by January 28, 2027 is required, with a practice-period exception for Kate’s Reiki Rising students matched to their existing record. All students must still upload their certificates, including Reiki Rising students. If you do not have a certificate or are unsure you qualify, contact Kate before paying. Optional Bridge Training has its own separate arrangements and agreement.
       </p>
-
-      <section className={sectionClass} aria-labelledby="program-dates-title">
-        <h2 id="program-dates-title" className="display-section-title">Your dates at a glance.</h2>
-        <p className="mt-4 leading-relaxed text-[var(--color-muted)]">The founding cohort has a maximum of {reikiMasterProgram.maximumStudents} students. Prerecorded teachings are released on Thursdays and live gatherings take place on Wednesdays at approximately 7–8 PM ET. The final live gathering and graduation circle is June 2, 2027.</p>
-        <dl className="mt-6 divide-y divide-[var(--color-line)]">
-          {reikiMasterMilestones.map((milestone) => (
-            <div key={milestone.title} className="grid gap-2 py-4 sm:grid-cols-2 sm:gap-6">
-              <dt className="font-bold">{milestone.title}</dt>
-              <dd className="leading-relaxed text-[var(--color-muted)]">{milestone.detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <ReikiMasterClassCalendar />
 

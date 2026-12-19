@@ -1,0 +1,166 @@
+.letter {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 16px;
+}
+
+.welcome {
+  margin: 0 0 36px;
+  padding: 0 0 32px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-forest);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.7rem);
+  line-height: 1.5;
+}
+
+.body {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.body > p {
+  margin: 0 0 26px;
+}
+
+.oracleNote {
+  margin: 32px 0;
+  padding: 22px 26px;
+  border-left: 2px solid var(--color-gold);
+  background: color-mix(in srgb, var(--color-blush) 55%, var(--color-cream));
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.oracleNote p {
+  margin: 0;
+}
+
+.oracleNote strong {
+  font-weight: 600;
+}
+
+.encouragement {
+  color: var(--color-forest);
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 1.95rem);
+  line-height: 1.5;
+}
+
+.signature {
+  margin: 36px 0 0;
+  color: var(--color-forest);
+  line-height: 1.8;
+}
+
+.signoff {
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 1.85rem;
+  font-style: italic;
+}
+
+.invitation {
+  width: 100%;
+  max-width: 860px;
+  margin: 16px auto 0;
+  padding: 44px 48px;
+  border-top: 1px solid var(--color-gold);
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.invitation h2 {
+  margin: 0 0 20px;
+}
+
+.invitation > p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 88px;
+  padding: 14px 22px;
+  border: 1px solid var(--color-rose);
+  border-radius: 10px;
+  background: var(--color-rose);
+  color: var(--color-ink);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.action:hover {
+  border-color: var(--color-blush);
+  background: var(--color-blush);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.actionTitle {
+  font-family: var(--font-lightness-display), Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.actionLabel {
+  margin-top: 5px;
+  font-size: .94rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .welcome {
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+  }
+
+  .body {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .oracleNote {
+    margin: 26px 0;
+    padding: 18px 20px;
+  }
+
+  .invitation {
+    margin-top: 0;
+    padding: 30px 24px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .action {
+    min-height: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action {
+    transition: none;
+  }
+}

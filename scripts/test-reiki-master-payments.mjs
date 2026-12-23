@@ -4,9 +4,11 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 import ts from "typescript";
+import * as jsx from "react/jsx-runtime";
+import { renderToStaticMarkup } from "react-dom/server";
 
 function load(file, dependencies = {}) {
-  const compiled = ts.transpileModule(fs.readFileSync(new URL(file, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const compiled = ts.transpileModule(fs.readFileSync(new URL(file, import.meta.url), "utf8"), { fileName: file, compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const context = { exports: {}, URL, FormData, Request, Response, Date, require(name) { if (name === "@/lib/reiki-master-local-test" && !(name in dependencies)) return { isReikiMasterLocalTestApproved: () => false, getReikiMasterLocalTestContext: () => null, assertReikiMasterLocalTestRecipient: () => undefined }; assert.ok(Object.hasOwn(dependencies, name), `Unexpected dependency: ${name}`); return dependencies[name]; } };
   vm.runInNewContext(compiled, context);
   return context.exports;
@@ -86,6 +88,37 @@ test("Checkout uses the server hold only, card payment and canonical safe return
   assert.throws(() => checkout.reikiMasterCheckoutOrigin("http://example.test"));
   assert.throws(() => checkout.reikiMasterCheckoutOrigin("https://name:password@example.test"));
   assert.equal(checkout.isReikiMasterRequestOrigin(new Request("https://example.test/api/reiki-master/checkout", { headers: { Origin: "https://evil.test" } }), "https://example.test"), false);
+});
+
+async function renderHelp(page, issue) {
+  const view = load(`../src/app/reiki-master-program/${page}/page.tsx`, {
+    "react/jsx-runtime": jsx,
+    "next/link": { default: "a" },
+    "@/components/page-shell": { PageShell: ({ description, children }) => jsx.jsxs("main", { children: [description, children] }) },
+  });
+  return renderToStaticMarkup(await view.default({ searchParams: Promise.resolve({ issue }) }));
+}
+
+test("a duplicate application directs returning students to their latest link without looping back to upload", async () => {
+  const duplicate = await renderHelp("application-help", "already_submitted");
+  assert.match(duplicate, /latest personal enrollment link in a new tab/);
+  assert.match(duplicate, /message Kate before trying again/i);
+  assert.match(duplicate, /href="\/reiki-master-program\/questions"/);
+  assert.doesNotMatch(duplicate, /\/inquire|\/checkout/);
+  assert.match(await renderHelp("application-help", "certificate_invalid"), /href="\/reiki-master-program\/inquire"/);
+});
+
+test("Stripe cancellation gives private retry guidance without asserting payment status or restarting enrollment", async () => {
+  for (const option of ["full", "plan-4", "plan-6", "plan-8"]) {
+    const params = checkout.buildReikiMasterCheckoutParameters(hold(option), "https://example.test", { version: input.agreementVersion, hash: "a".repeat(64) }, now.getTime() / 1000);
+    assert.equal(params.cancel_url, "https://example.test/reiki-master-program/payment-help?issue=checkout_cancelled");
+  }
+  const cancelled = await renderHelp("payment-help", "checkout_cancelled");
+  assert.match(cancelled, /checkout may still be open/);
+  assert.match(cancelled, /expired without payment or Kate confirms/);
+  assert.match(cancelled, /latest personal enrollment link in a new tab/);
+  assert.match(cancelled, /href="\/contact\?/);
+  assert.doesNotMatch(cancelled, /href="\/reiki-master-program|\/checkout/);
 });
 
 function checkoutHarness(overrides = {}) {

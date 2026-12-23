@@ -207,10 +207,10 @@ test("single certificate codes stay compatible and multiple codes remain stable 
   assert.equal(gift.createGiftCertificateCode(sessionId, 2), gift.createGiftCertificateCode(sessionId, 2));
 });
 
-function emailHarness() {
+function emailHarness(resend = false) {
   const messages = [];
   const giftInputs = [];
-  const env = { emailFrom: "sender@example.invalid", gmailAuthUser: "sender@example.invalid", gmailAppPassword: "synthetic-only", resendApiKey: "", contactForwardTo: "owner@example.invalid", siteUrl: "https://example.invalid" };
+  const env = { emailFrom: "sender@example.invalid", gmailAuthUser: "sender@example.invalid", gmailAppPassword: "synthetic-only", resendApiKey: resend ? "mock" : "", contactForwardTo: "owner@example.invalid", siteUrl: "https://example.invalid" };
   const email = loadTs("../src/lib/email.ts", {
     nodemailer: { createTransport: () => ({ sendMail: async (message) => { messages.push(message); } }) },
     "@/lib/env": { env, integrations: { emailDelivery: true } },
@@ -218,7 +218,11 @@ function emailHarness() {
     "@/lib/offers": { getOfferBySlug: (slug) => slug === "gift-certificate" ? { slug, purchaseOptions: options.map((x) => ({ ...x, priceLabel: `$${x.amountCents / 100}`, label: `$${x.amountCents / 100} Gift Certificate` })) } : undefined },
     "@/lib/reiki-rising-live-calls": {},
     "@/lib/site": { site: { adminEmails: [], links: { giftCertificate: "/gift-certificate", contact: "/contact" } } },
-  });
+  }, { fetch: async (url, init) => {
+    assert.equal(url, "https://api.resend.com/emails");
+    messages.push({ ...JSON.parse(init.body), headers: init.headers });
+    return { ok: true };
+  } });
   return { email, messages, giftInputs };
 }
 const session = {
@@ -243,11 +247,26 @@ test("a combined payment emails separate full-value original PDFs with distinct 
 });
 
 test("owner notification lists every issued paid certificate code", async () => {
-  const h = emailHarness();
-  await h.email.sendPurchaseOwnerNotificationEmail(session);
+  const h = emailHarness(true);
+  await h.email.sendPurchaseOwnerNotificationEmail(session, "ch_one");
+  assert.equal(h.messages[0].to, "kate@bethelightness.com");
+  assert.equal(h.messages[0].headers["Idempotency-Key"], "stripe-purchase-alert/ch_one");
+  assert.match(h.messages[0].subject, /\$250\.74/);
+  assert.match(h.messages[0].html, /dashboard.stripe.com\/payments\/ch_one/);
   assert.equal(h.messages.length, 1);
   for (const index of [1, 2]) assert.ok(h.messages[0].text.includes(gift.createGiftCertificateCode(session.id, index)));
   assert.ok(!h.messages[0].text.includes(gift.createGiftCertificateCode(session.id)));
+});
+
+test("a partial gift capture still alerts Kate without supplying unverified codes", async () => {
+  const h = emailHarness(true);
+  await h.email.sendPurchaseOwnerNotificationEmail({ ...session, amount_total: 10000 }, "ch_partial");
+  assert.equal(h.messages.length, 1);
+  assert.equal(h.messages[0].to, "kate@bethelightness.com");
+  assert.match(h.messages[0].subject, /\$100\.00/);
+  assert.match(h.messages[0].html, /check the gift certificate details/);
+  assert.doesNotMatch(h.messages[0].text, /certificate( \d+)? code:/i);
+  assert.equal(h.giftInputs.length, 0);
 });
 
 test("a single certificate keeps the original code and one full-value PDF", async () => {

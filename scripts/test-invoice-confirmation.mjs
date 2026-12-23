@@ -97,11 +97,11 @@ function fixture(overrides = {}) {
 test("paid private invoice enrolls with the actual amount and records delivery", async () => {
   const f = fixture();
   assert.equal((await f.run()).status, "complete");
-  assert.deepEqual(f.calls, { portal: 1, welcome: 1, owner: 1, updates: 2 });
+  assert.deepEqual(f.calls, { portal: 1, welcome: 1, owner: 0, updates: 1 });
   assert.ok(f.invoice.metadata.customerEmailSentAt);
   assert.equal(f.invoice.metadata.portalAccessSlug, "reiki-rising-fall-2026");
   await f.run();
-  assert.deepEqual(f.calls, { portal: 1, welcome: 1, owner: 1, updates: 2 });
+  assert.deepEqual(f.calls, { portal: 1, welcome: 1, owner: 0, updates: 1 });
 });
 
 test("unpaid, partial and unrelated invoices do not enroll or send email", async () => {
@@ -147,15 +147,14 @@ test("portal or delivery failure remains retryable without a false sent marker",
   assert.equal((await f.run()).status, "complete");
 });
 
-test("owner retry does not regenerate credentials or resend student email", async () => {
+test("invoice fulfillment never duplicates the independent payment alert", async () => {
   const f = fixture();
   f.state.ownerFails = true;
-  await assert.rejects(f.run, /owner mail unavailable/);
-  f.state.ownerFails = false;
+  await f.run();
   await f.run();
   assert.equal(f.calls.portal, 1);
   assert.equal(f.calls.welcome, 1);
-  assert.equal(f.calls.owner, 2);
+  assert.equal(f.calls.owner, 0);
 });
 
 test("missing integrations, skipped email and wrong cohort remain retryable", async () => {

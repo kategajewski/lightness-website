@@ -4,6 +4,7 @@ import { processCheckoutSessionConfirmation } from "@/lib/checkout-confirmation"
 import { env } from "@/lib/env";
 import { processInvoiceConfirmation } from "@/lib/invoice-confirmation";
 import { getStripe } from "@/lib/stripe/server";
+import { handleStripePurchaseAlert } from "@/lib/stripe-purchase-alert";
 import { fulfillHolidayVoucherFromPayment, prepareHolidayVoucherPayment, processHolidayVoucherRefund } from "@/lib/holiday-voucher-fulfillment";
 
 export async function POST(request: Request) {
@@ -48,6 +49,15 @@ export async function POST(request: Request) {
       { error: "Invalid Stripe signature." },
       { status: 400 },
     );
+  }
+
+  if (event.type === "charge.succeeded" || event.type === "charge.captured") {
+    try {
+      await handleStripePurchaseAlert(event, stripe);
+    } catch {
+      console.error("Stripe purchase notification failed", { eventId: event.id });
+      return NextResponse.json({ error: "Payment notification needs a retry." }, { status: 500 });
+    }
   }
 
   if (

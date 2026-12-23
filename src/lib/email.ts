@@ -18,6 +18,7 @@ import {
 import { site } from "@/lib/site";
 
 type StripeCheckoutSession = {
+  purchaseDescription?: string;
   amount_total?: number | null;
   created?: number | null;
   currency?: string | null;
@@ -47,10 +48,6 @@ type WebsiteEmailAttachment = {
   content: Buffer;
   contentType: string;
 };
-
-export function canSendPurchaseOwnerNotification() {
-  return Boolean(getOwnerNotificationRecipients().length) && canSendWebsiteEmail();
-}
 
 function createTransport() {
   return nodemailer.createTransport({
@@ -939,25 +936,25 @@ export async function sendPurchaseConfirmationEmail(
 
 export async function sendPurchaseOwnerNotificationEmail(
   session: StripeCheckoutSession,
+  chargeId: string,
 ) {
-  const recipients = getOwnerNotificationRecipients();
-
-  if (!recipients.length || !canSendWebsiteEmail()) {
+  if (!canSendWebsiteEmail() || !env.resendApiKey) {
     return { skipped: true };
   }
 
   const metadata = session.metadata ?? {};
   const amountLabel = formatAmount(session.amount_total, session.currency);
-  const paymentLabel = metadata.paymentSource === "invoice" ? "invoice" : "session";
-  const purchaseIntro = metadata.paymentSource === "invoice"
-    ? "A personal enrollment invoice was paid."
-    : "A new website checkout purchase was completed.";
-  const purchase = getOwnerPurchaseSummary(
+  const paymentLabel = session.id?.startsWith("cs_") ? "session" : session.id?.startsWith("in_") ? "invoice" : "charge";
+  const purchaseIntro = "Stripe received a payment for The Lightness Of Being.";
+  const summary = getOwnerPurchaseSummary(
     metadata.purchaseType,
     metadata.eventSlug,
     metadata.offerSlug,
     metadata.optionKey,
   );
+  const description = session.purchaseDescription?.replace(/[\r\n]+/g, " ").trim().slice(0, 180);
+  const purchase = summary === "Website purchase" ? description || "Stripe payment" : summary;
+  const dashboard = `https://dashboard.stripe.com/payments/${encodeURIComponent(chargeId)}`;
   const customerName = session.customer_details?.name?.trim() || "Not provided";
   const customerEmail =
     session.customer_details?.email?.trim() || "Not provided";
@@ -977,9 +974,18 @@ export async function sendPurchaseOwnerNotificationEmail(
   const agreementVersion = metadata.agreementVersion?.trim() || "";
   const agreementAcceptedAt = metadata.agreementAcceptedAt?.trim() || "";
   const mediaReleaseAccepted = metadata.mediaReleaseAccepted === "true";
-  const isGiftCertificate = metadata.purchaseType === "offer" && metadata.offerSlug === "gift-certificate";
-  const giftOrder = isGiftCertificate ? giftOrderFromMetadata(metadata, session.amount_total) : null;
-  const giftCertificateCodes = isGiftCertificate
+  const isGiftCertificate = paymentLabel === "session" && metadata.purchaseType === "offer" && metadata.offerSlug === "gift-certificate";
+  let giftOrder: ReturnType<typeof giftOrderFromMetadata> = null;
+  let giftNeedsReview = false;
+  if (isGiftCertificate) {
+    try {
+      giftOrder = giftOrderFromMetadata(metadata, session.amount_total);
+    } catch {
+      // An unverified gift order must never block notice of captured funds.
+      giftNeedsReview = true;
+    }
+  }
+  const giftCertificateCodes = isGiftCertificate && !giftNeedsReview
     ? Array.from({ length: giftOrder?.quantity ?? 1 }, (_, index) => createGiftCertificateCode(session.id, (giftOrder?.quantity ?? 1) > 1 ? index + 1 : undefined))
     : [];
 
@@ -1003,16 +1009,18 @@ export async function sendPurchaseOwnerNotificationEmail(
     agreementAccepted
       ? `Optional media permission: ${mediaReleaseAccepted ? "Yes" : "No"}`
       : null,
+    giftNeedsReview ? "Please check the gift certificate details in Stripe before issuing a code." : null,
     giftOrder ? `Paid gift certificates: ${giftOrder.quantity} at ${formatAmount(giftOrder.unitAmountCents, "usd")} each` : null,
     ...giftCertificateCodes.map((code, index) => `Gift certificate${giftCertificateCodes.length > 1 ? ` ${index + 1}` : ""} code: ${code}`),
     `Stripe ${paymentLabel}: ${session.id || "Not provided"}`,
     `Payment intent: ${paymentIntent || "Not provided"}`,
+    `View payment in Stripe: ${dashboard}`,
   ].filter(Boolean) as string[];
 
   const text = lines.join("\n");
   const html = `
     <div style="font-family: Georgia, serif; color: #3e342e; line-height: 1.6;">
-      <h2 style="margin-bottom: 16px;">New website purchase</h2>
+      <h2 style="margin-bottom: 16px;">Payment received</h2>
       <p>${escapeHtml(purchaseIntro)}</p>
       <p><strong>Purchase:</strong> ${escapeHtml(purchase)}</p>
       <p><strong>Amount:</strong> ${escapeHtml(amountLabel || "Not provided")}</p>
@@ -1031,16 +1039,16 @@ export async function sendPurchaseOwnerNotificationEmail(
         giftCertificateCodes.map((code, index) => `<p><strong>Gift certificate${giftCertificateCodes.length > 1 ? ` ${index + 1}` : ""} code:</strong> ${escapeHtml(code)}</p>`).join("")
       }
       <p><strong>Stripe ${paymentLabel}:</strong> ${escapeHtml(session.id || "Not provided")}</p>
-      <p><strong>Payment intent:</strong> ${escapeHtml(paymentIntent || "Not provided")}</p>
+      ${giftNeedsReview ? "<p>Please check the gift certificate details in Stripe before issuing a code.</p>" : ""}
+      <p><a href="${dashboard}">View payment in Stripe</a></p>
     </div>
   `;
 
   await sendWebsiteEmail({
     from: env.emailFrom,
-    to: recipients.join(", "),
-    replyTo:
-      customerEmail === "Not provided" ? undefined : session.customer_details?.email ?? undefined,
-    subject: `New website purchase: ${purchase}`,
+    to: "kate@bethelightness.com",
+    idempotencyKey: `stripe-purchase-alert/${chargeId}`,
+    subject: `Payment received · ${amountLabel} · ${summary === "Website purchase" ? "Stripe" : summary}`,
     text,
     html,
   });
@@ -1269,6 +1277,8 @@ function getOwnerPurchaseSummary(
   offerSlug: string | undefined,
   optionKey: string | undefined,
 ) {
+  if (purchaseType === "reiki_master_program") return "Reiki Rising Master Teacher Program";
+  if (purchaseType === "reiki_master_bridge") return "Holy Fire® III Bridge Training";
   if (purchaseType === "event") {
     const event = eventSlug
       ? eventEmailContent[eventSlug as keyof typeof eventEmailContent]

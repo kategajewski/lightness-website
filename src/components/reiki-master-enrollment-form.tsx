@@ -86,6 +86,15 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
   const activePdf = activeDraft && pdf?.draftId === activeDraft.id ? pdf : null;
   const readyForConsent = Boolean(activeDraft && activePdf && openedPdf);
   const canAcknowledge = actionable && readyForConsent && accessConfirmed && electronicConsent && !pending;
+  const nextStep = !activeDraft
+    ? ["prepare-agreement", "Prepare my agreement"]
+    : !activePdf
+      ? ["get-agreement", "Get my agreement PDF"]
+      : !openedPdf
+        ? ["open-agreement", "Open or save my agreement PDF"]
+        : !accessConfirmed
+          ? ["confirm-access", "Confirm I can open the PDF"]
+          : ["confirm-delivery", "Review electronic delivery"];
   const unitedStates = /^(us|usa|united states|united states of america)$/i.test(values.agreementAddressCountry.trim());
 
   useEffect(() => {
@@ -167,7 +176,13 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
     setFieldErrors({});
     // Preparation has a separate idempotency key and must not consume the
     // checkout's single-use Turnstile response or record any acknowledgment.
-    form.set("requestId", crypto.randomUUID());
+    try {
+      form.set("requestId", crypto.randomUUID());
+    } catch {
+      setPending(null);
+      setNotice({ kind: "error", text: "This browser couldn’t start your agreement. Open your latest personal link in an updated version of Safari or Chrome. Your application is saved. You can also email Kate for help." });
+      return;
+    }
     form.delete("cf-turnstile-response");
     form.delete("electronicDeliveryConsent");
     form.delete("agreementPdfAccessConfirmed");
@@ -311,7 +326,8 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
         {reikiMasterEnrollmentTerms.sections.map((section) => <details key={section.title} className="mt-4 border-t border-[var(--color-line)] pt-4"><summary className="cursor-pointer py-2 font-bold">{section.title}</summary>{section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">{paragraph}</p>)}</details>)}
         <div className="mt-6 border-t border-[var(--color-line)] pt-5">
           <p className="text-sm leading-relaxed">Prepare a complete copy with your selected tuition and mailing details before accepting. Preparing or opening it does not accept the agreement or reserve a place. Changes to your details or tuition selection require a fresh copy.</p>
-          <button type="button" onClick={prepareAgreement} disabled={!actionable || Boolean(pending)} className="button-pill mt-4 disabled:cursor-not-allowed disabled:opacity-60">{pending === "prepare" ? "Preparing your agreement…" : "Prepare my agreement"}</button>
+          <button id="prepare-agreement" type="button" onClick={prepareAgreement} disabled={!actionable || Boolean(pending)} className="button-pill mt-4 scroll-mt-32 disabled:cursor-not-allowed disabled:opacity-60">{pending === "prepare" ? "Preparing your agreement…" : "Prepare my agreement"}</button>
+          {actionable && !activeDraft && <p className="mt-3 text-sm leading-relaxed">Once you prepare your agreement, you’ll have 15 minutes to open the PDF, review it and continue to payment. If you need more time, you can prepare a fresh copy here.</p>}
           {preview && <a href={`/api/reiki-master/agreement/sample?paymentOption=${selectedOption}&phase=${phase}`} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="mt-4 block min-h-12 py-3 underline">Open a synthetic sample agreement (PDF)</a>}
         </div>
         {activeDraft && <div className="mt-5 rounded-2xl border border-[var(--color-line)] bg-[var(--color-cream)] p-5">
@@ -321,8 +337,8 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
           <p className="mt-2 text-sm leading-relaxed">{activeDraft.selectedAgreement.selectedEnrollment.paymentTiming}</p>
           <ol className="mt-3 space-y-2">{activeDraft.selectedAgreement.selectedEnrollment.estimatedPayments.map((payment) => <li key={payment.number} className="flex justify-between gap-3 text-sm"><span>Payment {payment.number} · {payment.estimatedDate} (estimated)</span><strong>{formatReikiMasterMoney(payment.amountCents)}</strong></li>)}</ol>
           <p className="mt-4 text-sm">This prepared copy expires {new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }).format(new Date(activeDraft.expiresAt))} ET.</p>
-          <button type="button" onClick={getPdf} disabled={!actionable || Boolean(pending)} className="button-pill mt-4 disabled:opacity-60">{pending === "pdf" ? "Getting your PDF…" : activePdf ? "Get the PDF again" : "Get my agreement PDF"}</button>
-          {activePdf && <div className="mt-4 flex flex-wrap gap-4"><a href={activePdf.url} target="_blank" rel="noopener noreferrer" onClick={() => setOpenedPdf(true)} className="min-h-12 py-3 underline">Open agreement PDF</a><a href={activePdf.url} download="reiki-rising-selected-agreement.pdf" onClick={() => setOpenedPdf(true)} className="min-h-12 py-3 underline">Save agreement PDF</a></div>}
+          <button id="get-agreement" type="button" onClick={getPdf} disabled={!actionable || Boolean(pending)} className="button-pill mt-4 scroll-mt-32 disabled:opacity-60">{pending === "pdf" ? "Getting your PDF…" : activePdf ? "Get the PDF again" : "Get my agreement PDF"}</button>
+          {activePdf && <div className="mt-4 flex flex-wrap gap-4"><a id="open-agreement" href={activePdf.url} target="_blank" rel="noopener noreferrer" onClick={() => setOpenedPdf(true)} className="min-h-12 scroll-mt-32 py-3 underline">Open agreement PDF</a><a href={activePdf.url} download="reiki-rising-selected-agreement.pdf" onClick={() => setOpenedPdf(true)} className="min-h-12 py-3 underline">Save agreement PDF</a></div>}
         </div>}
       </section>
       {notice && <div ref={errorRef} tabIndex={-1} role={notice.kind === "error" ? "alert" : "status"} aria-live={notice.kind === "error" ? "assertive" : "polite"} className="rounded-2xl border border-[var(--color-forest)] bg-[var(--color-rose-soft)] p-5 text-sm leading-relaxed">
@@ -333,8 +349,8 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
         <legend className="display-card-title">Keep your agreement and choose electronic delivery.</legend>
         <p className="mt-3 text-sm leading-relaxed">{activeDraft?.selectedAgreement.selectedEnrollment.electronicDelivery.text || REIKI_MASTER_ELECTRONIC_DELIVERY_TEXT}</p>
         <p className="mt-3 text-sm">Paper requests: {REIKI_MASTER_OPERATOR_ADDRESS}.</p>
-        <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed"><input type="checkbox" name="agreementPdfAccessConfirmed" value="yes" required checked={accessConfirmed && readyForConsent} disabled={!actionable || !readyForConsent || Boolean(pending)} onChange={(event) => { setAccessConfirmed(event.target.checked); setElectronicConsent(false); }} className="mt-1" /><span>I opened the prepared PDF and can save or print it. This is my acknowledgment of access.</span></label>
-        <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed"><input type="checkbox" name="electronicDeliveryConsent" value="yes" required checked={electronicConsent && accessConfirmed && readyForConsent} disabled={!actionable || !readyForConsent || !accessConfirmed || Boolean(pending)} onChange={(event) => setElectronicConsent(event.target.checked)} className="mt-1" /><span>{REIKI_MASTER_ELECTRONIC_DELIVERY_ACKNOWLEDGMENT}</span></label>
+        <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed"><input id="confirm-access" type="checkbox" name="agreementPdfAccessConfirmed" value="yes" required checked={accessConfirmed && readyForConsent} disabled={!actionable || !readyForConsent || Boolean(pending)} onChange={(event) => { setAccessConfirmed(event.target.checked); setElectronicConsent(false); }} className="mt-1 scroll-mt-32" /><span>I opened the prepared PDF and can save or print it. This is my acknowledgment of access.</span></label>
+        <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed"><input id="confirm-delivery" type="checkbox" name="electronicDeliveryConsent" value="yes" required checked={electronicConsent && accessConfirmed && readyForConsent} disabled={!actionable || !readyForConsent || !accessConfirmed || Boolean(pending)} onChange={(event) => setElectronicConsent(event.target.checked)} className="mt-1 scroll-mt-32" /><span>{REIKI_MASTER_ELECTRONIC_DELIVERY_ACKNOWLEDGMENT}</span></label>
         {!readyForConsent && <p className="mt-3 text-sm">Prepare your agreement and use its Open or Save link before acknowledging access and electronic delivery.</p>}
       </fieldset>
       <fieldset key={`${binding}-${activeDraft?.id || "unprepared"}`} disabled={!canAcknowledge}>
@@ -342,6 +358,11 @@ export function ReikiMasterEnrollmentForm({ invitationToken, email, name, admiss
         <div className="mt-5 space-y-4">{acknowledgments.map(([key, label]) => <label key={key} className="flex items-start gap-3 text-sm leading-relaxed"><input key={`${key}-${selectedOption}`} type="checkbox" name={`acknowledgment_${key}`} value="yes" required className="mt-1" /><span>{label}</span></label>)}</div>
       </fieldset>
       {securityWidget}
+      {actionable && <div role="status" className="rounded-2xl bg-[var(--color-cream)] p-5 leading-relaxed">
+        {pending ? <p>{pending === "prepare" ? "Preparing your agreement…" : "Getting your PDF…"}</p> : !canAcknowledge
+          ? <p>Before you can pay, there’s a step to finish above. <a className="font-bold underline" href={`#${nextStep[0]}`}>{nextStep[1]}</a></p>
+          : <p>Take your time reviewing the details. The 30-minute payment window starts only when you continue to Stripe. If the payment page expires, close it and check with Kate before trying again.</p>}
+      </div>}
       <button className="button-pill disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={!canAcknowledge}>{preview || !enabled ? "Preview only · payment is inactive" : "Continue to secure payment"}</button>
       <p className="text-sm leading-relaxed text-[var(--color-muted)]">Questions before deciding? Contact kate@bethelightness.com. You will receive a copy of your accepted agreement with your enrollment confirmation.</p>
     </form>

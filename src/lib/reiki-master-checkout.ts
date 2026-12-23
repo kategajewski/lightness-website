@@ -100,7 +100,7 @@ export function buildReikiMasterCheckoutParameters(
     allow_promotion_codes: false,
     expires_at: expiresAt,
     success_url: `${origin}/reiki-master-program/enrollment-status?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/reiki-master-program?checkout=cancelled#enrollment`,
+    cancel_url: `${origin}/reiki-master-program/payment-help?issue=checkout_cancelled`,
     metadata,
     line_items: [{ quantity: 1, price_data: {
       currency: "usd",

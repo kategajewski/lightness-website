@@ -31,7 +31,7 @@ const terms = load("../src/lib/reiki-master-enrollment-terms.ts");
 const flatten = node => Array.isArray(node) ? node.flatMap(flatten) : node?.props ? [node, ...flatten(node.props.children)] : [];
 const content = node => typeof node === "string" || typeof node === "number" ? String(node) : Array.isArray(node) ? node.map(content).join(" ") : node?.props ? content(node.props.children) : "";
 
-function harness(overrides = {}) {
+function harness(overrides = {}, browserCrypto) {
   let props = { invitationToken: "A".repeat(43), email: "alex@example.test", name: "Alex Example", phase: "early_bird", requestId: "00000000-0000-4000-8000-000000000001", bridgeRequirement: "needs_bridge", enabled: true, installmentsAvailable: true, ...overrides };
   const slots = [], effects = [], calls = [], revoked = [], timers = new Map();
   let cursor = 0, dirty = false, tree, responder, uuid = 10, blob = 0, timerId = 0, focusCount = 0;
@@ -86,7 +86,7 @@ function harness(overrides = {}) {
     "@/lib/reiki-master-selected-agreement": selected,
   }, {
     FormData: BrowserFormData,
-    crypto: { randomUUID: () => `00000000-0000-4000-8000-${String(++uuid).padStart(12, "0")}` },
+    crypto: browserCrypto ?? { randomUUID: () => `00000000-0000-4000-8000-${String(++uuid).padStart(12, "0")}` },
     URL: { createObjectURL: () => `blob:synthetic-${++blob}`, revokeObjectURL: value => revoked.push(value) },
     setTimeout(callback) { const id = ++timerId; timers.set(id, callback); return id; },
     clearTimeout(id) { timers.delete(id); },
@@ -182,6 +182,32 @@ test("PDF retrieval alone cannot enable consent; explicit access and consent pre
   assert.match(h.text(), /Bridge Training is optional/);
   assert.match(h.text(), /Any early-payment right or credit required by applicable law will be honored/);
   assert.equal(h.calls.length, 2);
+});
+
+test("payment guidance links to the exact missing step and gives the Stripe time limit only when ready", async () => {
+  const h = harness();
+  function jump(id) {
+    const nodes = flatten(h.render());
+    assert.ok(nodes.some(node => node.type === "a" && node.props.href === "#" + id));
+    assert.ok(nodes.some(node => node.props.id === id && !node.props.disabled));
+    assert.doesNotMatch(h.text(), /30-minute payment window/);
+  }
+  jump("prepare-agreement");
+  h.fillAddress(); h.select("plan-8"); await h.click("Prepare my agreement");
+  jump("get-agreement"); await h.click("Get my agreement PDF");
+  jump("open-agreement"); h.openPdf();
+  jump("confirm-access"); h.check("agreementPdfAccessConfirmed");
+  jump("confirm-delivery"); h.check("electronicDeliveryConsent");
+  assert.match(h.text(), /30-minute payment window starts only when you continue to Stripe/);
+  h.expire(); jump("prepare-agreement");
+});
+
+test("a browser missing randomUUID gets recovery instructions instead of a stuck button", async () => {
+  const h = harness({}, {}); h.fillAddress(); await h.click("Prepare my agreement");
+  assert.match(h.text(), /updated version of Safari or Chrome/);
+  assert.equal(h.button("Prepare my agreement").props.disabled, false);
+  assert.equal(h.button("Continue to secure payment").props.disabled, true);
+  assert.equal(h.calls.length, 0);
 });
 
 test("changed binding invalidates a ready document and all electronic acknowledgments", async () => {

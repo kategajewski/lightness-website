@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import marketingStyles from "@/app/marketing-redesign.module.css";
 import { PageShell } from "@/components/page-shell";
 import { site } from "@/lib/site";
 import { guestReviewUrl, seasonalNote } from "./seasonal-note";
@@ -67,14 +68,18 @@ export default function SeasonalBlessingsPage() {
         </h2>
         <p>{seasonalNote.invitation.message}</p>
         <div className={styles.actions}>
-          <a href={guestReviewUrl} className={styles.action}>
-            <span className={styles.actionTitle}>{seasonalNote.invitation.review.title}</span>
-            <span className={styles.actionLabel}>{seasonalNote.invitation.review.label}</span>
-          </a>
-          <a href={site.links.calendly} className={styles.action}>
-            <span className={styles.actionTitle}>{seasonalNote.invitation.booking.title}</span>
-            <span className={styles.actionLabel}>{seasonalNote.invitation.booking.label}</span>
-          </a>
+          <div className={styles.actionGroup}>
+            <h3 className={styles.actionTitle}>{seasonalNote.invitation.review.title}</h3>
+            <a href={guestReviewUrl} className={`button-pill ${marketingStyles.compactButton}`}>
+              {seasonalNote.invitation.review.label}
+            </a>
+          </div>
+          <div className={styles.actionGroup}>
+            <h3 className={styles.actionTitle}>{seasonalNote.invitation.booking.title}</h3>
+            <a href={site.links.calendly} className={`button-pill ${marketingStyles.compactButton}`}>
+              {seasonalNote.invitation.booking.label}
+            </a>
+          </div>
         </div>
       </section>
     </PageShell>

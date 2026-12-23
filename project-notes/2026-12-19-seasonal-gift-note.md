@@ -16,7 +16,7 @@ Layout: shared header, seasonal title, welcome, letter with oracle note, signatu
 
 Validated with ESLint on the new TypeScript files and a full Next.js production build. Browser checks covered the desktop view, 390px and 320px mobile widths without horizontal overflow, one remaining heart, both CTA destinations, keyboard focus, robots metadata and the existing Writing page. The header retains Writing; the footer does not include it.
 
-## Release status
+## December 19 preview status (historical)
 
 Preview only. Production has not been changed. Review the page before a production release. Refresh production again before release and retain newer updates. The printed QR must eventually target `https://bethelightness.com/a-little-light`, not a localhost or Vercel preview address.
 
@@ -24,4 +24,12 @@ Hosted preview: `https://lightness-website-kgh9w82zq-bethelightness.vercel.app/a
 
 ## December 23 button update
 
-Kate requested buttons that match the rest of the website. The local version now uses the shared `button-pill` and `marketing-redesign.module.css` `compactButton` classes, as verified against live Services. Supplied headings remain above the compact blush buttons. All supplied wording and destinations are unchanged. ESLint passed and the browser confirmed the shared color, font, padding and corners, visible keyboard focus and no horizontal overflow at 390px. The detail screenshot is `output/seasonal-blessings-preview/capricorn-buttons.jpg` in the original checkout. The hosted December 19 preview and full-page screenshot above precede this change; use the local preview for the current version. Production remains unchanged.
+Kate requested buttons that match the rest of the website. The local version now uses the shared `button-pill` and `marketing-redesign.module.css` `compactButton` classes, as verified against live Services. Supplied headings remain above the compact blush buttons. All supplied wording and destinations are unchanged. ESLint passed and the browser confirmed the shared color, font, padding and corners, visible keyboard focus and no horizontal overflow at 390px. The detail screenshot is `output/seasonal-blessings-preview/capricorn-buttons.jpg` in the original checkout. The hosted December 19 preview and full-page screenshot above precede this change. This button review preceded production publication.
+
+## December 23 production release
+
+Kate explicitly authorized making the page live and designing a business card with its permanent QR code. The release uses `https://bethelightness.com/a-little-light`. Keep that address when replacing the seasonal content.
+
+Fresh `origin/main` and the existing live Vercel deployment both identify source commit `a18c942cb1f66c238bfb9de282e74c7e006666ba`; the prior live deployment is `dpl_GeVeqyfSqVxckDMuaSRcynZJETPM`. No newer upstream changes required reconciliation. The release adds only this route and its implementation note. Shared pages, checkout, email delivery, navigation and existing offer configuration are unchanged.
+
+The production build, TypeScript, scoped ESLint and whitespace check passed. All 110 existing focused email, confirmation, event-capacity and preflight tests passed with mocked providers. Read-only live baseline checks confirmed Events and its detail route, Writing, Courses, signed-out account/login access, checkout/success/cancel and the paused Reiki quiz redirect. Writing remains in the header and absent from the footer. No real transaction or confirmation email was sent. Verify the public route and deployed metadata after the release finishes.

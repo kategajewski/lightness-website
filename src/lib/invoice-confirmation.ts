@@ -1,16 +1,13 @@
 import "server-only";
 import type Stripe from "stripe";
 import {
-  canSendPurchaseOwnerNotification,
   sendPurchaseConfirmationEmail,
-  sendPurchaseOwnerNotificationEmail,
 } from "@/lib/email";
 import { integrations } from "@/lib/env";
 import { provisionOfferPortalAccessFromSession } from "@/lib/portal-access";
 import { getStripe } from "@/lib/stripe/server";
 
 const CUSTOMER_EMAIL_SENT_KEY = "customerEmailSentAt";
-const OWNER_EMAIL_SENT_KEY = "ownerEmailSentAt";
 
 // Only explicitly tagged, one-time cohort invoices enroll students.
 function isEnrollmentInvoice(invoice: Stripe.Invoice) {
@@ -93,23 +90,6 @@ export async function processInvoiceConfirmation(invoiceId: string) {
     });
   }
 
-  if (
-    !invoice.metadata?.[OWNER_EMAIL_SENT_KEY] &&
-    canSendPurchaseOwnerNotification()
-  ) {
-    const result = await sendPurchaseOwnerNotificationEmail(purchase);
-
-    if (result.skipped) {
-      throw new Error("Invoice enrollment owner notification was not sent.");
-    }
-
-    await stripe.invoices.update(invoice.id, {
-      metadata: {
-        [OWNER_EMAIL_SENT_KEY]: new Date().toISOString(),
-        ownerEmailSource: "invoice_webhook",
-      },
-    });
-  }
-
+  // Owner alerts are delivered once per captured charge by the Stripe webhook.
   return { status: "complete" as const };
 }

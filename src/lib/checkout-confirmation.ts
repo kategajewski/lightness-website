@@ -1,9 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
 import {
-  canSendPurchaseOwnerNotification,
   sendPurchaseConfirmationEmail,
-  sendPurchaseOwnerNotificationEmail,
 } from "@/lib/email";
 import { recordEventAttendanceFromSession } from "@/lib/event-attendance";
 import { integrations } from "@/lib/env";
@@ -18,7 +16,6 @@ import {
 import { getStripe } from "@/lib/stripe/server";
 
 const CUSTOMER_EMAIL_SENT_KEY = "customerEmailSentAt";
-const OWNER_EMAIL_SENT_KEY = "ownerEmailSentAt";
 
 type ConfirmationResult = {
   paymentStatus?: "paid" | "pending" | "unknown";
@@ -119,25 +116,7 @@ export async function processCheckoutSessionConfirmation(
     }
   }
 
-  if (canSendPurchaseOwnerNotification()) {
-    if (metadata[OWNER_EMAIL_SENT_KEY]) {
-      result.ownerEmail = "already_sent";
-    } else {
-      try {
-        const ownerResult = await sendPurchaseOwnerNotificationEmail(session);
-        result.ownerEmail = ownerResult.skipped ? "skipped" : "sent";
-
-        if (!ownerResult.skipped) {
-          metadataUpdates[OWNER_EMAIL_SENT_KEY] = new Date().toISOString();
-          metadataUpdates.ownerEmailSource = source;
-        }
-      } catch (error) {
-        result.ownerEmail = "failed";
-        console.error("Purchase owner notification email failed", error);
-      }
-    }
-  }
-
+  // Owner alerts are delivered once per captured charge by the Stripe webhook.
   if (Object.keys(metadataUpdates).length > 0) {
     try {
       await stripe.checkout.sessions.update(session.id, {

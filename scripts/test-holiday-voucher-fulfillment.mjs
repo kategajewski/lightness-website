@@ -186,6 +186,7 @@ function harness(inputSession = paidSession(), { payment = {}, charge = {}, deli
     } },
     "@/lib/invoice-confirmation": { processInvoiceConfirmation: async () => {} },
     "@/lib/holiday-voucher-fulfillment": fulfillment,
+    "@/lib/stripe-purchase-alert": { handleStripePurchaseAlert: () => assert.fail("Unrelated event dispatched as charge") },
     "@/lib/stripe/server": { getStripe: async () => stripe },
   });
   h.fulfillment = fulfillment;

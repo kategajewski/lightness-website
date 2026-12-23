@@ -105,6 +105,7 @@ function harness({ link=paymentLink(), stripeFailure=false, lineItemsFailure=fal
     '@/lib/mailchimp': {syncEmailSignupToMailchimp:async input=>{emails.push(input);return {skipped:false};}},
     '@/lib/checkout-confirmation': {processCheckoutSessionConfirmation:async(sessionId,source)=>{confirmations.push({sessionId,source});return {customerEmail:'sent',ownerEmail:'sent'};}},
     '@/lib/invoice-confirmation': {processInvoiceConfirmation:async invoiceId=>{invoiceConfirmations.push(invoiceId);}},
+    '@/lib/stripe-purchase-alert': {handleStripePurchaseAlert:async (e)=>{calls.push({kind:'notify',type:e.type});}},
     '@/lib/holiday-voucher-fulfillment': {
       prepareHolidayVoucherPayment: () => { assert.fail('Non-campaign event must not prepare a holiday voucher'); },
       fulfillHolidayVoucherFromPayment: () => { assert.fail('Non-campaign event must not fulfill a holiday voucher'); },
@@ -346,5 +347,15 @@ test('failed or unverified native-cap reduction blocks new checkout',async()=>{
     assertBlocked(await h.checkout());assertNoUncappedSession(h);
     assert.equal(h.calls.filter(call=>call.kind==='link-update').length,1);
     assert.equal(h.calls.some(call=>call.kind==='line-items-read'),false);
+  }
+});
+
+for (const type of ['charge.succeeded', 'charge.captured']) test(`only a verified ${type} triggers the owner alert`, async () => {
+  for (const invalidSignature of [true, false]) {
+    const h = harness({webhookType:type, invalidSignature});
+    const result = await h.webhook();
+    assert.equal(result.status, invalidSignature ? 400 : 200);
+    assert.equal(h.calls.filter(c=>c.kind==='notify').length, invalidSignature ? 0 : 1);
+    assert.equal(h.confirmations.length + h.invoiceConfirmations.length, 0);
   }
 });

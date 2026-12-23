@@ -120,9 +120,9 @@ for (const paymentStatus of ["paid", "no_payment_required"]) {
     const result = await h.confirmation(session.id, "webhook");
     assert.equal(result.paymentStatus, "paid");
     assert.equal(result.customerEmail, "sent");
-    assert.equal(result.ownerEmail, "sent");
+    assert.equal(result.ownerEmail, "skipped");
     assert.equal(h.calls.customerEmail, 1);
-    assert.equal(h.calls.ownerEmail, 1);
+    assert.equal(h.calls.ownerEmail, 0, "Only signed charge events send owner alerts");
     const content = text(await h.render());
     assert.match(content, /Payment Complete/);
     assert.match(content, /Your gift certificate purchase has been received/);
